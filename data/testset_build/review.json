@@ -1,0 +1,291 @@
+{
+  "R001": {
+    "decision": "keep",
+    "reason": "Verbose but answerable; names ReAct."
+  },
+  "R002": {
+    "decision": "keep",
+    "reason": "Specific comparison, names model and benchmark."
+  },
+  "R003": {
+    "decision": "keep",
+    "reason": "Names ReAct-IM; answer in an ablation paragraph."
+  },
+  "R004": {
+    "decision": "drop",
+    "category": "not self-contained",
+    "reason": "Refers to an example trajectory ('lettuce 1') from an appendix prompt; meaningless without the passage."
+  },
+  "R005": {
+    "decision": "drop",
+    "category": "generation artefact",
+    "reason": "Vague question built around the 'Published at ICLR 2023' page header."
+  },
+  "R006": {
+    "decision": "drop",
+    "category": "generation artefact",
+    "reason": "Asks about a URL in a footnote; no learning value."
+  },
+  "R007": {
+    "decision": "keep",
+    "reason": "General question answered by the related-work section of the ROPE paper; other papers may also answer it (fine for a conceptual-style item)."
+  },
+  "R008": {
+    "decision": "keep",
+    "reason": "Names ROPE; asks about the training design."
+  },
+  "R009": {
+    "decision": "edit",
+    "reason": "Added the paper/method name; the original did not say which study.",
+    "question": "In the ROPE (requirement-oriented prompt engineering) study, how reliable was the grading of the Overall Score according to the intraclass correlation coefficient?"
+  },
+  "R010": {
+    "decision": "drop",
+    "category": "wrong or unsupported reference",
+    "reason": "Reference answer says the context does not contain the information."
+  },
+  "R011": {
+    "decision": "edit",
+    "reason": "Added the study and group so it is answerable; kept the poor grammar (robust realistic phrasing).",
+    "question": "in the ROPE prompt training study why LLM response make PE group participants frustrate?"
+  },
+  "R012": {
+    "decision": "edit",
+    "reason": "Replaced 'according to the research' with the paper title.",
+    "question": "According to the paper 'What Should We Engineer in Prompts?', how can a prompt optimizer adding 'Flask and HTML' to a prompt affect the implementation of a web application?"
+  },
+  "R013": {
+    "decision": "keep",
+    "reason": "ROPE is a named method; typo is realistic. Judge flagged it as not self-contained, overruled."
+  },
+  "R014": {
+    "decision": "drop",
+    "category": "near-duplicate",
+    "reason": "Same content as manual items M-DET-05 / M-FP-04 (overall human-AI synergy result)."
+  },
+  "R015": {
+    "decision": "drop",
+    "category": "not self-contained",
+    "reason": "Refers to an unspecified 'Figure 2'."
+  },
+  "R016": {
+    "decision": "edit",
+    "reason": "Added the study so the question is not ambiguous.",
+    "question": "In the meta-analysis 'When combinations of humans and AI are useful', how does task type affect human-AI synergy?"
+  },
+  "R017": {
+    "decision": "keep",
+    "reason": "Methodological concept (Hedges' g) explained in the paper; typos realistic."
+  },
+  "R018": {
+    "decision": "keep",
+    "reason": "Answerable from the discussion of evaluation metrics."
+  },
+  "R019": {
+    "decision": "drop",
+    "category": "not self-contained",
+    "reason": "'their review' is undefined; trivial search-string detail."
+  },
+  "R020": {
+    "decision": "edit",
+    "reason": "Replaced 'the researchers' with the paper title.",
+    "question": "In the meta-analysis 'When combinations of humans and AI are useful', how was the risk of publication bias evaluated?"
+  },
+  "R021": {
+    "decision": "drop",
+    "category": "trivial or leaky",
+    "reason": "Question names the answer (metafor)."
+  },
+  "R022": {
+    "decision": "drop",
+    "category": "generation artefact",
+    "reason": "Uses the IEEE Publisher Item Identifier as the paper name."
+  },
+  "R023": {
+    "decision": "drop",
+    "category": "not self-contained",
+    "reason": "Refers to 'Fig. 1' without naming the paper; garbled wording."
+  },
+  "R024": {
+    "decision": "keep",
+    "reason": "Names the author; answerable."
+  },
+  "R025": {
+    "decision": "drop",
+    "category": "wrong or unsupported reference",
+    "reason": "Reference invents an 'Oulu University' source (from the IEEE Xplore download banner)."
+  },
+  "R026": {
+    "decision": "keep",
+    "reason": "Informal but answerable; good realistic phrasing."
+  },
+  "R027": {
+    "decision": "keep",
+    "reason": "Specific design example (FMS error-trapping)."
+  },
+  "R028": {
+    "decision": "keep",
+    "reason": "Fitts list is named; answerable."
+  },
+  "R029": {
+    "decision": "drop",
+    "category": "not self-contained",
+    "reason": "Convoluted, 'the research approach' is undefined and the focus is on cited mathematics."
+  },
+  "R030": {
+    "decision": "drop",
+    "category": "about a cited work, not the paper",
+    "reason": "Asks what Bartlett (2002) contributed, which the paper only mentions in related work."
+  },
+  "R031": {
+    "decision": "keep",
+    "reason": "Intra-document multi-hop (two RAAS chunks)."
+  },
+  "R032": {
+    "decision": "drop",
+    "category": "artificial multi-hop (unrelated facts joined)",
+    "reason": "Joins an unrelated fact from 080 and from 113."
+  },
+  "R033": {
+    "decision": "drop",
+    "category": "artificial multi-hop (unrelated facts joined)",
+    "reason": "Joins two unrelated kappa values from 174 and 080."
+  },
+  "R034": {
+    "decision": "drop",
+    "category": "artificial multi-hop (unrelated facts joined)",
+    "reason": "Joins unrelated facts about two cited works (Huang et al., Wang et al.)."
+  },
+  "R035": {
+    "decision": "drop",
+    "category": "artificial multi-hop (unrelated facts joined)",
+    "reason": "Joins Figure 2 of 110 and Figure 4 of 080."
+  },
+  "R036": {
+    "decision": "drop",
+    "category": "artificial multi-hop (unrelated facts joined)",
+    "reason": "Joins judge scores in 080 with a fact from 178."
+  },
+  "R037": {
+    "decision": "drop",
+    "category": "artificial multi-hop (unrelated facts joined)",
+    "reason": "Joins unrelated mentions of cited works in 080 and 156."
+  },
+  "R038": {
+    "decision": "drop",
+    "category": "artificial multi-hop (unrelated facts joined)",
+    "reason": "Joins WebArena template results with ROPE generalisation."
+  },
+  "R039": {
+    "decision": "edit",
+    "reason": "Added the paper so the question is answerable; kept informal style.",
+    "question": "Hey so in the synthetic Arabic medical dialogues paper, why did they use Claude-3-Opus-20240229, and what scores did Claude-3-Opus and GPT-4-Turbo get when compared in the evaluation?"
+  },
+  "R040": {
+    "decision": "keep",
+    "reason": "Good intra-document multi-hop (PRM/ORM limits + Lean4 verification)."
+  },
+  "R041": {
+    "decision": "drop",
+    "category": "artificial multi-hop (unrelated facts joined)",
+    "reason": "Joins Table 1 of 031 and Table 5 of 080."
+  },
+  "R042": {
+    "decision": "edit",
+    "reason": "Removed the 'Electronics 2026' journal artefact and named the paper.",
+    "question": "In the paper 'Ethical Coordination of LLM Multi-Agent Systems', what autonomy scores did the Unconstrained and Governed conditions reach under adversarial pressure (the autonomy paradox), and what does this imply for investing in agent-side resistance versus system-side governance?"
+  },
+  "R043": {
+    "decision": "edit",
+    "reason": "Named the paper instead of 'the research on autonomous research pipelines'.",
+    "question": "In 'Why LLMs Aren't Scientists Yet', why did the authors restrict the scope to computational machine learning rather than the physical sciences, and what evaluation risk do they mention regarding ScientistBench?"
+  },
+  "R044": {
+    "decision": "drop",
+    "category": "artificial multi-hop (unrelated facts joined)",
+    "reason": "Joins Figure 2 of 110 and Figure 6 of 040."
+  },
+  "R045": {
+    "decision": "drop",
+    "category": "artificial multi-hop (unrelated facts joined)",
+    "reason": "Joins Figure 4 of 131 and Figure 11 of 172."
+  },
+  "R046": {
+    "decision": "drop",
+    "category": "artificial multi-hop (unrelated facts joined)",
+    "reason": "Joins Table 2 of 172 with an R-WoM research question."
+  },
+  "R047": {
+    "decision": "edit",
+    "reason": "Only the Music AI Agent chunk is relevant (the 172 chunk is unused), so retyped as single-hop and named the system.",
+    "question": "In the Music AI Agent architecture for the post-streaming era, how does the multi-agent system orchestrate the workflow and what is the role of the Intent Agent?",
+    "question_type": "single_hop",
+    "source_documents": [
+      "131 - From Generation to Attribution: Music AI Agent Architectures for the Post-Streaming Era"
+    ]
+  },
+  "R048": {
+    "decision": "drop",
+    "category": "wrong or unsupported reference",
+    "reason": "Persona-fidelity numbers in the reference are garbled table values; second part unrelated to the first."
+  },
+  "R049": {
+    "decision": "drop",
+    "category": "artificial multi-hop (unrelated facts joined)",
+    "reason": "Joins the human-AI meta-analysis with Table 2 of 172."
+  },
+  "R050": {
+    "decision": "drop",
+    "category": "wrong or unsupported reference",
+    "reason": "Reference misstates the autonomy scores (judge agreed); also artificial join of 131 and 172."
+  },
+  "R051": {
+    "decision": "drop",
+    "category": "near-duplicate",
+    "reason": "Same Table 2 of 172 as R042 (this chunk appears in 13 of 15 abstract multi-hop items)."
+  },
+  "R052": {
+    "decision": "drop",
+    "category": "artificial multi-hop (unrelated facts joined)",
+    "reason": "Joins R-WoM results with Table 2 of 172."
+  },
+  "R053": {
+    "decision": "drop",
+    "category": "artificial multi-hop (unrelated facts joined)",
+    "reason": "Joins Table 2 of 172 with a WebShop trajectory from ReAct's appendix."
+  },
+  "R054": {
+    "decision": "drop",
+    "category": "artificial multi-hop (unrelated facts joined)",
+    "reason": "Joins the Music AI Intent Agent with Table 2 of 172."
+  },
+  "R055": {
+    "decision": "keep",
+    "reason": "Intra-document comparison of GCGE with the CAI critique-revise baseline."
+  },
+  "R056": {
+    "decision": "drop",
+    "category": "artificial multi-hop (unrelated facts joined)",
+    "reason": "Joins ICL few-shot settings (179) with Table 2 of 172."
+  },
+  "R057": {
+    "decision": "drop",
+    "category": "artificial multi-hop (unrelated facts joined)",
+    "reason": "Joins R-WoM results with the research domains of 113."
+  },
+  "R058": {
+    "decision": "drop",
+    "category": "artificial multi-hop (unrelated facts joined)",
+    "reason": "Joins FMS error-trapping (023) with Table 2 of 172; reference incomplete."
+  },
+  "R059": {
+    "decision": "drop",
+    "category": "artificial multi-hop (unrelated facts joined)",
+    "reason": "Joins AgenticData cardinality estimation with 172; reference omits the asked count."
+  },
+  "R060": {
+    "decision": "drop",
+    "category": "artificial multi-hop (unrelated facts joined)",
+    "reason": "Joins implicit ICL (179) with Table 2 of 172."
+  }
+}

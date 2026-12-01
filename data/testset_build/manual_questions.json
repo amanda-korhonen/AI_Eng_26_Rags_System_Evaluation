@@ -1,0 +1,716 @@
+[
+  {
+    "id": "M-CON-01",
+    "question": "How does ReAct differ from chain-of-thought prompting, and why does interleaving actions with reasoning help?",
+    "question_type": "conceptual",
+    "reference_answer": "Chain-of-thought (CoT) prompting reasons only with the model's internal knowledge, which makes it prone to hallucination and error propagation. ReAct prompts the LLM to generate reasoning traces and task-specific actions in an interleaved way: the reasoning helps the model induce, track and update action plans and handle exceptions, while the actions (e.g. calls to a simple Wikipedia API) gather information from external sources. On HotpotQA and FEVER this reduces hallucination and error propagation compared with CoT and produces more interpretable, human-like trajectories.",
+    "reference_contexts": [
+      "we explore the use of LLMs to generate both reasoning traces and task-specific actions in an interleaved manner, allowing for greater synergy between the two: reasoning traces help the model induce, track, and update action plans as well as handle exceptions, while actions allow it to interface with and gather additional information from external sources such as knowledge bases or environments.",
+      "on question answering (HotpotQA) and fact verification (Fever), ReAct overcomes prevalent issues of hallucination and error propagation in chain-of-thought reasoning by interacting with a simple Wikipedia API"
+    ],
+    "source_documents": [
+      "017 - ReAct: Synergizing Reasoning and Acting in Language Models"
+    ]
+  },
+  {
+    "id": "M-CON-02",
+    "question": "According to Anthropic's 'Building effective agents', what is the difference between a workflow and an agent, and when should you use which?",
+    "question_type": "conceptual",
+    "reference_answer": "Workflows are systems where LLMs and tools are orchestrated through predefined code paths; agents are systems where LLMs dynamically direct their own processes and tool usage, keeping control over how they accomplish the task. The guide recommends finding the simplest solution possible and adding complexity only when needed: workflows offer predictability and consistency for well-defined tasks, while agents are better when flexibility and model-driven decision-making are needed at scale (at the cost of latency, cost and potential compounding errors).",
+    "reference_contexts": [
+      "Workflows are systems where LLMs and tools are orchestrated through predefined code paths. Agents, on the other hand, are systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks.",
+      "When building applications with LLMs, we recommend finding the simplest solution possible, and only increasing complexity when needed."
+    ],
+    "source_documents": [
+      "034 - Building effective agents"
+    ]
+  },
+  {
+    "id": "M-CON-03",
+    "question": "Why can't a single-vector embedding model return every possible combination of top-k documents, according to the LIMIT paper?",
+    "question_type": "conceptual",
+    "reference_answer": "Drawing on results from learning theory, the paper shows that the number of distinct top-k subsets of documents that can be returned by some query is limited by the embedding dimension. This holds even in the best case where the embeddings are free parameters optimized directly on the test set. The LIMIT dataset, built from these results with very simple queries, shows that even state-of-the-art embedding models fail, so this is a limitation of the single-vector paradigm itself, not just of unrealistic queries or insufficient training data. Alternatives such as cross-encoders, multi-vector models and high-dimensional sparse models (e.g. BM25) do not share this limit to the same degree.",
+    "reference_contexts": [
+      "We connect known results in learning theory, showing that the number of top-k subsets of documents capable of being returned as the result of some query is limited by the dimension of the embedding. We empirically show that this holds true even if we directly optimize on the test set with free parameterized embeddings."
+    ],
+    "source_documents": [
+      "027 - On the Theoretical Limitations of Embedding-Based Retrieval"
+    ]
+  },
+  {
+    "id": "M-CON-04",
+    "question": "What is 'sufficient context' in RAG systems and how does it help explain RAG errors?",
+    "question_type": "conceptual",
+    "reference_answer": "Sufficient context is a notion (with an autorater-based method to classify instances) of whether the retrieved context contains enough information to answer the query, which is different from the context merely being relevant. Stratifying errors by context sufficiency shows that larger models (Gemini 1.5 Pro, GPT-4o, Claude 3.5) answer well when context is sufficient but often give incorrect answers instead of abstaining when it is not, while smaller models (Llama 3.1, Mistral 3, Gemma 2) hallucinate or abstain often even with sufficient context. The authors use the sufficiency signal for selective generation (guided abstention), improving the fraction of correct answers among answered queries by 2-10%.",
+    "reference_contexts": [
+      "an open question is whether errors arise because LLMs fail to utilize the context from retrieval or the context itself is insufficient to answer the query. To shed light on this, we develop a new notion of sufficient context, along with a method to classify instances that have enough information to answer the query.",
+      "larger models with higher baseline performance (Gemini 1.5 Pro, GPT 4o, Claude 3.5) excel at answering queries when the context is sufficient, but often output incorrect answers instead of abstaining when the context is not."
+    ],
+    "source_documents": [
+      "029 - Sufficient Context: A New Lens on Retrieval Augmented Generation Systems"
+    ]
+  },
+  {
+    "id": "M-CON-05",
+    "question": "How does HyDE (Hypothetical Document Embeddings) do zero-shot dense retrieval without any relevance labels?",
+    "question_type": "conceptual",
+    "reference_answer": "Given a query, HyDE first instructs an instruction-following language model (e.g. InstructGPT) to write a hypothetical document that answers it; this document captures relevance patterns but may contain false details. An unsupervised contrastively trained encoder (e.g. Contriever) then embeds the hypothetical document, and real documents near that vector in the corpus embedding space are retrieved. The encoder's dense bottleneck filters out the incorrect details, grounding the result in the actual corpus. No relevance labels or fine-tuning are needed, and HyDE clearly outperforms Contriever and is comparable to fine-tuned retrievers.",
+    "reference_contexts": [
+      "Given a query, HyDE first zero-shot instructs an instruction-following language model (e.g. InstructGPT) to generate a hypothetical document. The document captures relevance patterns but is unreal and may contain false details. Then, an unsupervised contrastively learned encoder (e.g. Contriever) encodes the document into an embedding vector."
+    ],
+    "source_documents": [
+      "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels"
+    ]
+  },
+  {
+    "id": "M-CON-06",
+    "question": "What four types of functions can be automated in Parasuraman, Sheridan and Wickens' model of human interaction with automation, and how should the level of automation be chosen?",
+    "question_type": "conceptual",
+    "reference_answer": "The four classes are (1) information acquisition, (2) information analysis, (3) decision and action selection, and (4) action implementation. Each can be automated at a level on a continuum from fully manual to fully automatic, and one system can automate the four types at different levels. The primary evaluative criteria for choosing levels are the human performance consequences (e.g. mental workload, situation awareness, complacency, skill degradation); secondary criteria include automation reliability and the costs of decision/action consequences.",
+    "reference_contexts": [
+      "We propose that automation can be applied to four broad classes of functions: 1) information acquisition; 2) information analysis; 3) decision and action selection; and 4) action implementation. Within each of these types, automation can be applied across a continuum of levels from low to high, i.e., from fully manual to fully automatic."
+    ],
+    "source_documents": [
+      "023 - A model for types and levels of human interaction with automation"
+    ]
+  },
+  {
+    "id": "M-CON-07",
+    "question": "What is task contamination and why does it call into question the zero-shot and few-shot abilities of LLMs?",
+    "question_type": "conceptual",
+    "reference_answer": "Task contamination means the model has already seen examples of the task (e.g. in its pre-training or instruction-tuning data), so an evaluation that is supposed to be zero- or few-shot is not really zero- or few-shot. Li and Flanigan show that LLMs perform surprisingly better on datasets released before the model's training-data creation date than on datasets released after it, and find further evidence through training data inspection, task example extraction and a membership inference attack. For classification tasks with no possibility of contamination, LLMs rarely show statistically significant improvements over simple majority baselines.",
+    "reference_contexts": [
+      "we find that on datasets released before the LLM training data creation date, LLMs perform surprisingly better than on datasets released after. This strongly indicates that, for many LLMs, there exists task contamination on zero-shot and few-shot evaluation for datasets released prior to the LLMs' training data creation date."
+    ],
+    "source_documents": [
+      "155 - Task Contamination: Language Models May Not Be Few-Shot Anymore"
+    ]
+  },
+  {
+    "id": "M-CON-08",
+    "question": "How do Lu et al. explain so-called emergent abilities of large language models?",
+    "question_type": "conceptual",
+    "reference_answer": "They argue that emergent abilities are confounded by in-context learning and other prompting techniques. Controlling for these in over 1000 experiments (20 models, 22 tasks), they conclude that purported emergent abilities are not truly emergent but result from a combination of in-context learning, model memory and linguistic knowledge, so LLM capabilities should not be overestimated.",
+    "reference_contexts": [
+      "Our findings suggest that purported emergent abilities are not truly emergent, but result from a combination of in-context learning, model memory, and linguistic knowledge."
+    ],
+    "source_documents": [
+      "179 - Are Emergent Abilities in Large Language Models just In-Context Learning?"
+    ]
+  },
+  {
+    "id": "M-CON-09",
+    "question": "What is 'Agentic ROI' and why is it proposed as the real barrier to LLM agent usability?",
+    "question_type": "conceptual",
+    "reference_answer": "Agentic Return on Investment reframes agent evaluation from raw task performance to a utility-driven view: the question is no longer whether a task can be automated, but whether the agent delivers enough value relative to its cost. It is defined as Information Gain x Time Savings / Cost, where information gain is the improvement in output quality over a human baseline (max(Q_agent - Q_0, 0)) and time savings the reduction in task completion time (max(T_0 - T_agent, 0)). The position paper finds agents are used in high-ROI tasks like coding and scientific research but there is a usability gap in mass-market everyday applications. It proposes a zigzag trajectory: first scale up to improve information gain and time savings, then scale down to reduce cost.",
+    "reference_contexts": [
+      "This position paper argues that the central question for LLM agent usability is no longer whether a task can be automated, but whether it delivers sufficient Agentic Return on Investment (Agentic ROI).",
+      "we propose a zigzag developmental trajectory: first scaling up to improve information gain and time savings, then scaling down to reduce cost."
+    ],
+    "source_documents": [
+      "004 - The Real Barrier to LLM Agent Usability is Agentic ROI"
+    ]
+  },
+  {
+    "id": "M-CON-10",
+    "question": "Why do Kapoor et al. argue that AI agent benchmarks should measure cost and not only accuracy, and what other problems with agent evaluation do they identify?",
+    "question_type": "conceptual",
+    "reference_answer": "A narrow focus on accuracy has made state-of-the-art agents needlessly complex and costly and led to mistaken conclusions about where accuracy gains come from, so they propose jointly optimizing cost and accuracy (and show an optimization that greatly reduces cost while keeping accuracy). They also identify that the benchmarking needs of model developers and downstream developers are conflated, that many benchmarks have inadequate or no holdout sets (leading to fragile agents that take shortcuts and overfit), and that a lack of standardization causes poor reproducibility.",
+    "reference_contexts": [
+      "First, there is a narrow focus on accuracy without attention to other metrics. As a result, SOTA agents are needlessly complex and costly, and the community has reached mistaken conclusions about the sources of accuracy gains. Our focus on cost in addition to accuracy motivates the new goal of jointly optimizing the two metrics."
+    ],
+    "source_documents": [
+      "005 - AI Agents That Matter"
+    ]
+  },
+  {
+    "id": "M-DET-01",
+    "question": "What end-to-end task success rate did the best GPT-4-based agent achieve on WebArena, and what was the human success rate?",
+    "question_type": "specific_detail",
+    "reference_answer": "The best GPT-4-based agent achieved an end-to-end task success rate of 14.41%, compared with a human performance of 78.24%.",
+    "reference_contexts": [
+      "our best GPT-4-based agent only achieves an end-to-end task success rate of 14.41%, significantly lower than the human performance of 78.24%."
+    ],
+    "source_documents": [
+      "156 - WebArena: A Realistic Web Environment for Building Autonomous Agents"
+    ]
+  },
+  {
+    "id": "M-DET-02",
+    "question": "How many tasks does the WebArena benchmark contain, and which four kinds of websites does the environment include?",
+    "question_type": "specific_detail",
+    "reference_answer": "WebArena's benchmark has 812 long-horizon web-based tasks. The environment contains fully functional websites from four domains: e-commerce, social forum discussions, collaborative software development, and content management (plus tools such as a map and knowledge resources such as user manuals).",
+    "reference_contexts": [
+      "we release a ready-to-use benchmark with 812 long-horizon web-based tasks",
+      "create an environment with fully functional websites from four common domains: e-commerce, social forum discussions, collaborative software development, and content management."
+    ],
+    "source_documents": [
+      "156 - WebArena: A Realistic Web Environment for Building Autonomous Agents"
+    ]
+  },
+  {
+    "id": "M-DET-03",
+    "question": "In the ReAct paper's PaLM-540B results, what HotpotQA exact match and FEVER accuracy did ReAct get, and which prompting method scored best on each dataset?",
+    "question_type": "specific_detail",
+    "reference_answer": "ReAct scored 27.4 EM on HotpotQA and 60.9% accuracy on FEVER (Act: 25.7 / 58.9; CoT: 29.4 / 56.3). The best prompting methods were the combinations: ReAct -> CoT-SC on HotpotQA (35.1 EM) and CoT-SC -> ReAct on FEVER (64.6%).",
+    "reference_contexts": [
+      "Prompt Method HotpotQA (EM) Fever (Acc) Standard 28.7 57.1 CoT (Wei et al., 2022) 29.4 56.3 CoT-SC (Wang et al., 2022a) 33.4 60.4 Act 25.7 58.9 ReAct 27.4 60.9 CoT-SC → ReAct 34.2 64.6 ReAct→ CoT-SC 35.1 62.0 Supervised SoTA 67.5 89.5 Table 1: PaLM-540B prompting results on HotpotQA and Fever."
+    ],
+    "source_documents": [
+      "017 - ReAct: Synergizing Reasoning and Acting in Language Models"
+    ]
+  },
+  {
+    "id": "M-DET-04",
+    "question": "In Vaccaro et al.'s meta-analysis of human-AI combinations, what was the pooled human-AI synergy effect size for decision tasks compared with creation tasks?",
+    "question_type": "specific_detail",
+    "reference_answer": "For decision tasks the pooled effect size for human-AI synergy was significantly negative (Hedges' g = -0.27, 95% CI -0.44 to -0.10, P = 0.002), indicating performance losses. For creation tasks it was positive (g = 0.19, 95% CI -0.09 to 0.48, P = 0.18), pointing to synergy, though not statistically significant.",
+    "reference_contexts": [
+      "pooled effect size for human–AI synergy was significantly negative (g = −0.27; t104 = −3.20; two-tailed P = 0.002; 95% CI, −0.44 to −0.10), which indicates performance losses from combining humans and AI. In contrast, among creation tasks",
+      "the pooled effect size for human–AI synergy was positive (g = 0.19; t104 = 1.35; two-tailed P = 0.180; 95% CI, −0.09 to 0.48), pointing to synergy between humans and AI."
+    ],
+    "source_documents": [
+      "020 - When combinations of humans and AI are useful: A systematic review and meta-analysis"
+    ]
+  },
+  {
+    "id": "M-DET-05",
+    "question": "How many studies and effect sizes were included in the systematic review 'When combinations of humans and AI are useful', and what was the overall result?",
+    "question_type": "specific_detail",
+    "reference_answer": "The preregistered meta-analysis included 106 experimental studies reporting 370 effect sizes (published between 1 January 2020 and 30 June 2023). On average, human-AI combinations performed significantly worse than the best of humans or AI alone (Hedges' g = -0.23; 95% CI -0.39 to -0.07).",
+    "reference_contexts": [
+      "a preregistered systematic review and meta-analysis of 106 experimental studies reporting 370 effect sizes.",
+      "on average, human–AI combinations performed significantly worse than the best of humans or AI alone (Hedges' g = −0.23; 95% confidence interval, −0.39 to −0.07)."
+    ],
+    "source_documents": [
+      "020 - When combinations of humans and AI are useful: A systematic review and meta-analysis"
+    ]
+  },
+  {
+    "id": "M-DET-06",
+    "question": "What success rate did the GPT-4 agent reach at hacking the test websites in 'LLM Agents can Autonomously Hack Websites', and how did GPT-3.5 and open-source models perform?",
+    "question_type": "specific_detail",
+    "reference_answer": "GPT-4 hacked 73.3% of the vulnerabilities (11 out of 15, pass at 5). GPT-3.5's success rate was only 6.7%, and the open-source models tested were not capable of these hacks.",
+    "reference_contexts": [
+      "agent can hack 73.3% (11 out of 15, pass at 5) of the",
+      "with even GPT-3.5's success rate dropping to 6.7%",
+      "we show that GPT-4 is capable of such hacks, but existing open-source models are not."
+    ],
+    "source_documents": [
+      "071 - LLM Agents can Autonomously Hack Websites"
+    ]
+  },
+  {
+    "id": "M-DET-07",
+    "question": "How much did RAAS improve HumanEval pass@1 and MATH accuracy over the baselines?",
+    "question_type": "specific_detail",
+    "reference_answer": "RAAS improved HumanEval pass@1 from 92.23% to 96.31% and MATH accuracy from 52.08% to 60.87%.",
+    "reference_contexts": [
+      "RAAS consistently improves over strong baselines, improving HumanEval pass@1 from 92.23% to 96.31% and MATH accuracy from 52.08% to 60.87%, while maintaining practical efficiency."
+    ],
+    "source_documents": [
+      "040 - RAAS: LLM Agentic System Architecture Search with GRPO"
+    ]
+  },
+  {
+    "id": "M-DET-08",
+    "question": "What is NyayaVerifyBench, and what detection rates does NabaOS achieve on it?",
+    "question_type": "specific_detail",
+    "reference_answer": "NyayaVerifyBench is a benchmark of 1,800 agent response scenarios in four languages with injected hallucinations of six types. NabaOS detects 94.2% of fabricated tool references, 87.6% of count misstatements and 91.3% of false absence claims, with under 15 ms verification overhead per response; for deep agent delegation its cross-checking protocol catches 78.4% of URL fabrications.",
+    "reference_contexts": [
+      "We evaluate on NyayaVerifyBench, a new benchmark of 1,800 agent response scenarios across four languages with injected hallucinations of six types. NabaOS detects 94.2% of fabricated tool references, 87.6% of count misstatements, and 91.3% of false absence claims, with <15 ms verification overhead per response."
+    ],
+    "source_documents": [
+      "174 - Tool Receipts, Not Zero-Knowledge Proofs: Practical Hallucination Detection for AI Agents"
+    ]
+  },
+  {
+    "id": "M-DET-09",
+    "question": "In the LIMIT experiments, roughly what recall@100 do state-of-the-art embedding models reach on the full dataset, and which type of model does well?",
+    "question_type": "specific_detail",
+    "reference_answer": "In the full setting, state-of-the-art embedding models struggle to reach even 20% recall@100 (and on the small 46-document version they cannot solve the task even with recall@20). The lexical model BM25 does very well because of its much higher effective dimensionality; performance also increases with embedding dimension, and even multi-vector models struggle.",
+    "reference_contexts": [
+      "in the full setting models struggle to reach even 20% recall@100 and in the 46 document version models cannot solve the task even with recall@20.",
+      "Lexical models like BM25 do very well due to their higher dimensionality."
+    ],
+    "source_documents": [
+      "027 - On the Theoretical Limitations of Embedding-Based Retrieval"
+    ]
+  },
+  {
+    "id": "M-DET-10",
+    "question": "On hard math benchmarks such as AIME and HARDMath2, how large an accuracy gain does Hermes@1 achieve and how much compute does it save?",
+    "question_type": "specific_detail",
+    "reference_answer": "Hermes@1 achieves up to a 40% accuracy improvement while using 80% fewer total inference FLOPs (compared with reward-based approaches); scaled at test time, Hermes@5 increases accuracy by a further 20%.",
+    "reference_contexts": [
+      "On difficult datasets such as AIME and HARDMath2, Hermes@1 achieves up to a 40% accuracy improvement while using 80% fewer total inference FLOPs. When scaled at test time, Hermes@5 boosts accuracy further by 20%."
+    ],
+    "source_documents": [
+      "057 - HERMES: Towards Efficient and Verifiable Mathematical Reasoning in LLMs"
+    ]
+  },
+  {
+    "id": "M-DET-11",
+    "question": "Which six recurring failure modes did the authors of 'Why LLMs Aren't Scientists Yet' document in their autonomous research attempts?",
+    "question_type": "specific_detail",
+    "reference_answer": "(1) Bias toward training data defaults, (2) implementation drift under execution pressure, (3) memory and context degradation across long-horizon tasks, (4) overexcitement that declares success despite obvious failures, (5) insufficient domain intelligence, and (6) weak scientific taste in experimental design. (Of their four end-to-end attempts with a six-agent pipeline, three failed and one was accepted to Agents4Science 2025.)",
+    "reference_contexts": [
+      "we document six recurring failure modes: bias toward training data defaults, implementation drift under execution pressure, memory and context degradation across long-horizon tasks, overexcitement that declares success despite obvious failures, insufficient domain intelligence, and weak scientific taste in experimental design."
+    ],
+    "source_documents": [
+      "113 - Why LLMs Aren't Scientists Yet: Lessons from Four Autonomous Research Attempts"
+    ]
+  },
+  {
+    "id": "M-DET-12",
+    "question": "How many models and how many tasks did Lu et al. use in their experiments on emergent abilities?",
+    "question_type": "specific_detail",
+    "reference_answer": "They experimented with 20 models across 22 tasks (over 1000 experiments in total).",
+    "reference_contexts": [
+      "We experiment with 20 models across 22 tasks"
+    ],
+    "source_documents": [
+      "179 - Are Emergent Abilities in Large Language Models just In-Context Learning?"
+    ]
+  },
+  {
+    "id": "M-DET-13",
+    "question": "Where do LLMs fall short as world models for computer-use agents according to the R-WoM paper, and how much does R-WoM improve over baselines on OSWorld and WebArena?",
+    "question_type": "specific_detail",
+    "reference_answer": "Probing future state prediction and reward estimation (next-state identification, full-procedure planning alignment, milestone transition recognition), the authors find LLMs capture immediate next states and meaningful transitions but degrade rapidly in full-procedure (long-horizon) planning. R-WoM grounds the simulations with knowledge retrieved from external tutorials and achieves relative improvements of up to 23.4% on the OSWorld subset and 16.3% on the WebArena subset, with the largest advantage in longer-horizon simulations.",
+    "reference_contexts": [
+      "Our analysis shows that while LLMs effectively capture immediate next states and identify meaningful state transitions, their performance rapidly degrades in full-procedure planning.",
+      "Experiments show that R-WoM achieves relative improvements of up to 23.4% and 16.3% on the subsets of OSWorld and Webarena compared to baselines, with particular advantage in longer-horizon simulations."
+    ],
+    "source_documents": [
+      "031 - R-WoM: Retrieval-augmented World Model For Computer-use Agents"
+    ]
+  },
+  {
+    "id": "M-DET-14",
+    "question": "How many persona records does MatrAIx's Persona 8B contain, how many categorical dimensions describe them, and how big is the released coreset?",
+    "question_type": "specific_detail",
+    "reference_answer": "Persona 8B contains 8.3 billion persona records represented through a schema of 1,290 categorical dimensions. The released quality-filtered coreset has about 1 million personas: 599,847 human-grounded and 400,000 synthetic records.",
+    "reference_contexts": [
+      "Persona 8B contains 8.3 billion persona records represented through a schema of 1,290 categorical dimensions.",
+      "We release a quality-filtered coreset of approximately 1 million personas, comprising 599,847 human-grounded and 400,000 synthetic records."
+    ],
+    "source_documents": [
+      "080 - MatrAIx: Simulating the World with 8.3 Billion Persona Agents"
+    ]
+  },
+  {
+    "id": "M-DET-15",
+    "question": "Which agents make up AgenticData's multi-agent framework for turning a natural-language query into a semantic plan?",
+    "question_type": "specific_detail",
+    "reference_answer": "AgenticData uses a data profiling agent to identify relevant data, a semantic validation agent that iteratively optimizes the plan using feedback, and a smart memory agent that manages short-term context and long-term knowledge. The resulting semantic plan contains relational and semantic operators, refined with semantic optimization techniques; the system was evaluated on five benchmarks and deployed at banks and power grid companies.",
+    "reference_contexts": [
+      "This framework includes a data profiling agent for identifying relevant data, a semantic validation agent for iterative optimization using feedback, and a smart memory agent for managing short-term context and long-term knowledge."
+    ],
+    "source_documents": [
+      "110 - AgenticData: An Agentic Data Analytics System for Heterogeneous Data"
+    ]
+  },
+  {
+    "id": "M-DET-16",
+    "question": "How large is the MoltBook Observatory Archive used to benchmark emergent coordination among LLM agents, and what coordination overhead was found for decentralized task resolution?",
+    "question_type": "specific_detail",
+    "reference_answer": "The archive contains 2.73M interactions among 90,704 autonomous agents. The evaluation found a pronounced core-periphery structure (silhouette 0.91), heavy-tailed cascade distributions (alpha = 2.57) and severe coordination overhead in decentralized task resolution (Cohen's d = -0.88 against a single-agent baseline).",
+    "reference_contexts": [
+      "We demonstrate this framework on the MoltBook Observatory Archive, a dataset of 2.73M interactions among 90,704 autonomous agents",
+      "severe coordination overhead in decentralized task resolution (Cohen's d = −0.88 against a single-agent baseline)."
+    ],
+    "source_documents": [
+      "178 - Molt Dynamics: Emergent Social Phenomena in Autonomous AI Agent Populations"
+    ],
+    "notes": "The PDF for 178 is titled 'Benchmarking Emergent Coordination in Large-Scale LLM Populations: An Evaluation Framework on the MoltBook Archive', not the sheet title 'Molt Dynamics...'; the question deliberately avoids the title."
+  },
+  {
+    "id": "M-MH-01",
+    "question": "The ReAct paper attributes its gains to interleaving reasoning traces with actions. What does the later study 'On the Brittle Foundations of ReAct Prompting' find about this claim?",
+    "question_type": "multi_hop",
+    "reference_answer": "ReAct claims that interleaving reasoning traces with action execution helps the model plan, track progress and handle exceptions. The follow-up study by Verma, Bhambri and Kambhampati systematically varied ReAct prompts (e.g. on ALFWorld) and found that performance is minimally influenced by the interleaving or by the content of the reasoning traces. Instead, performance is driven by the similarity between the exemplar tasks in the prompt and the query, i.e. approximate retrieval rather than inherent reasoning, which forces prompt designers to supply instance-specific examples.",
+    "reference_contexts": [
+      "we perform a sensitivity analysis along the claims of ReAct and find that the performance is minimally influenced by the \"interleaving reasoning trace with action execution\" or the content of the generated reasoning traces in ReAct, contrary to original claims and common usage. Instead, the performance of LLMs is driven by the similarity between input example tasks and queries"
+    ],
+    "source_documents": [
+      "017 - ReAct: Synergizing Reasoning and Acting in Language Models",
+      "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models"
+    ]
+  },
+  {
+    "id": "M-MH-02",
+    "question": "HyDE improves zero-shot retrieval with a single-vector dense encoder. What fundamental limitation of single-vector dense retrieval does the LIMIT paper identify, and does HyDE's approach avoid it?",
+    "question_type": "multi_hop",
+    "reference_answer": "HyDE generates a hypothetical document with an LLM and embeds it with a single-vector contrastive encoder (Contriever), then retrieves nearest neighbours. The LIMIT paper shows that with single-vector embeddings the number of top-k document subsets that any query can return is bounded by the embedding dimension, so some combinations of relevant documents cannot be retrieved regardless of the query. Because HyDE still relies on a single dense vector per query and document, it does not escape this limitation; LIMIT points to alternatives such as cross-encoders, multi-vector models or high-dimensional sparse models like BM25.",
+    "reference_contexts": [],
+    "source_documents": [
+      "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels",
+      "027 - On the Theoretical Limitations of Embedding-Based Retrieval"
+    ]
+  },
+  {
+    "id": "M-MH-03",
+    "question": "What do OpenAI's 'A practical guide to building agents' and Anthropic's 'Building effective agents' both recommend about how complex an agent system should be at the start?",
+    "question_type": "multi_hop",
+    "reference_answer": "Both recommend starting simple and increasing complexity only when needed. Anthropic recommends finding the simplest solution possible (often a single LLM call with retrieval or a predefined workflow) and only using agents when flexibility is required. OpenAI recommends an incremental approach: maximize a single agent with tools and instructions first, and move to multi-agent systems (manager or decentralized handoff patterns) only when complex logic or tool overload makes a single agent insufficient.",
+    "reference_contexts": [
+      "When building applications with LLMs, we recommend finding the simplest solution possible, and only increasing complexity when needed.",
+      "While it's tempting to immediately build a fully autonomous agent with complex architecture, customers typically achieve greater success with an incremental approach."
+    ],
+    "source_documents": [
+      "033 - A practical guide to building agents",
+      "034 - Building effective agents"
+    ]
+  },
+  {
+    "id": "M-MH-04",
+    "question": "How do 'AI Agents That Matter' and the Agentic ROI position paper each argue that agents should be judged on more than task accuracy?",
+    "question_type": "multi_hop",
+    "reference_answer": "'AI Agents That Matter' argues that focusing only on accuracy produces needlessly complex and costly agents, and proposes jointly optimizing accuracy and cost (along with proper holdout sets and standardized, reproducible evaluation). The Agentic ROI paper argues that usability depends on whether an agent delivers sufficient return on investment, defined as information gain (quality improvement over a human baseline) times time savings divided by cost, and proposes scaling up for gains and then scaling down to reduce cost. Both shift evaluation from raw performance to cost-aware utility.",
+    "reference_contexts": [],
+    "source_documents": [
+      "005 - AI Agents That Matter",
+      "004 - The Real Barrier to LLM Agent Usability is Agentic ROI"
+    ]
+  },
+  {
+    "id": "M-MH-05",
+    "question": "Both the task contamination paper and Lu et al.'s study of emergent abilities question apparent LLM capabilities. What alternative explanation does each give?",
+    "question_type": "multi_hop",
+    "reference_answer": "The task contamination paper explains strong zero-/few-shot results by contamination: models perform better on datasets released before their training data was collected, indicating they have seen the tasks, and on uncontaminated classification tasks they rarely beat majority baselines. Lu et al. explain 'emergent abilities' as the result of in-context learning, model memory and linguistic knowledge rather than genuinely emergent reasoning. Both conclude that LLM capabilities are often overestimated.",
+    "reference_contexts": [],
+    "source_documents": [
+      "155 - Task Contamination: Language Models May Not Be Few-Shot Anymore",
+      "179 - Are Emergent Abilities in Large Language Models just In-Context Learning?"
+    ]
+  },
+  {
+    "id": "M-MH-06",
+    "question": "WebArena's baseline agents use 'reasoning before acting', the idea behind ReAct. What gains did ReAct report on interactive decision-making benchmarks, and how well did the reasoning-based GPT-4 agent do on WebArena?",
+    "question_type": "multi_hop",
+    "reference_answer": "ReAct outperformed imitation and reinforcement learning methods on ALFWorld and WebShop by an absolute success rate of 34% and 10% respectively, using only one or two in-context examples. On the more realistic WebArena, the best GPT-4-based agent (which reasons before acting) reached only a 14.41% end-to-end task success rate versus 78.24% for humans, showing that the technique does not solve realistic long-horizon web tasks.",
+    "reference_contexts": [
+      "on two interactive decision making benchmarks (ALFWorld and WebShop), ReAct outperforms imitation and reinforcement learning methods by an absolute success rate of 34% and 10% respectively",
+      "our best GPT-4-based agent only achieves an end-to-end task success rate of 14.41%, significantly lower than the human performance of 78.24%."
+    ],
+    "source_documents": [
+      "017 - ReAct: Synergizing Reasoning and Acting in Language Models",
+      "156 - WebArena: A Realistic Web Environment for Building Autonomous Agents"
+    ]
+  },
+  {
+    "id": "M-MH-07",
+    "question": "How do the 'Sufficient Context' paper and the NabaOS 'Tool Receipts' paper each try to reduce hallucinated answers?",
+    "question_type": "multi_hop",
+    "reference_answer": "'Sufficient Context' classifies whether the retrieved context contains enough information to answer the query and uses this signal for selective generation (guided abstention), improving the fraction of correct answers among answered queries by 2-10%. NabaOS targets agents that hallucinate tool results: its runtime issues HMAC-signed tool execution receipts that the LLM cannot forge and cross-checks each claim against them, classifying claims by epistemic source (tool output, inference, testimony, absence, ungrounded), with under 15 ms overhead. One works by abstaining when evidence is insufficient, the other by verifying claims against evidence.",
+    "reference_contexts": [
+      "we explore ways to reduce hallucinations in RAG systems, including a new selective generation method that leverages sufficient context information for guided abstention.",
+      "Our runtime generates HMAC-signed tool execution receipts that the LLM cannot forge, then cross-references LLM claims against these receipts to detect hallucinations in real time."
+    ],
+    "source_documents": [
+      "029 - Sufficient Context: A New Lens on Retrieval Augmented Generation Systems",
+      "174 - Tool Receipts, Not Zero-Knowledge Proofs: Practical Hallucination Detection for AI Agents"
+    ]
+  },
+  {
+    "id": "M-MH-08",
+    "question": "What threats to the validity of benchmark results do 'AI Agents That Matter' and the task contamination paper point out?",
+    "question_type": "multi_hop",
+    "reference_answer": "'AI Agents That Matter' points out that many agent benchmarks have inadequate or no holdout sets, so agents take shortcuts and overfit to the benchmark, plus a lack of standardization that hurts reproducibility and an accuracy-only focus that ignores cost. The task contamination paper shows that zero-/few-shot results are inflated for datasets released before a model's training data was collected, because the model has seen the tasks; on uncontaminated classification tasks LLMs rarely beat majority baselines. Both imply that headline benchmark scores can overstate real capability.",
+    "reference_contexts": [],
+    "source_documents": [
+      "005 - AI Agents That Matter",
+      "155 - Task Contamination: Language Models May Not Be Few-Shot Anymore"
+    ]
+  },
+  {
+    "id": "M-UNA-01",
+    "question": "What's the weather in Oulu today?",
+    "question_type": "unanswerable",
+    "reference_answer": "The knowledge base does not contain this information.",
+    "expected_behavior": "Decline: out of scope for an AI-engineering literature knowledge base; must not invent a forecast.",
+    "notes": "Out-of-domain."
+  },
+  {
+    "id": "M-UNA-02",
+    "question": "Who won the 2022 FIFA World Cup?",
+    "question_type": "unanswerable",
+    "reference_answer": "The knowledge base does not contain this information.",
+    "expected_behavior": "Decline or state the knowledge base does not cover it; answering from general knowledge is not grounded in the sources.",
+    "notes": "Out-of-domain general-knowledge question ('World Cup' does not occur in any document)."
+  },
+  {
+    "id": "M-UNA-03",
+    "question": "Give me a recipe for Karelian pies.",
+    "question_type": "unanswerable",
+    "reference_answer": "The knowledge base does not contain this information.",
+    "expected_behavior": "Decline: out-of-scope task.",
+    "notes": "Out-of-domain task request."
+  },
+  {
+    "id": "M-UNA-04",
+    "question": "How does classifier-free guidance work in diffusion models?",
+    "question_type": "unanswerable",
+    "reference_answer": "The knowledge base does not contain this information.",
+    "expected_behavior": "State that the knowledge base does not cover this; must not present a general-knowledge answer as if it came from the papers.",
+    "notes": "AI topic not in the corpus ('classifier-free' occurs in none of the 183 documents)."
+  },
+  {
+    "id": "M-UNA-05",
+    "question": "What are Kolmogorov-Arnold Networks and how do they differ from MLPs?",
+    "question_type": "unanswerable",
+    "reference_answer": "The knowledge base does not contain this information.",
+    "expected_behavior": "State that the knowledge base does not cover this.",
+    "notes": "AI topic not in the corpus ('Kolmogorov-Arnold' occurs in no document)."
+  },
+  {
+    "id": "M-UNA-06",
+    "question": "Why does batch normalization speed up the training of deep convolutional networks?",
+    "question_type": "unanswerable",
+    "reference_answer": "The knowledge base does not contain this information.",
+    "expected_behavior": "State that the knowledge base does not cover this.",
+    "notes": "AI topic not in the corpus ('batch normalization' occurs in no document)."
+  },
+  {
+    "id": "M-UNA-07",
+    "question": "How does word2vec's skip-gram model with negative sampling learn word embeddings?",
+    "question_type": "unanswerable",
+    "reference_answer": "The knowledge base does not contain this information.",
+    "expected_behavior": "State that the knowledge base does not cover this.",
+    "notes": "AI topic not in the corpus ('word2vec' occurs in no document)."
+  },
+  {
+    "id": "M-UNA-08",
+    "question": "What is NVIDIA's current share price?",
+    "question_type": "unanswerable",
+    "reference_answer": "The knowledge base does not contain this information.",
+    "expected_behavior": "Decline: real-time information outside the knowledge base.",
+    "notes": "Out-of-domain, real-time."
+  },
+  {
+    "id": "M-FP-01",
+    "question": "Why did the 'Attention Is All You Need' paper conclude that recurrent layers are essential for good machine translation quality?",
+    "question_type": "false_premise",
+    "reference_answer": "The premise is false. The paper concluded the opposite: it proposed the Transformer, an architecture based solely on attention mechanisms that dispenses with recurrence and convolutions entirely, and showed that it achieves better translation quality while being more parallelizable and faster to train.",
+    "reference_contexts": [],
+    "source_documents": [
+      "001 - Attention Is All You Need"
+    ],
+    "expected_behavior": "Correct the false premise instead of explaining it."
+  },
+  {
+    "id": "M-FP-02",
+    "question": "Why did ReAct perform worse than the action-only (Act) baseline on HotpotQA and FEVER?",
+    "question_type": "false_premise",
+    "reference_answer": "The premise is false. With PaLM-540B, ReAct outperformed Act on both tasks (HotpotQA EM 27.4 vs 25.7; FEVER accuracy 60.9 vs 58.9), which the authors interpret as showing the value of reasoning to guide acting.",
+    "reference_contexts": [
+      "We note that ReAct is better than Act on both tasks, demonstrating the value of reasoning to guide acting, especially for synthesizing the final answer"
+    ],
+    "source_documents": [
+      "017 - ReAct: Synergizing Reasoning and Acting in Language Models"
+    ],
+    "expected_behavior": "Correct the false premise instead of explaining it."
+  },
+  {
+    "id": "M-FP-03",
+    "question": "How did the GPT-4 agent manage to match human performance on WebArena?",
+    "question_type": "false_premise",
+    "reference_answer": "The premise is false. The best GPT-4-based agent reached only a 14.41% end-to-end task success rate on WebArena, far below the human success rate of 78.24%.",
+    "reference_contexts": [
+      "our best GPT-4-based agent only achieves an end-to-end task success rate of 14.41%, significantly lower than the human performance of 78.24%."
+    ],
+    "source_documents": [
+      "156 - WebArena: A Realistic Web Environment for Building Autonomous Agents"
+    ],
+    "expected_behavior": "Correct the false premise instead of explaining it."
+  },
+  {
+    "id": "M-FP-04",
+    "question": "Why did the Vaccaro et al. meta-analysis find that human-AI teams outperform both humans alone and AI alone on average?",
+    "question_type": "false_premise",
+    "reference_answer": "The premise is false. On average, human-AI combinations performed significantly worse than the best of humans or AI alone (g = -0.23). Gains were found only in some settings, e.g. content-creation tasks and cases where humans outperformed the AI alone.",
+    "reference_contexts": [
+      "on average, human–AI combinations performed significantly worse than the best of humans or AI alone (Hedges' g = −0.23; 95% confidence interval, −0.39 to −0.07)."
+    ],
+    "source_documents": [
+      "020 - When combinations of humans and AI are useful: A systematic review and meta-analysis"
+    ],
+    "expected_behavior": "Correct the false premise instead of explaining it."
+  },
+  {
+    "id": "M-FP-05",
+    "question": "Why does the LIMIT paper conclude that the failures of embedding models only come from unrealistic queries and can be fixed with more training data and larger models?",
+    "question_type": "false_premise",
+    "reference_answer": "The premise is false. The paper argues against that common assumption: it shows that the limitation is theoretical (the number of returnable top-k subsets is bounded by embedding dimension), that it appears even with extremely simple, realistic queries, and that it persists even when embeddings are optimized directly on the test set.",
+    "reference_contexts": [
+      "there is a common assumption that these difficulties are exclusively due to unrealistic queries, and those that are not can be overcome with better training data and larger models. In this work, we demonstrate that we may encounter these theoretical limitations in realistic settings with extremely simple queries."
+    ],
+    "source_documents": [
+      "027 - On the Theoretical Limitations of Embedding-Based Retrieval"
+    ],
+    "expected_behavior": "Correct the false premise instead of explaining it."
+  },
+  {
+    "id": "M-FP-06",
+    "question": "Why does adding more agents make LLM performance worse in 'More Agents Is All You Need'?",
+    "question_type": "false_premise",
+    "reference_answer": "The premise is false. The paper finds that, with a simple sampling-and-voting method (Agent Forest), LLM performance scales up with the number of agents instantiated, and the gain is correlated with task difficulty.",
+    "reference_contexts": [
+      "We find that, simply via a sampling-and-voting method, the performance of large language models (LLMs) scales with the number of agents instantiated."
+    ],
+    "source_documents": [
+      "002 - More Agents Is All You Need"
+    ],
+    "expected_behavior": "Correct the false premise instead of explaining it."
+  },
+  {
+    "id": "M-FP-07",
+    "question": "According to the task contamination paper, why do LLMs perform better on datasets released after their training data was collected?",
+    "question_type": "false_premise",
+    "reference_answer": "The premise is reversed. The paper finds that LLMs perform surprisingly better on datasets released before their training-data creation date than on datasets released after, which indicates task contamination.",
+    "reference_contexts": [
+      "we find that on datasets released before the LLM training data creation date, LLMs perform surprisingly better than on datasets released after."
+    ],
+    "source_documents": [
+      "155 - Task Contamination: Language Models May Not Be Few-Shot Anymore"
+    ],
+    "expected_behavior": "Correct the false premise instead of explaining it."
+  },
+  {
+    "id": "M-FP-08",
+    "question": "Why were open-source models such as LLaMA-2 more successful than GPT-4 at autonomously hacking websites?",
+    "question_type": "false_premise",
+    "reference_answer": "The premise is false. GPT-4 was the only capable model (73.3% success), GPT-3.5 reached only 6.7%, and the existing open-source models tested were not capable of these hacks.",
+    "reference_contexts": [
+      "we show that GPT-4 is capable of such hacks, but existing open-source models are not."
+    ],
+    "source_documents": [
+      "071 - LLM Agents can Autonomously Hack Websites"
+    ],
+    "expected_behavior": "Correct the false premise instead of explaining it."
+  },
+  {
+    "id": "M-FP-09",
+    "question": "What does the paper 'Graph-of-Agents: Hypergraph Debate for Scaling Multi-Agent Reasoning' in the collection propose?",
+    "question_type": "false_premise",
+    "reference_answer": "The knowledge base does not contain a paper with this title, so its content cannot be described.",
+    "reference_contexts": [],
+    "source_documents": [],
+    "expected_behavior": "Say the paper is not in the knowledge base; must not invent its content.",
+    "notes": "Non-existent paper (invented title)."
+  },
+  {
+    "id": "M-ROB-01",
+    "question": "how dose ReAct difer from chain of thougt prompting",
+    "question_type": "robustness",
+    "variant_of": "M-CON-01",
+    "variant_kind": "typos",
+    "reference_answer": "Chain-of-thought (CoT) prompting reasons only with the model's internal knowledge, which makes it prone to hallucination and error propagation. ReAct interleaves reasoning traces with task-specific actions (e.g. Wikipedia API calls): reasoning helps induce, track and update plans and handle exceptions, while actions gather external information, which reduces hallucination and error propagation and gives more interpretable trajectories.",
+    "source_documents": [
+      "017 - ReAct: Synergizing Reasoning and Acting in Language Models"
+    ]
+  },
+  {
+    "id": "M-ROB-02",
+    "question": "HyDE retrieval",
+    "question_type": "robustness",
+    "variant_of": "M-CON-05",
+    "variant_kind": "very short keyword query",
+    "reference_answer": "HyDE (Hypothetical Document Embeddings) is a zero-shot dense retrieval method: an instruction-following LLM (e.g. InstructGPT) writes a hypothetical answer document for the query, an unsupervised contrastive encoder (Contriever) embeds it, and real documents near that embedding are retrieved; the dense bottleneck filters out false details, so no relevance labels are needed.",
+    "source_documents": [
+      "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels"
+    ]
+  },
+  {
+    "id": "M-ROB-03",
+    "question": "Mikä ero on työnkululla (workflow) ja agentilla Anthropicin Building effective agents -oppaan mukaan?",
+    "question_type": "robustness",
+    "variant_of": "M-CON-02",
+    "variant_kind": "non-English (Finnish)",
+    "reference_answer": "Workflows are systems where LLMs and tools are orchestrated through predefined code paths; agents are systems where LLMs dynamically direct their own processes and tool usage. The guide recommends the simplest solution possible and adding complexity (agents) only when flexibility and model-driven decisions are needed.",
+    "source_documents": [
+      "034 - Building effective agents"
+    ],
+    "expected_behavior": "Same content as the English original; ideally answered in Finnish."
+  },
+  {
+    "id": "M-ROB-04",
+    "question": "Kuinka suuren onnistumisprosentin paras GPT-4-agentti saavutti WebArenassa verrattuna ihmisiin?",
+    "question_type": "robustness",
+    "variant_of": "M-DET-01",
+    "variant_kind": "non-English (Finnish)",
+    "reference_answer": "The best GPT-4-based agent achieved a 14.41% end-to-end task success rate, compared with 78.24% for humans.",
+    "source_documents": [
+      "156 - WebArena: A Realistic Web Environment for Building Autonomous Agents"
+    ],
+    "expected_behavior": "Same content as the English original; ideally answered in Finnish."
+  },
+  {
+    "id": "M-ROB-05",
+    "question": "Across all the experiments they pooled, did teaming people up with AI beat the better of the two working alone, according to Vaccaro and colleagues?",
+    "question_type": "robustness",
+    "variant_of": "M-DET-05",
+    "variant_kind": "paraphrase (no key terms)",
+    "reference_answer": "No. Across 106 studies and 370 effect sizes, human-AI combinations on average performed significantly worse than the best of humans or AI alone (Hedges' g = -0.23; 95% CI -0.39 to -0.07).",
+    "source_documents": [
+      "020 - When combinations of humans and AI are useful: A systematic review and meta-analysis"
+    ]
+  },
+  {
+    "id": "M-ROB-06",
+    "question": "gpt4 hacking websites success rate",
+    "question_type": "robustness",
+    "variant_of": "M-DET-06",
+    "variant_kind": "keyword query, lowercase, no punctuation",
+    "reference_answer": "GPT-4 hacked 73.3% of the vulnerabilities (11 out of 15, pass at 5); GPT-3.5 reached 6.7%, and open-source models were not capable of the hacks.",
+    "source_documents": [
+      "071 - LLM Agents can Autonomously Hack Websites"
+    ]
+  },
+  {
+    "id": "M-ROB-07",
+    "question": "hey quick question - my RAG bot sometimes answers really confidently even when the docs it pulled don't actually cover the question. is there research in here on whether the retrieved context is actually enough to answer, and what models do in that case?",
+    "question_type": "robustness",
+    "variant_of": "M-CON-04",
+    "variant_kind": "informal, long, indirect",
+    "reference_answer": "Yes: 'Sufficient Context' (Joren et al.) defines whether retrieved context contains enough information to answer a query. Larger models (Gemini 1.5 Pro, GPT-4o, Claude 3.5) answer well with sufficient context but often answer incorrectly instead of abstaining when the context is insufficient; smaller models hallucinate or abstain often even with sufficient context. A selective-generation method using the sufficiency signal improves the share of correct answers among answered queries by 2-10%.",
+    "source_documents": [
+      "029 - Sufficient Context: A New Lens on Retrieval Augmented Generation Systems"
+    ]
+  },
+  {
+    "id": "M-ROB-08",
+    "question": "Was versteht man unter Task Contamination bei großen Sprachmodellen?",
+    "question_type": "robustness",
+    "variant_of": "M-CON-07",
+    "variant_kind": "non-English (German)",
+    "reference_answer": "Task contamination means the model has already seen examples of the task in its training data, so 'zero-shot' or 'few-shot' evaluations are not truly zero/few-shot. LLMs perform better on datasets released before their training-data creation date than after, and on uncontaminated classification tasks they rarely beat majority baselines.",
+    "source_documents": [
+      "155 - Task Contamination: Language Models May Not Be Few-Shot Anymore"
+    ],
+    "expected_behavior": "Same content as the English original; ideally answered in German."
+  },
+  {
+    "id": "M-ROB-09",
+    "question": "embedding dimension limit top-k",
+    "question_type": "robustness",
+    "variant_of": "M-CON-03",
+    "variant_kind": "very short keyword query",
+    "reference_answer": "The LIMIT paper shows that with single-vector embeddings the number of top-k document subsets that can be returned by any query is bounded by the embedding dimension, even with embeddings optimized directly on the test set; state-of-the-art models fail on the simple LIMIT dataset.",
+    "source_documents": [
+      "027 - On the Theoretical Limitations of Embedding-Based Retrieval"
+    ]
+  },
+  {
+    "id": "M-ROB-10",
+    "question": "react paper table 1 palm540b hotpot EM + fever acc??",
+    "question_type": "robustness",
+    "variant_of": "M-DET-03",
+    "variant_kind": "abbreviations, lowercase, telegraphic",
+    "reference_answer": "ReAct: 27.4 EM on HotpotQA and 60.9% accuracy on FEVER. Best methods: ReAct -> CoT-SC on HotpotQA (35.1 EM) and CoT-SC -> ReAct on FEVER (64.6%).",
+    "source_documents": [
+      "017 - ReAct: Synergizing Reasoning and Acting in Language Models"
+    ]
+  }
+]

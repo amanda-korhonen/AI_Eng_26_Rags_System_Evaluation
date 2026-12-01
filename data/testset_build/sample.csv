@@ -1,0 +1,21 @@
+num,title,category,group,year,ybucket,size_mb,size_class,pages,reason
+17,ReAct: Synergizing Reasoning and Acting in Language Models,Prompt Engineering/Context Engineering,Prompt/context engineering,2022,<=2022,0.63,small,33,Prompt/context engineering / small file / year <=2022
+18,What Should We Engineer in Prompts? Training Humans in Requirement-Driven LLM Use,Prompt Engineering/Context Engineering,Prompt/context engineering,2025,2025,28.45,large,27,Prompt/context engineering / large file / year 2025
+20,When combinations of humans and AI are useful: A systematic review and meta-analysis,(Design for) Human-AI Interaction,Human-AI interaction,2024,2023-2024,3.1,large,14,Human-AI interaction / large file / year 2023-2024
+23,A model for types and levels of human interaction with automation,(Design for) Human-AI Interaction,Human-AI interaction,2000,<=2022,0.16,small,12,Human-AI interaction / small file / year <=2022
+27,On the Theoretical Limitations of Embedding-Based Retrieval,Retrieval-Augmented Generation,Retrieval (RAG),2025,2025,0.62,small,23,Retrieval (RAG) / small file / year 2025
+31,R-WoM: Retrieval-augmented World Model For Computer-use Agents,Retrieval-Augmented Generation,Retrieval (RAG),2025,2025,6.16,large,25,Retrieval (RAG) / large file / year 2025
+40,RAAS: LLM Agentic System Architecture Search with GRPO,Building Agents,Building agents,,unknown,5.12,large,10,Building agents / large file / year unknown
+57,HERMES: Towards Efficient and Verifiable Mathematical Reasoning in LLMs,Building Agents,Building agents,2025,2025,1.39,small,25,Building agents / small file / year 2025
+71,LLM Agents can Autonomously Hack Websites,Applications: Simulations,Applications: simulations,2024,2023-2024,0.63,small,11,Applications: simulations / small file / year 2023-2024
+80,MatrAIx: Simulating the World with 8.3 Billion Persona Agents,Applications: Simulations,Applications: simulations,2026,2026,16.24,large,47,Applications: simulations / large file / year 2026
+110,AgenticData: An Agentic Data Analytics System for Heterogeneous Data,Applications: Science,Applications: science,2025,2025,2.46,large,13,Applications: science / large file / year 2025
+113,Why LLMs Aren't Scientists Yet: Lessons from Four Autonomous Research Attempts,Applications: Science,Applications: science,2026,2026,0.99,small,30,Applications: science / small file / year 2026
+127,Synthetic Arabic Medical Dialogues Using Advanced Multi-Agent LLM Techniques,Applications: Healthcare,Applications: other,2024,2023-2024,0.44,small,16,Applications: other / small file / year 2023-2024
+131,From Generation to Attribution: Music AI Agent Architectures for the Post-Streaming Era,Applications: Music,Applications: other,2025,2025,2.75,large,11,Applications: other / large file / year 2025
+155,Task Contamination: Language Models May Not Be Few-Shot Anymore,Evaluating Agents,Evaluating agents,2023,2023-2024,0.67,small,20,Evaluating agents / small file / year 2023-2024
+156,WebArena: A Realistic Web Environment for Building Autonomous Agents,Evaluating Agents,Evaluating agents,2023,2023-2024,9.13,large,22,Evaluating agents / large file / year 2023-2024
+172,Ethical Coordination of LLM Multi-Agent Systems,Challenges: Other,"Safety, ethics, challenges",2026,2026,3.23,large,26,"Safety, ethics, challenges / large file / year 2026"
+174,"Tool Receipts, Not Zero-Knowledge Proofs: Practical Hallucination Detection for AI Agents",Challenges: Other,"Safety, ethics, challenges",2026,2026,0.33,small,16,"Safety, ethics, challenges / small file / year 2026"
+178,Molt Dynamics: Emergent Social Phenomena in Autonomous AI Agent Populations,Emergent Abilities and World Models,Foundations,2026,2026,0.24,small,14,Foundations / small file / year 2026
+179,Are Emergent Abilities in Large Language Models just In-Context Learning?,Emergent Abilities and World Models,Foundations,2019,<=2022,13.27,large,42,Foundations / large file / year <=2022

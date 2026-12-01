@@ -186,3 +186,5 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+# Lehmus LLM disk cache used by Ragas test-set generation (binary, large; results are kept in data/testset_build/*.json)
+data/testset_build/llm_cache/
