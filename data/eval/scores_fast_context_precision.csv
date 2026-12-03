@@ -1,0 +1,17 @@
+id,question_type,is_refusal,score
+R001,single_hop,False,0.8667
+R002,single_hop,False,1.0000
+R003,single_hop,False,0.2000
+R007,single_hop,False,0.8875
+R013,single_hop,False,0.5333
+R031,multi_hop,False,1.0000
+R042,multi_hop,False,0.8875
+M-CON-03,conceptual,False,1.0000
+M-CON-05,conceptual,False,1.0000
+M-CON-06,conceptual,False,0.7556
+M-DET-06,specific_detail,False,0.9500
+M-DET-12,specific_detail,True,0.0000
+M-DET-14,specific_detail,False,1.0000
+M-MH-04,multi_hop,False,0.5000
+M-ROB-04,robustness,False,1.0000
+M-ROB-06,robustness,False,1.0000

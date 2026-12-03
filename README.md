@@ -11,10 +11,26 @@ The work is done in steps. Step numbers follow the assignment plan (steps 1–2 
 | 4 | `src/build_testset.py sample` / `generate` / `critique` / `assemble` | Builds the test set (Ragas generation + hand-written questions, filtered by hand) | none | extracted texts (sample), Lehmus VPN (generate, critique) |
 | 5 | `src/collect.py run` / `repeats` | Asks every test question on both routes and re-asks a subset for consistency | 170 + 45 | endpoint |
 | 6 | `src/analyze.py responses` | Findings from the collected responses (reliability, latency, retrieval, refusals, false premises, robustness, consistency) | none | nothing |
+| 7 | `src/ragas_eval.py run` / `agree` / `spotcheck` / `report` | Ragas metrics on the collected responses, judge validation and per-type breakdown | none | Lehmus VPN (run, agree) |
 
 Endpoint requests used so far: **403 of the 950-request budget** (`python src/client.py --stats`).
 
 Ragas version: 0.4.4
+
+### Models used
+
+| Step | Script | Models | Role |
+|---|---|---|---|
+| – | (system under test) | Amazon Nova Lite v1:0 (generation), Titan Text Embeddings v2 (retrieval) | Produce the answers and chunks being evaluated. Black box: reached only through the endpoint API. |
+| 3 | `coverage.py` | none | Rule-based checks plus endpoint retrieval calls |
+| 4 | `build_testset.py` | `FAST_MODEL` (Gemma4 26B MoE), `EMBED_MODEL`; `JUDGE_MODEL` (GPT-OSS 120B) | Ragas test-set generation; critique of the generated items |
+| 5 | `collect.py` | none | Only sends the test questions to the endpoint |
+| 6 | `analyze.py` | **none** | Deterministic rules (regex refusal detection, status/latency statistics, source-document matching, text similarity) plus hand labels in `response_labels.json` |
+| 7 | `ragas_eval.py` | `JUDGE_MODEL` (GPT-OSS 120B, main judge), `FAST_MODEL` (Gemma4 26B, second judge for agreement), `EMBED_MODEL` (answer relevancy) | LLM-judged Ragas metrics |
+
+The judge and embedding models run on the University of Oulu Lehmus service and are separate from the endpoint's own models. Model names are read from `.env`. The judge models used are recorded in `data/eval/run_meta.json`.
+
+The two evaluation layers measure different things. Step 6 (`analyze.py`) tests the **system**: reliability, latency, retrieval of the right document, refusal behaviour, false-premise handling, robustness and consistency. Its numbers are rule-based or hand-labelled, so no LLM judge is involved. Step 7 (`ragas_eval.py`) judges **answer and retrieval quality** at claim level: faithfulness, relevancy, context precision and recall, and factual correctness against the reference answers. These numbers depend on an LLM judge, which is validated with a second judge and a hand spot-check.
 
 ---
 
@@ -50,7 +66,7 @@ EMBED_MODEL=...
 ```
 
 - `RAG_BASE_URL` and `RAG_API_KEY` are only needed to send **new** requests to the endpoint (`coverage.py run`, `collect.py`, `client.py`). Without them, the scripts still run from the cached responses (see section 3).
-- The `LEHMUS_*` and model variables are needed for `build_testset.py generate` and `critique` (university network or VPN).
+- The `LEHMUS_*` and model variables are needed for `build_testset.py generate` and `critique`, and for `ragas_eval.py run` and `agree` (university network or VPN).
 - `.env` is listed in `.gitignore` and must never be committed.
 
 ### Source documents (only needed to rerun steps 3–4 from scratch)
@@ -153,9 +169,34 @@ Note on the data: the repeats were collected in two rounds (2 + 1). Before a cli
 python src/analyze.py responses    # offline, a few seconds
 ```
 
-Reads `data/raw/responses.jsonl`, `data/raw/repeats.jsonl`, the cache's retry history and the hand judgements in `data/meta/response_labels.json`, and writes `data/meta/response_report.md`. The report covers: HTTP status and retries, silent failures (a content-filter block returned as HTTP 200), latency per route and question type, document-level retrieval hits, duplicate chunks, refusals on answerable and unanswerable questions, false-premise handling, robustness variants compared with their originals, and consistency across repeated requests. It sends no requests to the endpoint or to Lehmus.
+Reads `data/raw/responses.jsonl`, `data/raw/repeats.jsonl`, the cache's retry history and the hand judgements in `data/meta/response_labels.json`, and writes `data/meta/response_report.md`. The report covers: HTTP status and retries, silent failures (a content-filter block returned as HTTP 200), latency per route and question type, document-level retrieval hits, duplicate chunks, refusals on answerable and unanswerable questions, false-premise handling, robustness variants compared with their originals, and consistency across repeated requests. It sends no requests to the endpoint or to Lehmus and uses **no LLM**: everything is computed with deterministic rules (regex refusal detection, status and latency statistics, source-document matching, `difflib` text similarity) or read from the hand labels.
 
 `response_labels.json` holds the judgements that need a person to read the answer and the retrieved chunks: the cause of each refusal (retrieval miss or generation failure), the outcome of each false-premise question, and how each robustness variant compares with its original, each with a short reason. The script warns if it detects a refusal that has no label.
+
+### Step 7: Ragas evaluation
+
+```bash
+python src/ragas_eval.py run --judge fast --limit 5   # trial: 5 questions with FAST_MODEL
+python src/ragas_eval.py run --judge judge            # full run with JUDGE_MODEL (main judge)
+python src/ragas_eval.py agree                        # both judges on a 20-question subset
+python src/ragas_eval.py spotcheck                    # offline: export 10 verdicts to check by hand
+python src/ragas_eval.py report                       # offline: data/meta/ragas_report.md
+```
+
+`ragas_eval.py` sends **no requests to the RAG endpoint**. It scores the answers and contexts saved in `data/raw/responses.jsonl`. `run` and `agree` call the Lehmus models (university network or VPN). `spotcheck` and `report` run offline.
+
+**Metrics.** Faithfulness and ResponseRelevancy run on all question types. LLMContextPrecisionWithReference and LLMContextRecall run on the answerable types (single_hop, specific_detail, multi_hop, conceptual, robustness). FactualCorrectness (F1) runs on the answerable types plus false_premise, whose reference answer is the correction. Unanswerable questions have no relevant passage, so reference-based metrics are skipped for them; their refusal rate is in `response_report.md`. The contexts are the 5 chunks returned with the chat answer, i.e. what the generator saw. The report explains why the other Ragas metrics (Noise Sensitivity, agent/tool metrics, BLEU/ROUGE, etc.) were left out.
+
+**`run`** runs each metric separately with `ragas.evaluate` and merges the scores into `data/eval/scores_<judge>_<metric>.csv` (one row per question; an empty score means the judgment failed). Questions that already have a score are skipped, so an interrupted run can simply be restarted. Judge calls are cached in `data/eval/llm_cache/<judge>/` (not committed). The judge runs at temperature 0. Model names and settings are recorded in `data/eval/run_meta.json`.
+Options: `--judge judge|fast` (default `judge`), `--metrics` (subset of `faithfulness answer_relevancy context_precision context_recall factual_correctness`), `--ids R001,M-FP-01,...`, `--limit N`, `--workers N` (parallel judge calls, default 4), `--max-tokens` (default 8192, because gpt-oss spends tokens on reasoning), `--timeout` (seconds per call, default 300), `--force` (re-score everything selected), `--retry-nan` (re-score only failed judgments).
+
+**`agree`** draws a stratified subset of 20 questions (round-robin over all 7 question types, seed 42) and saves it to `data/eval/agreement_subset.json`. It scores the subset with both judges (the main judge is skipped if the full run is done), then prints the agreement per metric: mean absolute difference, Spearman correlation, and how often both judges fall on the same side of 0.5.
+Options: `--n` (default 20), `--seed`, `--force-subset`, plus the judge options of `run`.
+
+**`spotcheck`** exports 10 main-judge verdicts to `data/eval/spot_check.json`: one low and one high score per slot, rotating over faithfulness, factual correctness and context recall, with different question types. Each item contains the question, answer, retrieved contexts, reference and source documents. Fill in `human_verdict` (`agree`/`partly`/`disagree`) and `note` after checking the source paper. This validates the judge, not the system. The command does not overwrite an existing file unless you pass `--force`.
+Options: `--n` (default 10), `--seed`, `--force`.
+
+**`report`** writes `data/meta/ragas_report.md`: the metric-selection table, failed (NaN) judgments per metric and judge, mean scores by question type, refused vs. answered questions, a retrieval-vs-generation failure table (context recall × factual correctness), judge agreement, the spot-check results and the lowest-scoring questions.
 
 ---
 
@@ -168,6 +209,7 @@ python src/coverage.py report          # data/meta/coverage_report.md
 python src/build_testset.py assemble   # data/testset.json, data/meta/testset_summary.md
 python src/collect.py run              # data/raw/responses.jsonl (from the cache)
 python src/analyze.py responses        # data/meta/response_report.md
+python src/ragas_eval.py report        # data/meta/ragas_report.md (from data/eval/*.csv)
 ```
 
 `coverage.py run` and `collect.py repeats` also work offline: they find everything in the cache or in `repeats.jsonl` and send nothing. If a request is not in the cache and no keys are set, the client stops with a clear error instead of sending it.
@@ -192,6 +234,12 @@ To force fresh requests (for example, to measure latency again), use `--no-cache
 | `data/raw/repeats.jsonl` | Step 5: fresh repeated answers for the consistency subset |
 | `data/meta/response_report.md` | Step 6: findings from the test-set responses |
 | `data/meta/response_labels.json` | Step 6: hand judgements used by the report |
+| `data/eval/scores_<judge>_<metric>.csv` | Step 7: Ragas score per question, metric and judge (empty = failed judgment) |
+| `data/eval/run_meta.json` | Step 7: judge model names and settings |
+| `data/eval/agreement_subset.json` | Step 7: question ids used for the judge-agreement check |
+| `data/eval/spot_check.json` | Step 7: main-judge verdicts with the hand check |
+| `data/meta/ragas_report.md` | Step 7: Ragas results by question type, failed judgments, judge validation |
+| `data/eval/llm_cache/` | Lehmus judge cache for `ragas_eval.py` (not committed) |
 | `data/raw/cache/*.json` | Raw endpoint responses, one file per unique request (request, response, status, latency, timestamp, retries) |
 | `data/raw/request_log.jsonl` | One line per real request sent to the endpoint (the budget counter) |
 | `data/meta/text/*.txt` | Extracted full text of each PDF (not committed; recreated by `inventory`) |
@@ -221,13 +269,15 @@ All scripts call the endpoint through `src/client.py`, which enforces the assign
 │   ├── build_testset.py   # Step 4: test set construction
 │   ├── collect.py         # Step 5: response collection
 │   ├── analyze.py         # Step 6: findings from the responses
-│   ├── ragas_eval.py      # placeholder: Ragas evaluation (next step)
+│   ├── ragas_eval.py      # Step 7: Ragas evaluation and judge validation
+│   ├── lehmus.py          # shared setup for the Lehmus judge/embedding models
 │   └── system_tests.py    # placeholder: system tests (next step)
 ├── data/
 │   ├── papers/            # source PDFs (not committed, download separately)
 │   ├── meta/              # document list, inventory, reports, hand labels
 │   ├── testset_build/     # test set intermediate files
 │   ├── raw/               # raw endpoint responses, cache and request log
+│   ├── eval/              # Ragas scores per judge and metric, judge validation
 │   └── testset.json       # the final test set
 ├── requirements.txt
 └── README.md

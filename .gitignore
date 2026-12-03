@@ -188,3 +188,5 @@ cython_debug/
 .cursorindexingignore
 # Lehmus LLM disk cache used by Ragas test-set generation (binary, large; results are kept in data/testset_build/*.json)
 data/testset_build/llm_cache/
+# Lehmus judge cache used by the Ragas evaluation (scores are kept in data/eval/*.csv)
+data/eval/llm_cache/

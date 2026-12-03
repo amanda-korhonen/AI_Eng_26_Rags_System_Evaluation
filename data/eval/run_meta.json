@@ -1,0 +1,20 @@
+{
+  "fast": {
+    "model": "wnofibsjlomanbprgbdp",
+    "embedding_model": "sxnzyzvwqxurdogkfxoe",
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "timeout_s": 300,
+    "max_workers": 4,
+    "updated": "2026-12-03T16:01:33"
+  },
+  "judge": {
+    "model": "azsydsttjnlbfjbgqnwd",
+    "embedding_model": "sxnzyzvwqxurdogkfxoe",
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "timeout_s": 300,
+    "max_workers": 4,
+    "updated": "2026-12-03T15:24:00"
+  }
+}

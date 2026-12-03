@@ -286,19 +286,9 @@ def spread_sample(chunks: list[str], k: int) -> list[tuple[int, tuple[float, str
 # ---------------------------------------------------------------------------
 
 def lehmus_models(model_env: str):
-    from langchain_openai import ChatOpenAI, OpenAIEmbeddings
-    from ragas.cache import DiskCacheBackend
-    from ragas.embeddings import LangchainEmbeddingsWrapper
-    from ragas.llms import LangchainLLMWrapper
-
-    base_url = os.environ["LEHMUS_BASE_URL"]
-    api_key = os.environ["LEHMUS_API_KEY"]
-    cache = DiskCacheBackend(cache_dir=str(LLM_CACHE))
-    chat = ChatOpenAI(model=os.environ[model_env], base_url=base_url, api_key=api_key,
-                      temperature=0.3, timeout=180, max_retries=3)
-    emb = OpenAIEmbeddings(model=os.environ["EMBED_MODEL"], base_url=base_url, api_key=api_key,
-                           check_embedding_ctx_length=False)  # send raw strings, not tiktoken ids
-    return LangchainLLMWrapper(chat, cache=cache), LangchainEmbeddingsWrapper(emb, cache=cache)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from lehmus import lehmus_models as _lehmus_models
+    return _lehmus_models(model_env, LLM_CACHE, temperature=0.3, timeout=180)
 
 
 # ---------------------------------------------------------------------------
