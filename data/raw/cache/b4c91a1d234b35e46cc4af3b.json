@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "embedding dimension limit top-k"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 2.406,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:41.837391+00:00",
+  "response": {
+    "id": "chatcmpl-fbf55cd6-4065-4aeb-8f42-c385cb469d3f",
+    "object": "chat.completion",
+    "created": 1796133285,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The document discusses the theoretical limitations of embedding-based retrieval, particularly focusing on the embedding dimension required to represent a given combination of relevant documents and queries. According to Theorem 1, the minimum embedding dimension \\( d \\) required to satisfy a given retrieval objective is given by:\n\n\\[ d \\geq \\frac{1}{2\\gamma} \\log \\left( \\frac{n}{k} \\right) \\]\n\nwhere \\( n \\) is the total number of documents, \\( k \\) is the number of relevant documents, and \\( \\gamma \\) is the margin. The document provides a table (Table 1) showing the lower bounds for embedding dimension \\( d \\) for different values of \\( n \\) and \\( k \\) when \\( \\gamma = 0.1 \\). For example, when \\( n = 10^4 \\) and \\( k = 100 \\), the lower bound for \\( d \\) is 233. The document also notes that these lower bounds are already greater than what is used in practice for web-scale search, which typically uses embeddings quantized or truncated to less than 1k dimensions. The document concludes that even a small multiple of this lower bound would make the embedding dimension requirement infeasible, highlighting a fundamental limit to embedding models."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1604,
+      "completion_tokens": 271,
+      "total_tokens": 1875
+    },
+    "contexts": [
+      {
+        "text": "Corpus size n k = 2 k = 10 k = 100 k = 1000   102 4 13 trivial — 103 6 23 135 trivial 104 8 33 233 1354 105 10 42 329 2334 106 12 52 425 3296 107 14 61 521 4257 108 16 71 617 5217 109 17 81 713 6177 1010 19 90 809 7137 1011 21 100 905 8098   Table 1: Lower bounds for embedding dimension from Theorem 1 for γ = 0.1. When n and k are both 1000, the result is trivial because   ( 1000 1000   ) = 1 (there is only one k-subset, hence no “irrelevant”   items to separate). We see for large k and n values these dimension requirements are already greater than those currently used for web-scale search.",
+        "score": 0.6189566908552383,
+        "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+        "page": 4
+      },
+      {
+        "text": "Consequences Due to space and speed requirements, most embeddings used for web-scale search are quantized or truncated (e.g. through Matryoshka embeddings (Kusupati et al., 2022)) to less than 1k dimensions, while the largest embeddings used in research are around 4096 (Zhang et al., 2025). We see that even with a moderate margin, which is needed to handle noise from messy data or quantization, the lower bounds in Table 1 can already be larger than what is used in practice.   Additional constraints on real-world models (such as needing to generalize, learn from gradient descent, and use natural language and tokenization) will make the dimension required in practice much higher. As Table 1 shows, even a small multiple of this lower bound would make the embedding dimension requirement infeasible. This multiple seems well-founded, as we will show in the next section from the best-case optimization setting (e.g. free embeddings).   4 EMPIRICAL CONNECTION: BEST CASE OPTIMIZATION   Having established a theoretical limitation of embedding models based on their embedding dimension d, we seek to show that this holds empirically also.",
+        "score": 0.5706564587244705,
+        "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+        "page": 5
+      },
+      {
+        "text": "… Le sl ie   Figure 1: A depiction of the LIMIT dataset creation process, based on theoretical limitations. We test all combinations of relevance for N documents (i.e. in the figure, all combinations of relevance for three documents with two relevant documents per query) and instantiate it using a simple mapping.   vector representations in geometric space, there exist well-studied fields of mathematical research (Papadimitriou & Sipser, 1982) that could be used to analyze these representations.   Our work aims to bridge this gap, connecting known theoretical results in linear algebra with modern advancements in neural information retrieval. We draw upon research in high-dimensional geometry to provide a lower bound on the embedding dimension needed to represent a given combination of relevant documents and queries. Specifically, we show that for a given embedding dimension d there exist top-k combinations of documents that cannot be returned—no matter the query— highlighting a theoretical and fundamental limit to embedding models.   To show that this theoretical limit is true for any retrieval model or training dataset, we test a setting where the vectors themselves are directly optimized with the test data. This allows us to empirically show how the embedding dimension enables the solving of retrieval tasks. We find that there exists a crucial point for each embedding dimension (d) where the number of documents is too large for the embedding dimension to encode all combinations.",
+        "score": 0.5533204107070688,
+        "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+        "page": 2
+      },
+      {
+        "text": "X and Y.   3Published as a conference paper at ICLR 2026   3 REPRESENTATIONAL CAPACITY OF VECTOR EMBEDDINGS   In this section we formally define the minimum embedding dimension required to satisfy a given retrieval objective, and draw on classical sphere-packing results from high-dimensional geometry to establish a lower bound. We note that this will be an extreme lower bound, as practical models have to deal with other constraints such as learning through gradient descent and using LM tokenization.   Setup. Let v1, . . . , vn ∈ Rd be unit3 document vectors, and let queries be unit vectors u ∈ Rd. Fix γ > 0. A k-subset S ⊆ [n] is realized with margin γ if there exists a unit query uS such that   min i∈S   ⟨uS , vi⟩ ≥ max j /∈S   ⟨uS , vj⟩ + 2γ. (1)   Since ⟨u, vi⟩ ∈ [−1, 1] for unit vectors, any score gap is at most 2, hence equation 1 is feasible only for 0 < γ ≤ 1. Throughout, log denotes the natural logarithm. Theorem 1 (Dimension lower bound). Assume 1 ≤ k < n and that every k-subset S ⊆ [n] is realized with margin γ as in equation 1.",
+        "score": 0.5476787429738262,
+        "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+        "page": 3
+      },
+      {
+        "text": "We find that there exists a crucial point for each embedding dimension (d) where the number of documents is too large for the embedding dimension to encode all combinations. We then gather these crucial points for a variety of d and show that this relationship can be modeled empirically with a polynomial function.   We also go one step further and construct a realistic but simple dataset based on these theoretical limitations (called LIMIT).1 Despite the simplicity of the task (e.g., who likes Apples? and Jon likes Apples, ...), we find it is very difficult for even state-of-the-art embedding models (Lee et al., 2025; Zhang et al., 2025) on MTEB (Enevoldsen et al., 2025), and practically impossible for models with small embedding dimensions using standard optimization techniques.   Overall, our work contributes: (1) a theoretical basis for the fundamental limitations of embedding models, (2) a best-case empirical analysis showing that this proof holds for any dataset instantiation (by free embedding optimization), and (3) a simple real-world natural language instantiation called LIMIT that even state-of-the-art embedding models cannot solve.   These results imply interesting findings for the community: on one hand we see neural embedding models becoming immensely successful. However, academic benchmarks test only a small amount of the queries that could be issued (and these queries are often overfitted to), hiding these limitations.",
+        "score": 0.5449867677474116,
+        "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+        "page": 2
+      }
+    ],
+    "sources": [
+      "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+      "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+      "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+      "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+      "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 2.406,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

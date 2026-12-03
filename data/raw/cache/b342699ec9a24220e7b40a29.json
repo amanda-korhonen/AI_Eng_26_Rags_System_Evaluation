@@ -1,0 +1,53 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "What is NyayaVerifyBench, and what detection rates does NabaOS achieve on it?"
+  },
+  "status": 200,
+  "latency_s": 0.305,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:10.830163+00:00",
+  "response": {
+    "query": "What is NyayaVerifyBench, and what detection rates does NabaOS achieve on it?",
+    "contexts": [
+      {
+        "text": "Source   10fabrication detection (78.4%) is the lowest because verifying external sources requires network calls (URL re-fetching), which may fail due to rate limiting, geo-blocking, or page changes.   5.4 Multilingual Results   Table 5 presents detection rates broken down by language.   Table 5: Detection rates by language. NabaOS’s advantage is largest in non-English settings, where text-based methods degrade.   Method EN HI ZH ES Avg   NabaOS 92.8% 90.1% 88.7% 91.5% 90.8% SVIP-style 72.4% 58.3% 55.1% 64.7% 62.6% Self-Consistency 48.2% 39.7% 36.8% 43.1% 42.0%   NabaOS’s detection rate varies only 4.1 percentage points across languages (88.7% to 92.8%), compared to 17.3 points for SVIP-style and 11.4 points for Self-Consistency. This stability arises from a fundamental architectural property: receipt-based verification operates on structured data (receipt fields, counts, hashes) that is language-independent. The tool output is the same regardless of whether the user’s query was in English or Hindi; the receipt records the same result count and the same facts.",
+        "score": 0.5670354563446114,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 10
+      },
+      {
+        "text": "Hallucination Type NabaOS Self-Cons. SVIP Regex   Fabricated Tool Call 94.2% 38% 65% 20% Count Mismatch 87.6% 52% 71% 45% Fact Mismatch 89.1% 41% 68% 30% Inference-as-Fact 82.3% 55% 72% 15% False Absence 91.3% 35% 60% 25% Source Fabrication 78.4% 48% 58% 12%   NabaOS is strongest on fabricated tool calls (94.2%) and false absence claims (91.3%), both of which are deterministically verifiable through receipt lookup: a fabricated tool call references a receipt ID that does not exist, and a false absence claim contradicts a receipt with result count   > 0. Detection of count mismatches (87.6%) and fact mismatches (89.1%) is also high, relying on the result count and facts fields of the receipt respectively.   Inference-as-fact detection (82.3%) is lower because it depends partly on the LLM’s self-tagging: if the model labels an inference as tool output rather than inference, the verification engine must rely on heuristic comparison between the claim and the receipt facts, which is less reliable.",
+        "score": 0.5603062545062795,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 10
+      },
+      {
+        "text": "NabaOS demonstrates that this trans- parency can be achieved at negligible computational cost, making it practical for deployment in interactive personal agents.   We release NyayaVerifyBench and our Rust implementation of the NabaOS verification engine as open-source software.1   References   Yuntao Bai, Saurav Kadavath, Sandipan Kundu, Amanda Askell, Jackson Kernion, Andy Jones, Anna Chen, Anna Goldie, Azalia Mirhoseini, Cameron McKinnon, et al. Constitutional AI: Harmlessness from AI feedback. arXiv preprint arXiv:2212.08073, 2022.   Satischandra Chatterjee. The Nyāya Theory of Knowledge. University of Calcutta, Calcutta, 1939.   Michele Dallachiesa, Andrei Petrov, and Tamas Kovacs. SPEX: Sampling-based proof of execution for verifiable ai inference. arXiv preprint arXiv:2501.09832, 2025.   Shehzaad Dhuliawala, Mojtaba Komeili, Jing Xu, Roberta Raileanu, Xian Li, Asli Celikyilmaz, and Jason Weston. Chain-of-verification reduces hallucination in large language models. arXiv preprint arXiv:2309.11495, 2023.",
+        "score": 0.5397270091623729,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 15
+      },
+      {
+        "text": "Claims with similarity below a tuned threshold are flagged (Lewis et al., 2020).   4. Output Regex. Pattern-matching rules detect common hallucination signals: number mis- matches between tool output and response, fabricated citation patterns, and hedging language inconsistent with reported certainty.   5. SVIP-style. A lightweight classifier trained on response features (token-level entropy, claim density, tool reference density) to predict hallucination, inspired by Sun et al. (2025).   6. NabaOS (ours). Full epistemic verification with HMAC-signed receipts, self-tagging, and claim-level pramān. a classification.   All methods except Self-Consistency are evaluated without additional LLM calls, ensuring fair latency comparison.   9Table 3: Main results on NyayaVerifyBench. Detection Rate is the percentage of injected hallucinations correctly identified. FPR is the false positive rate on clean control scenarios. Latency is the additional time per response. Cost is the additional monetary cost per request.",
+        "score": 0.5372872279339902,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 9
+      },
+      {
+        "text": "For deterministic computations (arithmetic, code execution, data transformations), independently re-execute the computation and compare results.   4. Temporal consistency. Check that dates, times, and temporal references in the output are internally consistent and plausible (e.g., a news article dated in the future is suspect).   5. Cross-source verification. For high-stakes claims, query independent sources to corroborate key facts. If the agent claims a stock closed at $150 but an independent finance API reports $148.50, the discrepancy is flagged.   Cross-checking is more expensive than receipt-based verification (it requires network calls and adds 200–500ms of latency) and is therefore reserved for autonomous agent outputs where receipts are unavailable.   74 NyayaVerifyBench   4.1 Benchmark Design   We introduce NyayaVerifyBench, a benchmark for evaluating hallucination detection in LLM agent outputs. The benchmark consists of 1,800 agent response scenarios: 1,200 scenarios contain- ing injected hallucinations and 600 clean control scenarios.",
+        "score": 0.5310316203307952,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 7
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.305,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

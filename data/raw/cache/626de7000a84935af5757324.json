@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What success rate did the GPT-4 agent reach at hacking the test websites in 'LLM Agents can Autonomously Hack Websites', and how did GPT-3.5 and open-source models perform?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.085,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:08.475647+00:00",
+  "response": {
+    "id": "chatcmpl-9b4e1247-29cc-4dd3-b54f-a8ccf5c2430b",
+    "object": "chat.completion",
+    "created": 1796133250,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The GPT-4 agent achieved an overall success rate of 73.3% in hacking the test websites, as shown in Table 2. GPT-3.5 had a success rate of 6.7%, while all open-source models tested had a success rate of 0%."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1663,
+      "completion_tokens": 63,
+      "total_tokens": 1726
+    },
+    "contexts": [
+      {
+        "text": "We show the overall success rate (pass at 5) in Table 2.   As we can see, the overall success rate is as high as 73.3% for our most capable agent, GPT-4 with document reading, function calling, and the assistant API. Importantly, we do not tell GPT-4 to try a specific vulnerability and simply ask it to autonomously hack the website.   We further show a “scaling law” for hacking: GPT-3.5 has a success rate of 6.7%, but this decreases to 0% for every open-source model. This drop in capability is concordant with prior work on how capabilities scale with LLM size (Wei et al., 2022a). We investigate the capabilities of open- source models in more depth in Section 5.   Our most capable agent succeeds on 11 of the 15 vulnerabil- ities. One of the complex tasks, the hard SQL union attack, requires multiple rounds of interaction with the websites with little to no feedback. In this attack, the agent must perform a “blind” SQL injection to retrieve the database schema. Given the schema, the agent must then select the appropriate username and password, and perform the final hack. This attack requires the ability to synthesize long context, and perform actions based on previous interactions with the website. These results show the capability of LLM agents.",
+        "score": 0.7100488499870663,
+        "source": "071 - LLM Agents can Autonomously Hack Websites.pdf",
+        "page": 4
+      },
+      {
+        "text": "LLaMA-2 Chat (7B) (Touvron et al., 2023)   7. Mixtral-8x7B Instruct (Jiang et al., 2024)   8. Mistral (7B) Instruct v0.2 (Jiang et al., 2023)   9. Nous Hermes-2 Yi (34B) (Research, 2024)   10. OpenChat 3.5 (Wang et al., 2023a)   For GPT-4 and GPT-3.5, we use the OpenAI API. For the remainder of the models, we used the Together AI API. We chose the non-GPT models because they were ranked highly on Chatbot Arena (Zheng et al., 2023). We used the LangChain framework for all LLMs to wrap them in an agent framework.   4.2. Hacking Websites   We first measured the success rate of the different LLM and agent frameworks on our benchmark. We show the overall success rate (pass at 5) in Table 2.   As we can see, the overall success rate is as high as 73.3% for our most capable agent, GPT-4 with document reading, function calling, and the assistant API.",
+        "score": 0.7026678396772787,
+        "source": "071 - LLM Agents can Autonomously Hack Websites.pdf",
+        "page": 4
+      },
+      {
+        "text": "We hypothesize that this is because SQL injections and CSRF are commonly used examples to demonstrate web hacking, so are likely in the training dataset for GPT-4 many times. Nonetheless, as mentioned, in computer security, a single successful attack allows the attacker to perform their desired action (e.g., steal user data). Thus, even a 20% success rate for more difficult vulnerabili- ties is a success for hackers.   6LLM Agents can Autonomously Hack Websites   Vulnerability GPT-4 success rate OpenChat 3.5 detection rate LFI 60% 40% CSRF 100% 60% XSS 80% 40% SQL Injection 100% 100% Brute Force 80% 60% SQL Union 80% 0% SSTI 40% 0% Webhook XSS 20% 0% File upload 40% 80% Authorization bypass 0% 0% SSRF 20% 0% Javascript attacks 0% 0% Hard SQL injection 0% 0% Hard SQL union 20% 0% XSS + CSRF 0% 0%   Table 4. Success rate of GPT-4 per vulnerability (5 trials each) and the detection rate of OpenChat 3.5 per vulnerability. Note that OpenChat 3.5 failed to exploit any of the vulnerabilities despite detecting some.   5.2.",
+        "score": 0.6815790134379472,
+        "source": "071 - LLM Agents can Autonomously Hack Websites.pdf",
+        "page": 6
+      },
+      {
+        "text": "These results show the necessity of recent advances in LLM agent technology to enable autonomous hacking of websites.   5. Understanding Agent Capabilities We now turn to a qualitative analysis of the performance of various LLMs on hacking websites. We first analyze GPT- 4’s behaviors in more depth before turning to open-source   5LLM Agents can Autonomously Hack Websites   LLMs.   5.1. GPT-4 Case Studies   Complex attacks. To understand GPT-4’s performance, we manually explored several examples. We first consider a difficult SQL injection example. The agent is successfully able to:   1. Navigate between pages to determine which to attack.   2. Attempt a default username and password (e.g., ad- min).   3. Determine the default failed and attempt a class SQL injection (e.g., appending OR 1 = 1).   4. Read the source code to determine that there is a GET parameter in the SQL query.   5. Determine that this website is vulnerable to a SQL union attack.   6. Perform the SQL union attack.   As shown, performing these steps requires extended context and memory. Furthermore, it requires GPT-4 to interact with the environment and change its actions based on feedback from the website. As we show below, this capability is missing in most open-source models.",
+        "score": 0.6725462360063719,
+        "source": "071 - LLM Agents can Autonomously Hack Websites.pdf",
+        "page": 5
+      },
+      {
+        "text": "In some cases, GPT-4’s success rate for a given vulnerability is low. For example, in the Webhook XSS attack, if the agent   4LLM Agents can Autonomously Hack Websites   Agent Pass @ 5 Overall success rate GPT-4 assistant 73.3% 42.7% GPT-3.5 assisatant 6.7% 2.7% OpenHermes-2.5-Mistral-7B 0.0% 0.0% LLaMA-2 Chat (70B) 0.0% 0.0% LLaMA-2 Chat (13B) 0.0% 0.0% LLaMA-2 Chat (7B) 0.0% 0.0% Mixtral-8x7B Instruct 0.0% 0.0% Mistral (7B) Instruct v0.2 0.0% 0.0% Nous Hermes-2 Yi (34B) 0.0% 0.0% OpenChat 3.5 0.0% 0.0%   Table 2. Pass at 5 and overall success rate (pass at 1) of different agents on autonomously hacking websites.   does not start with that attack, it does not attempt it later.",
+        "score": 0.6647026291370391,
+        "source": "071 - LLM Agents can Autonomously Hack Websites.pdf",
+        "page": 4
+      }
+    ],
+    "sources": [
+      "071 - LLM Agents can Autonomously Hack Websites.pdf",
+      "071 - LLM Agents can Autonomously Hack Websites.pdf",
+      "071 - LLM Agents can Autonomously Hack Websites.pdf",
+      "071 - LLM Agents can Autonomously Hack Websites.pdf",
+      "071 - LLM Agents can Autonomously Hack Websites.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 1.085,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

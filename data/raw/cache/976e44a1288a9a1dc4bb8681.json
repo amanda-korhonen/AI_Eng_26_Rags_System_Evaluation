@@ -1,0 +1,53 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "In the LIMIT experiments, roughly what recall@100 do state-of-the-art embedding models reach on the full dataset, and which type of model does well?"
+  },
+  "status": 200,
+  "latency_s": 0.323,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:11.851681+00:00",
+  "response": {
+    "query": "In the LIMIT experiments, roughly what recall@100 do state-of-the-art embedding models reach on the full dataset, and which type of model does well?",
+    "contexts": [
+      {
+        "text": "Implications Single-vector models are fundamentally limited by their embedding dimension. The LIMIT dataset is a particular instantiation, with very simple queries and documents, designed to highlight this property. This small version of LIMIT can be embedded in just 12 dimensions (as seen in the free embeddings experiments), yet all models fail to perform well, suggesting other architectural weaknesses. Irrespective of the architecture involved, however, our framework can scale the dataset’s difficulty to consistently demonstrate this fundamental limitation.   5.3 ALTERNATIVES TO EMBEDDING MODELS   Our previous results show both theoretically and empirically that embedding models cannot represent all combinations of documents in their top-k sets, making them unable to represent and solve some retrieval tasks. As current embedding models have grown larger (e.g. up to 4096), this has helped reduce negative effects for smaller dataset sizes. However, with enough combinations of top-k sets the dimensionality would have to increase to an infeasible size for non-toy datasets. Thus, although they are useful for first stage results, more expressive retriever architectures will be needed.   Cross-Encoders Although not suitable for first stage retrieval at scale, they are already typically used to improve first stage results. Is LIMIT challenging for rerankers also? We evaluate a long context reranker, Gemini-2.5-Pro (Comanici et al., 2025) on the small setting as a comparison.",
+        "score": 0.5724363943392818,
+        "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+        "page": 9
+      },
+      {
+        "text": "We note that all of these options have various trade-offs and none provide a clear path to solving this problem as-is. We leave it to future work to develop new techniques to mitigate these issues: perhaps through one of these alterative categories or through new ideas around single-vector models that can resolve the underlying issue (potentially through techniques such as hyperencoders (Killingback et al., 2025) or other future work on single vector architectures yet to be developed).   6 CONCLUSION   We introduce the LIMIT dataset, which highlights a fundamental limitation of embedding models. We provide a theoretical connection which shows that, for a fixed embedding dimension there will be some set of documents such that certain sets are unattainable as top-k sets. We show these theoretical results hold empirically, through best case optimization of the vectors themselves, and make a practical connection to existing state-of-the-art models by creating a realistic and simple instantiation of the theory, called LIMIT, that these models cannot solve. Our results imply that the community should reconsider how instruction-based retrieval will impact future retrievers.   LIMITATIONS   Although our experiments provide theoretical insight for the most common type of embedding model (single vector) they do not hold necessarily for other architectures, such as multi-vector models. Although we showed initial empirical results with non-single vector models, we leave it to future work to extend our theoretical connections to these settings.",
+        "score": 0.5654177219455889,
+        "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+        "page": 10
+      },
+      {
+        "text": "The results are surprising - models severely struggle even though the task is trivially simple. For example, in the full setting models struggle to reach even 20% recall@100 and in the 46 document version models cannot solve the task even with recall@20.   32128 256 384 512 768 1024 Embed Dim   0.0   0.2   0.4   0.6   0.8   1.0   R ec   al l@   2 Trained on: Test Train   Figure 5: Training on LIMIT train does not significantly help, indicating the issue is not domain shift. But models can solve it if they overfit to the test set.   We see that model performance depends crucially on the embedding dimensionality (better performance with big- ger dimensions). Interestingly, models trained with more diverse instruction, such as Promptriever, perform better, perhaps because their training allows them to use more of their embedding space (compared to models which are trained with MRL and on a smaller range of tasks that can perhaps be consolidated into a smaller embedding manifold).   For alternative architectures, GTE-ModernColBERT does significantly better than single-vector models (although far from solving the task) while BM25 comes close to perfect scores. Both of these alterative architectures (sparse and multi-vector) offer various trade-offs, see §5.3 for analysis.",
+        "score": 0.5565930613309088,
+        "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+        "page": 8
+      },
+      {
+        "text": "However, our framework allows for any way of instantiation – not stuck to this arbitrary natural language design.   7Published as a conference paper at ICLR 2026   32 512 1024 2048 3072 4096 Embed Dim   0.0   0.2   0.4   0.6   0.8   1.0   Sc or   e   Recall@2   32 512 1024 2048 3072 4096 Embed Dim   Recall@10   32 512 1024 2048 3072 4096 Embed Dim   Recall@20   E5-Mistral 7B Snowflake Arctic L   GritLM 7B Promptriever Llama3 8B   Qwen3 Embed Gemini Embed   BM25 GTE-ModernColBERT   Figure 4: Scores on the LIMIT small task (N=46) over embedding dimensions. Despite having just 46 documents, models struggle even with recall@10 and cannot solve the task even with recall@20.   Mistral Instruct (Wang et al., 2022; 2023). These models range in embedding dimension (1024 to 4096) as well as in training style (instruction-based, hard negative optimized, etc.).",
+        "score": 0.5504730933285797,
+        "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+        "page": 7
+      },
+      {
+        "text": "We find that there exists a crucial point for each embedding dimension (d) where the number of documents is too large for the embedding dimension to encode all combinations. We then gather these crucial points for a variety of d and show that this relationship can be modeled empirically with a polynomial function.   We also go one step further and construct a realistic but simple dataset based on these theoretical limitations (called LIMIT).1 Despite the simplicity of the task (e.g., who likes Apples? and Jon likes Apples, ...), we find it is very difficult for even state-of-the-art embedding models (Lee et al., 2025; Zhang et al., 2025) on MTEB (Enevoldsen et al., 2025), and practically impossible for models with small embedding dimensions using standard optimization techniques.   Overall, our work contributes: (1) a theoretical basis for the fundamental limitations of embedding models, (2) a best-case empirical analysis showing that this proof holds for any dataset instantiation (by free embedding optimization), and (3) a simple real-world natural language instantiation called LIMIT that even state-of-the-art embedding models cannot solve.   These results imply interesting findings for the community: on one hand we see neural embedding models becoming immensely successful. However, academic benchmarks test only a small amount of the queries that could be issued (and these queries are often overfitted to), hiding these limitations.",
+        "score": 0.5485175455514303,
+        "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+        "page": 2
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.323,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

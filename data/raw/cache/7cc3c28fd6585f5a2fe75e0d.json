@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "HyDE retrieval"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.228,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:33.462018+00:00",
+  "response": {
+    "id": "chatcmpl-fa4b77b9-863b-40d8-a7f0-a5299beec841",
+    "object": "chat.completion",
+    "created": 1796133275,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "HyDE (Hypothetical Document Embeddings) retrieval is a method that decomposes dense retrieval into two tasks: a generative task performed by an instruction-following language model and a document-document similarity task performed by a contrastive encoder. The process involves feeding a query to the generative model to create a hypothetical document that answers the question, which is then encoded into an embedding vector by an unsupervised contrastive encoder. This embedding vector is used to search against the corpus embeddings, retrieving the most similar real documents based on vector similarity. The encoder's dense bottleneck acts as a lossy compressor, filtering out incorrect details from the embedding. This approach allows HyDE to outperform state-of-the-art unsupervised dense retrievers and show strong performance comparable to fine-tuned retrievers across various tasks and languages."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1634,
+      "completion_tokens": 164,
+      "total_tokens": 1798
+    },
+    "contexts": [
+      {
+        "text": "Here the encoder function f serves as a lossy compressor that outputs dense vectors, where the extra details are filtered and left out from the vector. It further grounds the hypothetical vector to the actual corpus and the real documents. The full HyDE system is illustrated in Figure 1.   4 Experiments   4.1 Setup Implementation We implement HyDE using InstructGPT, a GPT-3 model from the instruct series (text-davinci-003; Ouyang et al. (2022)) and Contriever models (Izacard et al., 2021). We   sample from InstructGPT using the OpenAI play- ground default temperature of 0.7 for open-ended generations. We use the English-only Contriever model for English retrieval tasks and multilingual mContriever for non-English tasks. We conducted retrieval experiments with the Pyserini toolkit (Lin et al., 2021a).   Datasets We consider web search query sets TREC DL19 (Craswell et al., 2020a) and DL20 (Craswell et al., 2020b); they are based on the MS-MARCO dataset (Bajaj et al., 2016). We also use a diverse collection of 6 low-resource datasets from the BEIR dataset (Thakur et al., 2021).",
+        "score": 0.6049573629001521,
+        "source": "039 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+        "page": 4
+      },
+      {
+        "text": "Here the encoder function f serves as a lossy compressor that outputs dense vectors, where the extra details are filtered and left out from the vector. It further grounds the hypothetical vector to the actual corpus and the real documents. The full HyDE system is illustrated in Figure 1.   4 Experiments   4.1 Setup Implementation We implement HyDE using InstructGPT, a GPT-3 model from the instruct series (text-davinci-003; Ouyang et al. (2022)) and Contriever models (Izacard et al., 2021). We   sample from InstructGPT using the OpenAI play- ground default temperature of 0.7 for open-ended generations. We use the English-only Contriever model for English retrieval tasks and multilingual mContriever for non-English tasks. We conducted retrieval experiments with the Pyserini toolkit (Lin et al., 2021a).   Datasets We consider web search query sets TREC DL19 (Craswell et al., 2020a) and DL20 (Craswell et al., 2020b); they are based on the MS-MARCO dataset (Bajaj et al., 2016). We also use a diverse collection of 6 low-resource datasets from the BEIR dataset (Thakur et al., 2021).",
+        "score": 0.6049573629001521,
+        "source": "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+        "page": 4
+      },
+      {
+        "text": "This vector identifies a neighborhood in the corpus embedding space, where similar real documents are retrieved based on vector similarity. This second step ground the generated document to the actual corpus, with the encoder’s dense bottleneck filtering out the incorrect details. Our exper- iments show that HyDE significantly outper- forms the state-of-the-art unsupervised dense retriever Contriever and shows strong per- formance comparable to fine-tuned retrievers, across various tasks (e.g. web search, QA, fact verification) and languages (e.g. sw, ko, ja).1   1 Introduction   Dense retrieval (Lee et al., 2019; Karpukhin et al., 2020), the method of retrieving documents using semantic embedding similarities, has been shown successful across tasks like web search, question answering, and fact verification. A variety of meth- ods such as negative mining (Xiong et al., 2021; Qu et al., 2021), distillation (Qu et al., 2021; Lin et al., 2021b; Hofstätter et al., 2021) and task-specific   ∗ Equal contribution. 1No models were trained or fine-tuned in making this pre-   print. Our open source code is available at https://github. com/texttron/hyde.",
+        "score": 0.5829793352696463,
+        "source": "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+        "page": 1
+      },
+      {
+        "text": "This vector identifies a neighborhood in the corpus embedding space, where similar real documents are retrieved based on vector similarity. This second step ground the generated document to the actual corpus, with the encoder’s dense bottleneck filtering out the incorrect details. Our exper- iments show that HyDE significantly outper- forms the state-of-the-art unsupervised dense retriever Contriever and shows strong per- formance comparable to fine-tuned retrievers, across various tasks (e.g. web search, QA, fact verification) and languages (e.g. sw, ko, ja).1   1 Introduction   Dense retrieval (Lee et al., 2019; Karpukhin et al., 2020), the method of retrieving documents using semantic embedding similarities, has been shown successful across tasks like web search, question answering, and fact verification. A variety of meth- ods such as negative mining (Xiong et al., 2021; Qu et al., 2021), distillation (Qu et al., 2021; Lin et al., 2021b; Hofstätter et al., 2021) and task-specific   ∗ Equal contribution. 1No models were trained or fine-tuned in making this pre-   print. Our open source code is available at https://github. com/texttron/hyde.",
+        "score": 0.5829793352696463,
+        "source": "039 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+        "page": 1
+      },
+      {
+        "text": "With these ingredients, we propose to   pivot through Hypothetical Document Embeddings (HyDE), and decompose dense retrieval into two tasks, a generative task per- formed by an instruction-following language model and a document-document similarity task performed by a contrastive encoder (Figure 1). First, we feed the query to the generative model and instruct it to \"write a document that answers the question\", i.e. a hypothetical document. We expect the generative process to capture \"relevance\" by giving an example; the generated document is not real, can contain factual errors but is like a relevant document. In the second step, we use an unsupervised contrastive encoder to encode this document into an embedding vector. Here, we expect the encoder’s dense bottleneck to serve a lossy compressor, where the extra (hallucinated) details are filtered out from the embedding. We use this vector to search against the corpus embeddings. The most similar real documents are retrieved and returned. The retrieval leverages document-document similarity encoded in the inner-product during contrastive training. Note that, interestingly, with HyDE factorization, the query-document similarity score is no longer explicitly modeled nor computed. Instead, the retrieval task is cast into two NLU and NLG tasks.   HyDE appears unsupervised. No model is trained in HyDE: both the generative model and the con- trastive encoder remain intact.",
+        "score": 0.5336958911003372,
+        "source": "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+        "page": 2
+      }
+    ],
+    "sources": [
+      "039 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "039 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 1.228,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

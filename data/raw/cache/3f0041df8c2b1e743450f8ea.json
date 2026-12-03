@@ -1,0 +1,53 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "in the ROPE prompt training study why LLM response make PE group participants frustrate?"
+  },
+  "status": 200,
+  "latency_s": 0.39,
+  "error": null,
+  "timestamp": "2026-12-01T13:53:44.620283+00:00",
+  "response": {
+    "query": "in the ROPE prompt training study why LLM response make PE group participants frustrate?",
+    "contexts": [
+      {
+        "text": "Participant feedback supported our hypothesis that requirement articulation skills do not naturally emerge. While we hoped interacting with LLMs would help participants build mental models of LLM behaviors, PE participants found the LLM response too unpredictable for effective self-practice. Similar to prior work reporting the challenges of prompting nondeterministic LLM [48, 79], many got frustrated during their unfruitful self-practice sessions: “I was confident withmy communication ability at first but later during the tasks I was frustrated with my communication skill with AI” (S11). The unpredictability distracted participants from applying the best practices taught in the tutorial, as S19 noted: “I lost some of the concepts at the end that looked very minor in determining the effectiveness of the prompt.”    Requirement-Focused Training Encouraged More Targeted and Iterative Prompting. The aforemen- tioned pre- and post-tests analyses revealed participants’ learning gains in writing initial prompts for natural language programs. Beyond initial prompts, we analyzed participants’ prompt iteration behaviors on the GPTs tasks at the end of post-tests. We observed that requirement-focused training led users’ to make more requirement-related changes during iterations.   In the PE group, most participants either chose not to make any iterations (5 out of 15) or only made superficial edits (e.g., altering wording or grammar, 8 out of 15), with only 2 adjusting prompt requirements.",
+        "score": 0.5317559304349094,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 16
+      },
+      {
+        "text": "To answer this question, we present the ROPE paradigm as a future human-LLM partnering strategy (Section 3), and we de- velop requirement-focused training and assessments to (1) help users practice writ- ing complete and correct requirements, and (2) deepen our understanding of how requirements affect the quality of LLM outputs. Specifically, we formalize tasks (Section 4.1) with complex requirements (e.g., game development), and design corresponding assessments (Section 4.2)   ACM Transactions on Computer-Human Interaction, Vol. 32, No. 4, Article 41. Publication date: August 2025.41:4 Q. Ma et al.   that can measure the requirement quality, the LLM output quality, and their correlations. We also design and implement an interactive training mechanism (Section 4.3) that disentangles requirement articulation from other adjacent prompting aspects. Our system supports deliberate practice on requirement refinement by generating immediate feedback grounded on reference requirements.   We conduct a randomized controlled user study (Section 5) with 30 prompting novices, com- paring the prompts users write before and after training, and against a control group that received standard PE training.",
+        "score": 0.5120439412708391,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 3
+      },
+      {
+        "text": "We hypothesize that these better initial prompts might also become more suitable for further iteration. Although still imperfect, ROPE participants’ prompts might allow the LLM to generate partially correct outputs that contain enough signal towards future improvements.   We suspect that effective PE training does require deterministic scaffolding. Novices may need reinforcement outside of LLM feedback until they reach a level where interpreting LLM responses becomes valuable.   6.2 In-Depth Analysis: The Validity of ROPE Paradigm Going beyond learning gains, we dive deeper into the connections between requirements in prompts and LLM output quality, the role of optimizers, as well as the differences brought by model advancement.    Requirement Quality vs. LLM Output Quality: Promising Correlation with Nuances. To examine whether more correct and complete requirements led to better LLM outputs, we calculated the correlation between the two components of ourOverall Scores: RequirementQuality and LLM Output Quality scores using two LLMs generating the outputs—GPT-4o as in our main experiment, and o3-mini as explained below. We found a strong positive correlation, with a Spearman’s correlation coefficient of d = 0.71 [60]. However, task-specific analysis revealed nuances. As shown in Table 3, while most tasks achieved d ≥ 0.7, Connect4 showed no correlation when LLM output is generated using GPT-4o.",
+        "score": 0.5113576350606689,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 17
+      },
+      {
+        "text": "The tutorial included various prompting examples such as poem writing, code-based data processing, essay summarizing, and so on. Afterward, participants self-practiced writing prompts for the two training tasks, iterating with ChatGPT directly. For the game task, we offered participants an online code compiler so participants could see games rendered in real-time, similar to the visual feedback in our interface (Figure 4(C)). Similar to the ROPE group setup, our PE group offers practices on coding and GPTs tasks to establish task familiarity. However, unlike our requirement-focused training where users practice writing only requirements without actually writing prompts, the conventional practice for PE group directly train participants on writing prompts, which is closer to what users actually write in pre-post tests, and the direct interaction with ChatGPT might help users build a better mental model on LLM behaviors.    Data Collection. To understand participants’ perceived experiences, prompting behaviors, and learning outcomes, we collected participants’ prompt responses, survey answers, time on task, as well as interaction log data during the training phase. Afterward, we collected the LLM outputs by feeding participant prompts into OpenAI GPT-4o.16 Using the evaluation method and rubrics we developed for each of the assessment tasks in Section 4.2, we graded the pre- and post-tests using users’ original prompts for all tasks from the test, on a scale of 0% to 100%.",
+        "score": 0.506515785656945,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 14
+      },
+      {
+        "text": "For example, chat-based tools may ask narrow clarifications without fully understanding the context, leaving users to self-refine requirements when LLM responses are open-ended [30, 53].   Existing PE training emphasizes the importance of explicitly stating requirements within prompts [42, 58, 59], yet there is still a lack of focused training on requirement articulation skills for everyday users. Without training, non-experts often make mistakes such as missing requirements and writing conflicting requirements in prompts [19, 39, 46, 52]. Even experts need many iterations to improve their requirements for complicated LLM tasks [61]. However, training novices on PE is difficult; for instance, novice programmers may not improve at prompting within a 75-minute study when provided with test cases and generated code as feedback [48]. We aim to address this gap by proposing a ROPE training for end-users to improve their requirements engineering skills in the context of prompt creation.   2.2 Instruction Following for Foundation Models Optimizing LLM performance on customized tasks typically follows two approaches: improving the models directly, or refining prompts with models fixed. The former has enabled the versatility of models like GPT-4,5 Gemini,6 and LLaMA 3,7 which are fine-tuned through instruction tuning [49] and further aligned with human preferences using Reinforcement Learning from Human Feedback [13].",
+        "score": 0.5061793392304061,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 5
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.39,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

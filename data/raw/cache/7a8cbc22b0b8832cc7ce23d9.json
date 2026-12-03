@@ -1,0 +1,53 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "Why did ReAct perform worse than the action-only (Act) baseline on HotpotQA and FEVER?"
+  },
+  "status": 200,
+  "latency_s": 0.332,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:28.098031+00:00",
+  "response": {
+    "query": "Why did ReAct perform worse than the action-only (Act) baseline on HotpotQA and FEVER?",
+    "contexts": [
+      {
+        "text": "Fever claims for SUPPORTS/REFUTES might only differ by a slight amount (see Appendix D.1), so acting to retrieve accurate and up-to-date knowledge is vital. To better understand the behavioral difference between ReAct and CoT on HotpotQA, we randomly sampled 50 trajectories with correct and incorrect answers (judged by EM) from ReAct and CoT respectively (thus 200 examples in total), and manually labeled their success and failure modes in Table 2. Some key observations are as follows:   A) Hallucination is a serious problem for CoT, resulting in much higher false positive rate than ReAct (14% vs. 6%) in success mode, and make up its major failure mode (56%). In contrast, the problem solving trajectory of ReActis more grounded, fact-driven, and trustworthy, thanks to the access of an external knowledge base.   B) While interleaving reasoning, action and observation steps improves ReAct’s grounded- ness and trustworthiness, such a structural constraint also reduces its flexibility in formulating reasoning steps, leading to more reasoning error rate than CoT. we note that there is one frequent error pattern specific to ReAct, in which the model repetitively generates the previous thoughts and actions, and we categorize it as part of “reasoning error” as the model fails to reason about what the proper next action to take and jump out of the loop4.",
+        "score": 0.571205654335452,
+        "source": "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 6
+      },
+      {
+        "text": "Fever claims for SUPPORTS/REFUTES might only differ by a slight amount (see Appendix D.1), so acting to retrieve accurate and up-to-date knowledge is vital. To better understand the behavioral difference between ReAct and CoT on HotpotQA, we randomly sampled 50 trajectories with correct and incorrect answers (judged by EM) from ReAct and CoT respectively (thus 200 examples in total), and manually labeled their success and failure modes in Table 2. Some key observations are as follows:   A) Hallucination is a serious problem for CoT, resulting in much higher false positive rate than ReAct (14% vs. 6%) in success mode, and make up its major failure mode (56%). In contrast, the problem solving trajectory of ReActis more grounded, fact-driven, and trustworthy, thanks to the access of an external knowledge base.   B) While interleaving reasoning, action and observation steps improves ReAct’s grounded- ness and trustworthiness, such a structural constraint also reduces its flexibility in formulating reasoning steps, leading to more reasoning error rate than CoT. we note that there is one frequent error pattern specific to ReAct, in which the model repetitively generates the previous thoughts and actions, and we categorize it as part of “reasoning error” as the model fails to reason about what the proper next action to take and jump out of the loop4.",
+        "score": 0.571205654335452,
+        "source": "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 6
+      },
+      {
+        "text": "We attribute this gap to the following reasons: (1) Exemplars are repetitively prompted for the number of reasoning steps (approximately 5 times in the HotpotQA experiment), whereas ReWOO has no such repetition; (2) Exemplars used in the ReAct paradigm inevitably include Observation at each reasoning step, which can occasionally be a lengthy result from a Wikipedia page. In contrast, exemplars used in ReWOO don’t contain any explicit observations.   ReWOO ReAct 0   1000   2000   3000   4000   5000   6000   7000   To ke   n Us   ag e   Context Exemplars Intermediate   Figure 7: Decomposition of token usage on HotpotQA.   A.2 Why ReWOO outperforms ReAct   The superior accuracy of ReWOO over ReAct elicits surprise, given our human propensity to base future actions on current and previous observations for more accurate moves, rather than formulating comprehensive plans in advance. To further explore such seemingly paradoxical findings, we randomly select 100 failure cases from HotpotQA for both methods and probe into the failure reasons.",
+        "score": 0.5619149864418026,
+        "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+        "page": 12
+      },
+      {
+        "text": "Finetuning Due to the challenge of manually annotating reasoning traces and actions at scale, we consider a bootstraping approach similar to Zelikman et al. (2022), using 3,000 trajectories with correct answers generated by ReAct (also for other baselines) to finetune smaller language models (PaLM-8/62B) to decode trajectories (all thoughts, actions, observations) conditioned on input questions/claims. More details are in Appendix B.1.   3.3 RESULTS AND OBSERVATIONS   ReAct outperforms Act consistently Table 1 shows HotpotQA and Fever results using PaLM- 540B as the base model with different prompting methods. We note that ReAct is better than Act on both tasks, demonstrating the value of reasoning to guide acting, especially for synthesizing the final answer, as shown in Figure 1 (1c-d).",
+        "score": 0.5552882506993722,
+        "source": "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 5
+      },
+      {
+        "text": "Finetuning Due to the challenge of manually annotating reasoning traces and actions at scale, we consider a bootstraping approach similar to Zelikman et al. (2022), using 3,000 trajectories with correct answers generated by ReAct (also for other baselines) to finetune smaller language models (PaLM-8/62B) to decode trajectories (all thoughts, actions, observations) conditioned on input questions/claims. More details are in Appendix B.1.   3.3 RESULTS AND OBSERVATIONS   ReAct outperforms Act consistently Table 1 shows HotpotQA and Fever results using PaLM- 540B as the base model with different prompting methods. We note that ReAct is better than Act on both tasks, demonstrating the value of reasoning to guide acting, especially for synthesizing the final answer, as shown in Figure 1 (1c-d).",
+        "score": 0.5552882506993722,
+        "source": "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 5
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.332,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

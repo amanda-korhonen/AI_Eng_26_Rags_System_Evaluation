@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Could you provide a detailed overview regarding the design and structure of the ROPE training and evaluation suite, specifically focusing on how it helps users improve their requirement-writing skills for LLMs?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 2.621,
+  "error": null,
+  "timestamp": "2026-12-01T13:53:42.356446+00:00",
+  "response": {
+    "id": "chatcmpl-cdc33b9b-2ec6-4f0f-97f4-26294dd057f7",
+    "object": "chat.completion",
+    "created": 1796133225,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The ROPE training and evaluation suite is designed to help users improve their ability to write accurate and complete requirements for instructing LLMs. Here is a detailed overview of its design and structure:\n\n1. **Training Design**:\n   - **Backward Design Method**: The training adopts a backward design method, which starts by identifying the desired learning outcomes—writing effective requirements for LLMs—and then develops assessments and training aligned with these goals.\n   - **Interactive Training Mechanism**: The system supports deliberate practice on requirement refinement by generating immediate feedback grounded on reference requirements. This helps users understand the impact of their requirements on LLM outputs.\n\n2. **Assessments**:\n   - **Requirement Quality**: Assessments measure the quality of the requirements written by users.\n   - **LLM Output Quality**: Assessments also measure the quality of the LLM outputs generated based on the user-written requirements.\n   - **Correlations**: Assessments explore the correlations between the quality of requirements and the quality of LLM outputs.\n\n3. **Tasks and Formalization**:\n   - **Complex Requirements**: The training includes tasks with complex requirements, such as game development, to provide a challenging environment for users to practice writing requirements.\n   - **Corresponding Assessments**: Each task has corresponding assessments that evaluate the quality of the requirements and the resulting LLM outputs.\n\n4. **User Study**:\n   - **Randomized Controlled Study**: A study was conducted with 30 prompting novices to compare the prompts written by users before and after training, and against a control group that received standard PE training.\n\n5. **Feedback Mechanism**:\n   - **Immediate Feedback**: The system provides immediate feedback to users based on reference requirements, helping them refine their requirements and understand their impact on LLM outputs.\n\n6. **Training Goals**:\n   - **Practice Writing Requirements**: The training helps users practice writing complete and correct requirements.\n   - **Deepen Understanding**: The training deepens users' understanding of how requirements affect the quality of LLM outputs.\n\nBy focusing on these aspects, the ROPE training and evaluation suite aims to enhance users' ability to articulate clear and complete requirements, leading to more goal-aligned LLM outputs."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1601,
+      "completion_tokens": 445,
+      "total_tokens": 2046
+    },
+    "contexts": [
+      {
+        "text": "Ideally, we hope LLM users would naturally refine requirements in prompts based on unsatisfactory model outputs. In reality, this is challenging. Novices struggle to understand what constitutes a requirement in PE [79], while even experienced users struggle at extracting and expressing requirements appropriately. For example, users find it difficult to translate raw observations on model outputs (“I don’t like how the chatbot didn’t introduce itself”) to clear requirements (“Introduce yourself at the start of the conversation, and state what you can help with”) [34, 51]; users also cannot decide on the right level of specificity and abstraction [34], e.g., use overly general keywords where more granular, domain-specific requirements are needed for LLM-hard tasks [46, 48].   We hypothesize that users need explicit guidance to prioritize requirements during prompt creation. Effective training should help users recognize the importance of clear, complete requirements and develop skills that connect abstract ideas with concrete model behaviors—goals we address in our training design.   4 Training and Evaluation Design for ROPE We develop a training and assessment suite to help users improve their ability to write accurate and complete requirements for instructing LLMs. We adopt a backward design method [70], a well-established instructional design approach that starts by identifying the desired learning outcomes—in our case, writing effective requirements for LLMs—then works backward to develop assessments and training aligned with goals.",
+        "score": 0.6838149002885012,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 8
+      },
+      {
+        "text": "To answer this question, we present the ROPE paradigm as a future human-LLM partnering strategy (Section 3), and we de- velop requirement-focused training and assessments to (1) help users practice writ- ing complete and correct requirements, and (2) deepen our understanding of how requirements affect the quality of LLM outputs. Specifically, we formalize tasks (Section 4.1) with complex requirements (e.g., game development), and design corresponding assessments (Section 4.2)   ACM Transactions on Computer-Human Interaction, Vol. 32, No. 4, Article 41. Publication date: August 2025.41:4 Q. Ma et al.   that can measure the requirement quality, the LLM output quality, and their correlations. We also design and implement an interactive training mechanism (Section 4.3) that disentangles requirement articulation from other adjacent prompting aspects. Our system supports deliberate practice on requirement refinement by generating immediate feedback grounded on reference requirements.   We conduct a randomized controlled user study (Section 5) with 30 prompting novices, com- paring the prompts users write before and after training, and against a control group that received standard PE training.",
+        "score": 0.6345184964090808,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 3
+      },
+      {
+        "text": "Automatically refine a user’s prompt for Trip Advisor using the optimizer Prompt Maker. Customized requirements still need to come from the human prompt, while the optimizer improves on non-requirement prompt- ing aspects such as fluency, role plays, structures, and so on.   Articulating clear and complete require- ments is a known challenge in fields such as product design and software engineer- ing [34, 46, 66], and poor requirements often cause inefficiency, frustrations, and software failures [43, 79]. This difficulty is amplified by the unpredictable nature of LLMs, which complicates controlling outputs [3, 12]. Even experts need multi- ple iterations to refine requirements [61], and novices frequently make requirement mistakes [4]. Recognizing both the impor- tance and difficulty of this task, we pose the research question: Can we help end- users better instruct LLMs to achieve their goals through ROPE training?   To answer this question, we present the ROPE paradigm as a future human-LLM partnering strategy (Section 3), and we de- velop requirement-focused training and assessments to (1) help users practice writ- ing complete and correct requirements, and (2) deepen our understanding of how requirements affect the quality of LLM outputs.",
+        "score": 0.6329798835568944,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 3
+      },
+      {
+        "text": "While several tools like EvalLM [26] and EvalGen [62] have explored extracting user criteria to support prompt evaluation, the concept of requirements has not yet been fully emphasized in the context of prompt construction. We aim to address this gap by introducing the ROPE paradigm and developing a requirement-focused training mechanism to help end-users more effectively instruct LLMs to achieve their desired goals.   3 The ROPE Paradigm We offer our definition of ROPE and describe why, when, and who need it, and why we propose a training toward ROPE in this work. ROPE is a human-LLM partnering strategy where humans maintain agency and control of the goals via specifying requirements for LLM prompts. As shown in Figure 3, ROPE represents an emerging paradigm in how we interact with LLMs, focusing on the importance of crafting accurate and complete requirements to achieve better results, especially for complex, customized tasks.  The Definition of Requirements. We define a requirement as a skeleton instruction that communicates an essential condition or constraint on desired LLMs output (e.g., “Response is less than 100 words”). Requirements instruct LLMs to perform tasks that may deviate from their default behavior, guiding LLMs to align with user’s goals.   ACM Transactions on Computer-Human Interaction, Vol. 32, No. 4, Article 41.",
+        "score": 0.6026536102139654,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 6
+      },
+      {
+        "text": "The largest improvement in correlation came from the Connect4 task, where o3-mini showed better abilities to implement customized requirements like “Highlight the hovered column.” These findings underscore the continued relevance of human-authored re- quirements even as LLMs evolve (more discussions in Section 7.2).   7 Discussion In this work, we introduce ROPE, a human-AI collaborative prompting paradigm where humans focus on effective requirements specification. Our evaluation shows that requirement-focused training significantly enhances novices’ ability to extract and articulate requirements in prompts, leading to more goal-aligned LLM outputs; we also notice a key communication barrier between humans’ under-specified requirements and LLMs’ misinterpretations (Section 6.2).   While our work made an important step toward ROPE, several limitations remain, and there are many interesting questions to explore. Here, we reflect on possible immediate extensions on requirement-focused training, as well as the longer-term evolution of the ROPE paradigm.   ACM Transactions on Computer-Human Interaction, Vol. 32, No. 4, Article 41. Publication date: August 2025.41:20 Q. Ma et al.   7.1 Limitations and Next Steps on Requirement-Focused Training Our training program significantly improved participants’ ability to extract and articulate require- ments, though the skill remains challenging.",
+        "score": 0.5846754145323896,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 19
+      }
+    ],
+    "sources": [
+      "018 - What Should We Engineer in Prompts.pdf",
+      "018 - What Should We Engineer in Prompts.pdf",
+      "018 - What Should We Engineer in Prompts.pdf",
+      "018 - What Should We Engineer in Prompts.pdf",
+      "018 - What Should We Engineer in Prompts.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 2.621,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

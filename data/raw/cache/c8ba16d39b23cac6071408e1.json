@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How many persona records does MatrAIx's Persona 8B contain, how many categorical dimensions describe them, and how big is the released coreset?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.678,
+  "error": null,
+  "timestamp": "2026-12-01T13:55:13.007236+00:00",
+  "response": {
+    "id": "chatcmpl-2c9b8d1d-307d-453d-aaa8-4da7e9d6ccd6",
+    "object": "chat.completion",
+    "created": 1796133314,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "MatrAIx's Persona 8B contains 8.3 billion persona records, described by 1,290 categorical dimensions. The released coreset consists of one million personas."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1729,
+      "completion_tokens": 41,
+      "total_tokens": 1770
+    },
+    "contexts": [
+      {
+        "text": "The schema contains 1,290 dimensions spanning background, psychology, capability, behavior, and lifestyle. Persona 8B contains 8.3 billion records built using two complementary approaches. Synthetic records are sampled from a dependency graph that combines source-informed distributions, cross-attribute correlations, and compatibility rules. For example, English-proficiency probabilities are adjusted using primary language and region, while a compatibility rule excludes a persona whose primary language is English but whose English proficiency is None. Human-grounded records draw from six sources: Wikipedia biographies, Amazon Reviews histories, the Stack Overflow Developer Survey, the General Social Survey (GSS), PRISM Alignment profiles, and consented MatrAIx Persona Survey responses. All are mapped into the same schema. Each populated attribute includes a natural-language description, so the result reads as a profile rather than a list of categorical values. To protect privacy, human-grounded records are de-identified by removing direct identifiers such as names and contact details while retaining only the ex- tracted attributes and descriptions. Together, these complementary paths combine principles from synthetic-population modeling (Borysov et al., 2019; Chapuis et al., 2022) and grounded user profiling (Wang et al., 2025b). To support research use, we apply contradiction checks, deduplication, and calibration toward selected real-world demographic distributions.",
+        "score": 0.5861848317569519,
+        "source": "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+        "page": 2
+      },
+      {
+        "text": "The full dependency graph appears in Appendix C.1 (Figure 5).MatrAIx: Simulating the World with 8.3 Billion Persona Agents 6   Top-level group Dims. Representative attributes Representative grounding Background 238 Age, region, language, education, family, career,   industry Population statistics, household surveys, educa- tion and labor taxonomies   Psychology 210 Personality, values, worldview, motivation, risk Validated instruments, values surveys, schema de- sign priors   Capability 331 Domain expertise, general skills, tools, program- ming, developer context   Occupational taxonomies, technology/developer surveys   Behavior and Interaction   124 Preferences, habits, interaction state, work prac- tices, technology adoption   Time-use, consumer, workplace, and technology- use evidence   Lifestyle 387 Interests, media, culture, hobbies, sports, food, health, fitness   Health statistics, consumption surveys, cultural sources   Total 1,290   Table 1: Persona 8B schema overview. Dimension counts refer to emitted categorical attributes. Sources provide different kinds and strengths of grounding; they do not imply direct population estimates for every value.   3.2 Synthetic Persona Generation with DAG Sampling   Matching marginal distributions alone does not produce a coherent population. Independent sampling can break age– education, region–language, employment–seniority, and other dependencies, producing implausible profiles despite accurate aggregate counts.",
+        "score": 0.5827078083577639,
+        "source": "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+        "page": 5
+      },
+      {
+        "text": "Second, two LLM judges evaluate all 1,000 extracted personas, and six humans rate a source-matched subset of 100. The human mean is 4.135/5, and scores from GPT 5.5 and Claude Opus 4.8 are within one point of the human mean in 79.2% and 93.8% of comparisons, respectively.   Our main contributions are:   • Population-scale 8.3B persona data. Persona 8B contains 8.3 billion records under a shared 1,290-dimensional schema, with a curated coreset of one million personas released for research.   • Complementary persona construction methods. Synthetic records are sampled from source-informed distributions with explicit dependencies and compatibility rules. Human-grounded records map information from biographies, reviews, surveys, and consented self-reports into the same schema.   • Four evaluation environments. Survey, AI Chatbot, Web, and App support studies ranging from questionnaires and conversations to browser and native-application use. Each environment records persona-agent interactions, applies task-specific verifiers, and aggregates results into cohort-level reports.   • 1K tasks across 25+ domains. MatrAIx Applications contains 1,010 reusable task specifications across more than 25 domains, including Commerce, Software, Finance, and Healthcare.   • Validation of data, behavior, and task results.",
+        "score": 0.5486780779685155,
+        "source": "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+        "page": 4
+      },
+      {
+        "text": "(238)   Psychology (210)   Capability (331)   Behavior and Interaction (124)   Lifestyle and Health (387)   Figure 4: Complete three-layer taxonomy of the Persona 8B schema. The left column gives the five top-level groups and their attribute totals; the middle column gives 16 subgroups; and the right column gives all 55 conceptual categories with counts. The hierarchy covers exactly 1,290 attributes and excludes latent or helper variables used only by the generation graph.MatrAIx: Simulating the World with 8.3 Billion Persona Agents 25   Table 4: Complete index of the 43 schema categories. Counts sum to 1,290 attributes. Examples are labels from the authoritative dimension catalog; the complete attribute-level mapping is supplied as supp_material/persona_taxonomy_mapping.csv.   Group Subgroup Schema category Count Representative attributes   Background Demographics Demographic: Core 25 Age bracket; region; gender identity Background Demographics Demographic: Cultural 2 Cultural background; attitude toward immigration Background Demographics Demographic: Family 1 Household size Background Demographics Demographic: Life Events 24 Life stage; major life events; childhood environment Background Language Linguistic: Language 53 Primary language; English proficiency; multilingualism Background Language Linguistic: Communication 37 Expected tone; verbosity; communication preferences Background Education Learning: Academic 34 Highest education; academic field; institution tier Background Education Learning: Style 1 Learning style Background Career Professional:",
+        "score": 0.543918970506303,
+        "source": "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+        "page": 24
+      },
+      {
+        "text": "Distribution calibration and the 1M coreset. The human-grounded sources are not population-representative. We therefore select synthetic records so that the combined coreset approximates published population statistics for age bracket, region, gender identity, and urbanicity (United Nations Department of Economic and Social Affairs, Population Division, 2026b; World Bank, 2026b). Missing fields are not imputed, and the result is a best-effort match to these four marginal distributions rather than representative joint coverage over all 1,290 dimensions. The final deterministic coreset contains 599,847 human-grounded and 400,000 synthetic records. This split is a release design choice rather than an estimate of a real-world source ratio. Table 2 reports the exact composition, and Appendix C.3 provides the sampling and calibration procedure.MatrAIx: Simulating the World with 8.3 Billion Persona Agents 8   4 Evaluation Infrastructure   4.1 Simulation Configuration and Execution   A simulation begins with a population query and application task submitted through the MatrAIx Playground. The Play- ground records the eligible persona pool, sampling procedure, task version, agent, and model in a run manifest. It then launches one independent trial for each persona in the sampled cohort.",
+        "score": 0.5331378382058556,
+        "source": "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+        "page": 7
+      }
+    ],
+    "sources": [
+      "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+      "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+      "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+      "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+      "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.678,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

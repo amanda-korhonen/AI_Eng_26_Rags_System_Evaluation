@@ -335,7 +335,7 @@ def cmd_generate(args: argparse.Namespace) -> None:
         MultiHopAbstractQuerySynthesizer, MultiHopSpecificQuerySynthesizer)
     from ragas.testset.synthesizers.single_hop.specific import SingleHopSpecificQuerySynthesizer
 
-    chunks = [json.loads(l) for l in CHUNKS.read_text(encoding="utf-8").splitlines()]
+    chunks = [json.loads(l) for l in CHUNKS.read_text(encoding="utf-8").split("\n") if l.strip()]
     if args.limit_docs:
         keep = sorted({c["doc_num"] for c in chunks})[: args.limit_docs]
         chunks = [c for c in chunks if c["doc_num"] in keep]
@@ -474,7 +474,7 @@ def cmd_critique(args: argparse.Namespace) -> None:
     items = json.loads(RAGAS_RAW.read_text(encoding="utf-8"))
     done = {}
     if CRITIQUE.exists():
-        for line in CRITIQUE.read_text(encoding="utf-8").splitlines():
+        for line in filter(str.strip, CRITIQUE.read_text(encoding="utf-8").split("\n")):
             rec = json.loads(line)
             done[rec["key"]] = rec
     client = OpenAI(base_url=os.environ["LEHMUS_BASE_URL"], api_key=os.environ["LEHMUS_API_KEY"],
@@ -521,7 +521,7 @@ def cmd_critique(args: argparse.Namespace) -> None:
 def latest_critiques() -> dict[str, dict]:
     out = {}
     if CRITIQUE.exists():
-        for line in CRITIQUE.read_text(encoding="utf-8").splitlines():
+        for line in filter(str.strip, CRITIQUE.read_text(encoding="utf-8").split("\n")):
             rec = json.loads(line)
             out[rec["gen_id"]] = rec["result"] or {}
     return out

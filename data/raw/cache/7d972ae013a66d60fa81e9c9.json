@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "what Fitts list thing do?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.002,
+  "error": null,
+  "timestamp": "2026-12-01T13:53:51.563133+00:00",
+  "response": {
+    "id": "chatcmpl-344ac214-287a-4ab9-a9a2-78b213095acb",
+    "object": "chat.completion",
+    "created": 1796133233,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The Fitts List approach is a method for task allocation that matches human and machine capabilities. It suggests automating tasks that machines can perform better, while leaving tasks that humans do better to human operators. However, in practice, it has been difficult to use the Fitts List to determine which functions should be automated in a system."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1639,
+      "completion_tokens": 68,
+      "total_tokens": 1707
+    },
+    "contexts": [
+      {
+        "text": "Recommended types and levels for future ATC systems, consistent with three evaluative criteria-human performance consequences, automation reliability, and costs of actions.   a viable option and to some extent has been the default strategy used in most systems that have been automated to date, often be- cause increasing efficiency or reducing costs are major driving forces for automation. However, a problem with this strategy is that the human operator is left with functions that the designer finds hard, expensive, or impossible to automate (until a clev- erer designer comes around). This approach therefore defines the human operator’s roles and responsibilities in terms of the automation [8]. Designers automate every subsystem that leads to an economic benefit for that subsystem and leave the operator to manage the rest. Technical capability or low cost are valid reasons for automation, given that there is no detrimental im- pact on human performance in theresulting wholesystem, but this is not always the case. The sum of subsystem optimizations does not typically lead to whole system optimization. A second alternative is to use task allocation methods to match human and machine capabilities, as in the Fitts list approach [75]. That is, tasks that are putatively performed better by machines should be automated, whereas those that humans do better should not. Unfortunately, although function allocation methods are useful in principle, it has proved difficult in practice to use procedures such as the Fitts List to determine which functions should be automated in a system [76].",
+        "score": 0.4062055654070429,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 9
+      },
+      {
+        "text": "Retrieval for FreshQA We use the urls provided in the FreshQA dataset as retrieval for the context. We scraped each url and discarded extra HTML content such as headers, footers, and navigation. We include the title of each webpage in the text, convert any included tables to markdown, and include the table title immediately before the table in the text. When splitting the tables and text for smaller context windows, we keep tables and sentences intact when possible. For large tables that require splitting, we duplicate the table row column headers to include them in each chunk.   16Published as a conference paper at ICLR 2025   Table 3: Fine-tuned (FT) Llama 3.1 8B Instruct and Mistral 3 7B Instruct models. We compare closed book and vanilla RAG with three FT settings, measuring % Correct (%C), % Abstain (%A), and % Hallucinate (%H). Also, “idk” means we change the answer in training samples to be “I don’t know” instead of the given answer (either for 20% of random examples, or 20% of examples with insufficient context). Best %C for each model/dataset in bold.",
+        "score": 0.39265569872365724,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 16
+      },
+      {
+        "text": "CliffSearch is aligned with these directions but differs in three specific ways: (1) the optimization object is a structured scientific artifact (theory+code, with a compatible code-only mode) rather than code alone; (2) reviewer outputs (correctness and originality) are hard selection gates alongside benchmark metrics; and (3) mutation is explicitly split into exploration (adjacent-domain novelty transfer) and correction (evidence-guided repair). Relative to AlphaEvolve [3] and OpenEvolve [6], our goal is not a new generic evolutionary primitive, but a stricter scientific-discovery substrate with explicit artifact semantics and decision controls.   3 CliffSearch Framework   3.1 Task definition and optimization target   CliffSearch starts from a user-defined task contract: what is being optimized, how candidates are represented, which benchmark protocol/adapter must be executed, and which benchmark primary metric determines objective quality. This task contract is provided via task_type, task_preamble, and runtime grounding constraints, and is passed to all agents and benchmark adapters. The evolutionary loop is therefore generic, while task semantics (including benchmark definition) are explicit and injectable.   3.2 Node representation and artifact mode   The search unit is a node represented canonically as a strict JSON artifact with three content fields: summary_md, theory_content, and code_content.",
+        "score": 0.39180858072397595,
+        "source": "048 - CliffSearch Structured Agentic Co-Evolution over Theory and Code for Scientific Algorithm Discovery.pdf",
+        "page": 3
+      },
+      {
+        "text": "Subjective properties such as clarity, empathy, plausibility, or persona adherence may use calibrated human or LLM judges. Cohort reports aggregate trial outcomes under the declared sampling design and preserve links back to the underlying verifier traces and artifacts.   F Application Task Details   This appendix documents the task artifacts underlying Section 5. A task is a versioned, self-contained evaluation recipe rather than an execution result. Its files declare the intended population, persona-facing goal, product attachment, runtime requirements, verifier, and aggregation policy. The runtime resolves that recipe into trials; the generated run manifest records which parts were actually executed.   F.1 Library Accounting and Status Definitions   Section 5 reports the task inventory by environment and domain. This appendix records how that inventory is assembled and how its count differs from implementation or execution coverage. The accounting combines the curated tasks on the repository’s main branch with three template-based collections on synthetic-task branches. Duplicate task identifiers are resolved before counting, and individually contributed tasks still under review on open pull requests are excluded. The resulting total is the 1,010 unique specifications reported in Table 3; Table 9 below exposes the batch contribution behind that total without repeating the environment- by-domain inventory.   Library membership is tracked separately from implementation and execution.",
+        "score": 0.39031306487591033,
+        "source": "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+        "page": 35
+      },
+      {
+        "text": ", 14=bird, 15=cat, 16=dog, 17=horse, 18=sheep, 19= cow   20=elephant, 21=bear, 22=zebra, 23=giraffe, 24=backpack, 25=umbrella, 26=handbag, 27=tie, 28=suitcase, 29= frisbee   30=skis, 31=snowboard, 32=sports ball, 33=kite, 34= baseball bat, 35=baseball glove, 36=skateboard, 37= surfboard, 38=tennis racket, 39=bottle   40=wine glass, 41=cup, 42=fork, 43=knife, 44=spoon, 45= bowl, 46=banana, 47=apple, 48=sandwich, 49=orange   50=broccoli, 51=carrot, 52=hot dog, 53=pizza, 54=donut, 55=cake, 56=chair, 57=couch, 58=potted plant, 59=bedUIST ’26, November 02–05, 2026, Detroit, MI, USA Mei et al.   60=dining table, 61=toilet, 62=tv",
+        "score": 0.3889966084903532,
+        "source": "132 - ShadAR Real-time Prompting On-demand Visual Augmentation in Augmented Reality.pdf",
+        "page": 13
+      }
+    ],
+    "sources": [
+      "023 - A model for types and levels of human interaction with automation.pdf",
+      "029 - Sufficient Context.pdf",
+      "048 - CliffSearch Structured Agentic Co-Evolution over Theory and Code for Scientific Algorithm Discovery.pdf",
+      "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+      "132 - ShadAR Real-time Prompting On-demand Visual Augmentation in Augmented Reality.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 1.002,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

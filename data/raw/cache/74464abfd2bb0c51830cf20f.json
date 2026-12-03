@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Mikä ero on työnkululla (workflow) ja agentilla Anthropicin Building effective agents -oppaan mukaan?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.807,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:34.911139+00:00",
+  "response": {
+    "id": "chatcmpl-9bab524d-ff5a-4851-b7f3-0c0ca2e215ae",
+    "object": "chat.completion",
+    "created": 1796133277,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "Anthropicin Building effective agents -oppaan mukaan työnkulku (workflow) on järjestelmä, jossa suurten kielimallien (LLM) ja työkalujen toimintaa ohjataan ennalta määriteltyjen koodipolkujen kautta. Agentti, toisaalta, on järjestelmä, jossa LLM ohjaa dynaamisesti omia prosessejaan ja työkalujen käyttöä, säilyttäen hallinnan siitä, miten tehtävät saatetaan päätökseen. Työnkulku tarjoaa ennakoitavuutta ja johdonmukaisuutta hyvin määritellyille tehtäville, kun taas agentit ovat parempi vaihtoehto, kun joustavuus ja mallin ohjaama päätöksenteko ovat tarpeen laajassa mittakaavassa."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1631,
+      "completion_tokens": 213,
+      "total_tokens": 1844
+    },
+    "contexts": [
+      {
+        "text": "To automate intricate real- world tasks [42, 38, 103, 195], agents must perform extensive memory management, iterative tool usage, and complex planning over multiple steps. This multi-step execution leads to prohibitive latency, context window saturation, and excessive token consumption, raising profound concerns regarding the long-term sustainability and equitable accessibility of these increasingly capable systems. To understand the urgency of agent efficiency, one must examine the typical agentic workflow. Upon   receiving a user instruction, an agent engages in a recursive loop that heavily uses the following key   4components: memory, planning, and tool use to observe output and provide the final solution.   Input → [   Memory︸ ︷︷ ︸ Context   → Planning︸ ︷︷ ︸ Decision   → Tool Use︸ ︷︷ ︸ Action   → Observation︸ ︷︷ ︸ Feedback   ] n → Solution.   In each iteration n, the system must first retrieve relevant context from memory, reason over the current state to formulate a plan, execute a specific tool-incorporated action, and process the resulting observation. This cycle creates a compounding accumulation of tokens, where the output of step n becomes the input cost of step n + 1, resulting in high inference costs and slow response times. Consequently, mere model compression is insufficient.",
+        "score": 0.49437727858668795,
+        "source": "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+        "page": 4
+      },
+      {
+        "text": "\"Agent\" can be defined in several ways. Some customers define agents as fully   autonomous systems that operate independently over extended periods, using   various tools to accomplish complex tasks. Others use the term to describe more   prescriptive implementations that follow predefined workflows. At Anthropic, we   categorize all these variations as agentic systems, but draw an important   architectural distinction between workflows and agents:   Workflows are systems where LLMs and tools are orchestrated through predefined   code paths.   Agents, on the other hand, are systems where LLMs dynamically direct their own   processes and tool usage, maintaining control over how they accomplish tasks.   Below, we will explore both types of agentic systems in detail. In Appendix 1 (“Agents   in Practice”), we describe two domains where customers have found particular value   in using these kinds of systems.   When (and when not) to use agents   When building applications with LLMs, we recommend finding the simplest solution   possible, and only increasing complexity when needed. This might mean not building   agentic systems at all. Agentic systems often trade latency and cost for better task   performance, and you should consider when this tradeoff makes sense.   When more complexity is warranted, workflows offer predictability and consistency   for well-defined tasks, whereas agents are the better option when flexibility and   model-driven decision-making are needed at scale.",
+        "score": 0.48670336674757303,
+        "source": "034 - Building effective agents.pdf",
+        "page": 2
+      },
+      {
+        "text": "Agents are systems that independently accomplish tasks on your behalf.   A workflow is a sequence of steps that must be executed to meet the user’s goal, whether that's resolving a customer service issue, booking a restaurant reservation, committing a code change,   or generating a report.   Applications that integrate LLMs but don’t use them to control workflow execution—think simple chatbots, single-turn LLMs, or sentiment classifiers—are not agents.   More concretely, an agent possesses core characteristics that allow it to act reliably and consistently on behalf of a user:   01 It leverages an LLM to manage workflow execution and make decisions. It recognizes when a workflow is complete and can proactively correct its actions if needed. In case   of failure, it can halt execution and transfer control back to the user.   02 It has access to various tools to interact with external systems—both to gather context and to take actions—and dynamically selects the appropriate tools depending on the workflow’s current state, always operating within clearly defined guardrails.   4 A practical guide to building agentsWhen should you build an agent?   Building agents requires rethinking how your systems make decisions and handle complexity. Unlike conventional automation, agents are uniquely suited to workflows where traditional deterministic and rule-based approaches fall short.   Consider the example of payment fraud analysis. A traditional rules engine works like a checklist, flagging transactions based on preset criteria.",
+        "score": 0.4809617896444644,
+        "source": "033 - A practical guide to building agents.pdf",
+        "page": 4
+      },
+      {
+        "text": "Engineering at Anthropic   Building effective agents   We've worked with dozens of teams building LLM agents across   industries. Consistently, the most successful implementations   use simple, composable patterns rather than complex   frameworks.   Published Dec 19, 2024   Note: Much of the tooling landscape described in this post has changed since   December 2024. For our current approach, see how we built Claude Managed Agents   and the Managed Agents documentation.   Over the past year, we've worked with dozens of teams building large language model   (LLM) agents across industries. Consistently, the most successful implementations   weren't using complex frameworks or specialized libraries. Instead, they were   building with simple, composable patterns.         https://www.anthropic.com/engineering        https://www.anthropic.com/engineering/managed-agents        https://platform.claude.com/docs/en/managed-agents/overview        https://platform.claude.com/docs/en/managed-agents/overview        https://www.anthropic.com/In this post, we share what we’ve learned from working with our customers and   building agents ourselves, and give practical advice for developers on building   effective agents.   What are agents?   \"Agent\" can be defined in several ways. Some customers define agents as fully   autonomous systems that operate independently over extended periods, using   various tools to accomplish complex tasks.",
+        "score": 0.4711232965771846,
+        "source": "034 - Building effective agents.pdf",
+        "page": 1
+      },
+      {
+        "text": "Agent Skills extend MCP’s model by operating at the L-component (lifecycle and workflow management) rather than the T-component (tool registry). Where MCP governs individual tool invocations—“call this API with these arguments”—Agent Skills govern multi-step workflows—“here is a sequence of tools and conditions under which to apply them.” This creates a natural two-layer protocol stack: MCP for atomic tool actions, Agent Skills for composed tool workflows. Anthropic’s own Agent SDK integrates Agent Skills as first-class constructs; adoption has been rapid across Microsoft (VS Code, GitHub integration), Cursor, Goose, Amp, and OpenCode. The Agent Skills specification provides a standard format for skill packages, enabling skills created by one organization to be adopted and deployed by independent harnesses. This transforms the skill library from a harness-internal artifact (proprietary, non-portable) to an ecosystem resource (open, portable).   The governance implications are significant. Agent Skills introduce formal specification of agent workflows as infrastructure components, enabling: (1) cross-harness skill portability, (2) versioning and deprecation of workflow patterns, (3) explicit documentation of workflow preconditions and failure modes, and (4) reproducible evaluation of workflow-level performance improvements independent of model changes.",
+        "score": 0.47093067188088583,
+        "source": "058 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 72
+      }
+    ],
+    "sources": [
+      "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+      "034 - Building effective agents.pdf",
+      "033 - A practical guide to building agents.pdf",
+      "034 - Building effective agents.pdf",
+      "058 - Agent Harness for Large Language Model Agents.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 1.807,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

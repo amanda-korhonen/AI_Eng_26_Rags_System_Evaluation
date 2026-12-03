@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Why does batch normalization speed up the training of deep convolutional networks?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.538,
+  "error": null,
+  "timestamp": "2026-12-01T13:55:13.686716+00:00",
+  "response": {
+    "id": "chatcmpl-63e9f2bb-f01b-4a02-865a-8de0c96889ef",
+    "object": "chat.completion",
+    "created": 1796133314,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1735,
+      "completion_tokens": 7,
+      "total_tokens": 1742
+    },
+    "contexts": [
+      {
+        "text": "The mechanism is straightforward: a smaller batch size yields more gradient steps within the fixed time budget, and better convergence for this 50M-parameter model. The original 219 batch size appears better matched to the H100-oriented setting used by the original benchmark; in our   11RTX 5090 setup, running SDPA rather than Flash Attention 3, smaller batch sizes produced more gradient steps within the fixed wall-clock budget.   Groups A and B both miss this direction for the same reason: DeepSeek’s default search path attempts TOTAL_BATCH_SIZE increase first (an implicit “larger batch is better” bias). After the increase is discarded, Group A repeats it; Group B’s outer loop freezes TOTAL_BATCH_SIZE after the failed increase, blocking the decrease direction entirely. Only the high-performing Level 2-condition repeats—Group C R1/R3 and Group D R2/R3—moved the search toward the decrease direction. In Group C, the relevant active mechanisms were Tabu Search (which prevents revisiting failed directions) and Orthogonal Exploration (which forces dimensional diversity). In Group D, the same direction appeared in the reported trajectories, but the mechanism patches were not successfully applied or validated, so those repeats should not be interpreted as clean evidence of successful mechanism injection.   5 Discussion   5.1 Hypothesis Testing   The experimental design is motivated by four hypotheses. H1 (Group B > Group A): Not supported.",
+        "score": 0.43309099961908515,
+        "source": "112 - Bilevel Autoresearch Meta-Autoresearching Itself.pdf",
+        "page": 11
+      },
+      {
+        "text": "This pattern is consistent with the fixed-architecture baselines: GraphSAGE with mean aggregation and mean pooling achieves the worst baseline MAE (1.5631), while GCN and GAT with sum aggregation and sum pooling both outperform it. We hypothesise that the conjugate-norm formulation introduces an implicit bias toward normalisation-preserving (mean) operations, potentially because the uniform initial- isation favours operators with bounded outputs. The continuous relaxation may also dilute the signal from optimal configurations through partial contribution of suboptimal operators. Despite the performance gap, ConjNorm’s 21.2× speedup demonstrates that continuous relaxation can dramatically reduce search cost. For applications where wall-clock search budget is the binding constraint, ConjNorm provides a practical initialisation that can be refined with a small number of discrete evaluations. The ConjNorm model uses 18,179 parameters, comparable to the fixed baselines, indicating that the performance difference is architectural rather than capacity-related.   5 Conclusion   We introduced ConjNorm, a neural architecture search framework that reformulates GNN operator selection as Breg- man divergence optimisation over conjugate norm coefficient pairs. On the QM9 benchmark, ConjNorm achieves a 21.2× search-time speedup over random search, but the discovered architecture underperforms the random-search op- timum by 18.36% in MAE due to a systematic bias toward mean-based operations.",
+        "score": 0.41892735203567555,
+        "source": "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+        "page": 28
+      },
+      {
+        "text": "2.5 5.0 7.5 10.0 12.5 15.0 Epoch   0.60   0.65   0.70   0.75   0.80   0.85   Tr ai   ni ng   L os   s   (a) ConjNorm Training Loss   5 10 15 20 Search Iteration   0.1   0.2   0.3   0.4   0.5   0.6   0.7   Br eg   m an   D iv   er ge   nc e   (b) Bregman Convergence   5 10 15 20 Search Iteration   2.55   2.60   2.65   2.70   2.75   2.80   Ar ch   ite ct   ur e   En tro   py   (c) Entropy Evolution   Figure 3: Optimisation dynamics over ConjNorm search iterations. (a) Training loss converges smoothly over 15 epochs per iteration. (b) Bregman divergence decreases rapidly in early iterations and stabilises, indicating successful optimisation. (c) Architecture entropy declines moderately, reflecting increasing confidence in specific operator choices without full collapse to a single discrete configuration.   References   [1] R. Ramakrishnan, P.",
+        "score": 0.4157452548482875,
+        "source": "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+        "page": 29
+      },
+      {
+        "text": "Doing so requires a stack of O(n/k) convolutional layers in the case of contiguous kernels, or O(logk(n)) in the case of dilated convolutions [15], increasing the length of the longest paths between any two positions in the network. Convolutional layers are generally more expensive than recurrent layers, by a factor of k. Separable convolutions [6], however, decrease the complexity considerably, to O(k · n · d + n · d2). Even with k = n, however, the complexity of a separable convolution is equal to the combination of a self-attention layer and a point-wise feed-forward layer, the approach we take in our model.   As side benefit, self-attention could yield more interpretable models. We inspect attention distributions from our models and present and discuss examples in the appendix. Not only do individual attention heads clearly learn to perform different tasks, many appear to exhibit behavior related to the syntactic and semantic structure of the sentences.   5 Training   This section describes the training regime for our models.   5.1 Training Data and Batching   We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared source- target vocabulary of about 37000 tokens.",
+        "score": 0.4103248805751567,
+        "source": "001 - Attention Is All You Need.pdf",
+        "page": 7
+      },
+      {
+        "text": "We adopt architecture-specific adaptation strategies. For Uni-NaVid, we continue training for 2 epochs with an effective batch size of 64 (per-device batch size 16 with gradient accumulation 4), AdamW-style optimization (β1 = 0.9, β2 = 0.999), a learning rate of 1× 10−5, cosine scheduling, and a warmup ratio of 0.03. For ViNT and NoMaD, we fine-tune the pretrained checkpoints with AdamW (β1 = 0.9, β2 = 0.999), cosine decay, and an initial learning rate of 1×10−4. ViNT is trained for 5 epochs with batch size 256, while NoMaD is trained for 30 epochs with batch size 64, following the official fine-tuning recipe where applicable. For ROCKET-2, we follow the official training configuration during fine-tuning. We use a predefined 9:1 train/validation split in the processed Rescue training set, together with model-specific input resolutions (ViNT: 85× 64, NoMaD: 96× 96, and Uni-NaVid processed with the CLIP-224 image pipeline). All fine-tuning experiments are conducted on a single NVIDIA RTX 5090D.   The results in Table 3, Table 4 and Table 5 show a consistent pattern.",
+        "score": 0.4103246999375704,
+        "source": "153 - RescueBench Can Embodied Agents Save Lives in the Wild.pdf",
+        "page": 14
+      }
+    ],
+    "sources": [
+      "112 - Bilevel Autoresearch Meta-Autoresearching Itself.pdf",
+      "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+      "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+      "001 - Attention Is All You Need.pdf",
+      "153 - RescueBench Can Embodied Agents Save Lives in the Wild.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.538,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

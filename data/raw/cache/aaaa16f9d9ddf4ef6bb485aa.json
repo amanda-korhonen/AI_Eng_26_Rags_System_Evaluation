@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the meta-analysis 'When combinations of humans and AI are useful', how was the risk of publication bias evaluated?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.083,
+  "error": null,
+  "timestamp": "2026-12-01T13:53:48.569344+00:00",
+  "response": {
+    "id": "chatcmpl-587646a9-f2e3-4af3-8354-71abaa03e1ea",
+    "object": "chat.completion",
+    "created": 1796133230,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The risk of publication bias in the meta-analysis 'When combinations of humans and AI are useful' was evaluated using multiple diagnostic procedures outlined by Viechtbauer and Cheung. These procedures included creating funnel plots that graph the observed effect sizes on the x-axis and the corresponding standard errors on the y-axis. The plots were enhanced with colors indicating the significance level of each effect size to help distinguish publication bias from other causes of asymmetry. Additionally, Egger’s regression test and the rank correlation test were performed to evaluate the results in the funnel plots."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1690,
+      "completion_tokens": 112,
+      "total_tokens": 1802
+    },
+    "contexts": [
+      {
+        "text": "Furthermore, to distinguish the sources of this heterogeneity, we also calculated multilevel versions of the statistic, following ref. 64.   Bias tests In the context of our meta-analysis, publication bias may occur if researchers publish experiments that show evidence of significant         http://www.nature.com/nathumbehavNature Human Behaviour | Volume 8 | December 2024 | 2293–2303 2300   Article https://doi.org/10.1038/s41562-024-02024-1   human–AI synergy more frequently than those that do not. Such actions would affect the data we collected and distort our findings. To evaluate this risk, we adopted multiple diagnostic procedures out- lined by Viechtbauer and Cheung67. First, we created funnel plots that graph the observed effect sizes on the x axis and the corresponding standard errors on the y axis68. In the absence of publication bias, we expect the points to fall roughly symmetrically around the y axis. We enhanced these plots with colours indicating the significance level of each effect size to help distinguish publication bias from other causes of asymmetry69. A lack of effect sizes in regions of statistical non-significance points to a greater risk of publication bias. We visually inspected the plots and performed Egger’s regression test70 as well as the rank correlation test71 to evaluate the results in the funnel plots.",
+        "score": 0.6336399846496203,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 7
+      },
+      {
+        "text": "Importantly, however, we did find potential evidence of publica- tion bias in favour of studies that report results in which the human–AI system outperforms the human alone (human augmentation). In this case, Egger’s regression does point to publication bias in the sample (β = 1.96; t104 = 3.24; two-tailed P = 0.002; 95% CI, 0.76 to 3.16), as does the rank correlation test (τ = 0.19, two-tailed P = 0.000). Note that we did not try to correct for potential publication bias to preserve the integrity of the original data and maintain transparency in our report- ing. Many proposed adjustment methods can also lead to overcorrec- tion and distort results72.   The discrepancy between the symmetry in the funnel plot for human–AI synergy versus asymmetry in the funnel plot for human aug- mentation may reflect how many researchers and journals implicitly assume an interest in human augmentation, comparing the human–AI system to the human alone.   Sensitivity analysis For our primary analysis, we developed a three-level meta-analytic model that accounted for variance in the observed effect sizes (first level), variance between effect sizes from the same experiment (sec- ond level) and variance between experiments (third level).",
+        "score": 0.6073996522765934,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 8
+      },
+      {
+        "text": "And since our overall results showed the opposite, it seems unlikely that they are a result of publication bias.   Fourth, our results only apply to the tasks, processes and partici- pant pools that researchers have chosen to study, and these configu- rations may not be representative of the ways human–AI systems are configured in practical uses of AI outside the laboratory. In other words, even if there is not a publication bias in the studies we analysed, there might be a research topic selection bias at work.   Fifth, the quality of our analysis depends on the quality of the stud- ies we synthesized. We tried to control for this issue by only including studies published in peer-reviewed publications, but the rigour of the studies may still vary in degree. For example, studies used different attention check mechanisms and performance incentive structures, which can both affect the quality of responses and thus introduce another source of noise into our data.   Finally, we found a high level of heterogeneity among the effect sizes in our analysis. The moderators we investigated account for some of this heterogeneity, but much remains unexplained. We hypothesize that interaction effects exist between the variables we coded (for example, explanation and type of AI), but we do not have enough stud- ies to detect such effects. There are also certainly potential moderators that we did not analyse. For example, researchers mostly used their own experimental platforms and stimuli, which naturally introduce sources of variation between their studies.",
+        "score": 0.5447696182158068,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 5
+      },
+      {
+        "text": "Nature Human Behaviour | Volume 8 | December 2024 | 2293–2303 2293   nature human behaviour   https://doi.org/10.1038/s41562-024-02024-1Article   When combinations of humans and AI are useful: A systematic review and meta-analysis   Michelle Vaccaro    1,2, Abdullah Almaatouq    1 & Thomas Malone    1    Inspired by the increasing use of artificial intelligence (AI) to augment humans, researchers have studied human–AI systems involving different tasks, systems and populations. Despite such a large body of work, we lack a broad conceptual understanding of when combinations of humans and AI are better than either alone. Here we addressed this question by conducting a preregistered systematic review and meta-analysis of 106 experimental studies reporting 370 effect sizes. We searched an interdisciplinary set of databases (the Association for Computing Machinery Digital Library, the Web of Science and the Association for Information Systems eLibrary) for studies published between 1 January 2020 and 30 June 2023. Each study was required to include an original human-participants experiment that evaluated the performance of humans alone, AI alone and human–AI combinations.",
+        "score": 0.5433821780454273,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 1
+      },
+      {
+        "text": "By computing Hedges’ g, a unitless standardized effect size, we can describe important relations among these experiments in ways that make them comparable across different study designs with differ- ent outcome variables36. The studies in our dataset, though, come from different samples of people—some look at doctors37–39, others at crowdworkers4,6,34 and still others at students13,40,41—and this vari- ation can limit the comparability of the effect sizes to a degree36. The measurement error can also vary across experiments. For example, some studies estimate overall accuracy on the basis of the evaluation of as many as 500 distinct images25, whereas others estimate it on the basis of the evaluation of as few as 15 distinct ones42. As is typical for meta-analyses43, in our three-level model, we weighted effect sizes as a function of their variance across participants, so we did not account for this other source of variation in measurement.   Third, although we did not find evidence of publication biases, it remains possible that they exist, which would impact our literature base and, by extension, our meta-analytic results. However, we expect that if there were a publication bias operating here, it would be a bias to publish studies that showed significant gains from combining humans and AI. And since our overall results showed the opposite, it seems unlikely that they are a result of publication bias.",
+        "score": 0.5207350572503221,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 5
+      }
+    ],
+    "sources": [
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 1.083,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

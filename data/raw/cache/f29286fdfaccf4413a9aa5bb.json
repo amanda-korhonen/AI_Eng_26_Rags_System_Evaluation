@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Both the task contamination paper and Lu et al.'s study of emergent abilities question apparent LLM capabilities. What alternative explanation does each give?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.525,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:19.368238+00:00",
+  "response": {
+    "id": "chatcmpl-af46594f-4dfa-459c-9399-366cb9ed22e8",
+    "object": "chat.completion",
+    "created": 1796133261,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The task contamination paper ([5]) suggests that some LLMs have seen task examples during pre-training for a range of tasks, which means they are no longer zero or few-shot for these tasks. This implies that their apparent capabilities might be due to exposure to similar tasks during pre-training rather than true emergent abilities.\n\nLu et al.'s study ([1], [2], [3], [4]) argues that the perceived emergent abilities in LLMs might be better explained by In-Context Learning (ICL). They suggest that the success of LLMs in solving tasks might stem from their ability to map prompts to in-context examples, rather than from true emergent abilities. This implies that the capabilities of LLMs might be a result of their vast information retention and recall, combined with ICL, rather than from true emergent abilities."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1639,
+      "completion_tokens": 185,
+      "total_tokens": 1824
+    },
+    "contexts": [
+      {
+        "text": "Subsequent studies have explored additional abilities emergent in LLMs, such as Theory of Mind (Kosinski, 2023) and cognitive biases (Itzhak et al., 2023). However, Schaeffer et al. (2023) have previously questioned the existence of emergent abilities, arguing that emergence is likely to be a consequence of the discrete evaluation metrics commonly employed for assessing LLMs. Some (Wei et al., 2022b) argue against this by pointing out that there are tasks on which LLMs are able to perform well above the random baseline where smaller models can only perform below it, suggesting that these abilities are still emergent and not just a conse- quence of discrete evaluation metrics. Similarly, several works (Biderman et al., 2023; Tefnik and Kadlčík, 2023; Wu et al., 2023; Zheng et al., 2023) have explored the extent to which memory plays a role in LLMs’ abilities.   In-Context Learning ICL is a learning paradigm that has gained great popularity with the advent of LLMs (Brown et al., 2020; Liu et al., 2023).",
+        "score": 0.5670782350354047,
+        "source": "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+        "page": 9
+      },
+      {
+        "text": "As such, it is crucial to conduct an independent evaluation of LLMs’ abilities, detached from ICL.   1.4 Research Questions and Contributions Our research seeks to answer two pivotal questions: Firstly, in light of ICL’s influence on perceived emergent abilities in LLMs, which abilities are truly emergent in the absence of ICL, including in- structional tuning? Secondly, given LLMs’ capabil- ity for ICL and the typical inclusion of instruction- exemplar mappings in instruction-tuning datasets,   can we find evidence of the emergence of func- tional linguistic abilities in instruction-tuned mod- els? Or can ICL better explain their capabilities and shortcomings?   Our primary contribution lies in demonstrating the absence of emergent functional linguistic abili- ties in LLMs when ICL is not a factor, thus demys- tifying the true capabilities of LLMs and affirming their safety, while additionally dispelling concerns over potential latent hazardous abilities. Our sec- ondary contributions include empirically testing the hypothesis that instruction-tuned models’ ca- pabilities stem from efficient ICL, thus offering an explanation for LLMs’ abilities as stemming from a combination of formal linguistic skills, vast infor- mation retention and recall, and notably, ICL.",
+        "score": 0.5444655177684555,
+        "source": "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+        "page": 3
+      },
+      {
+        "text": "An emergent ability was first defined as an ability to solve a task which is absent in smaller models, but present in LLMs. This definition, introduced approximately concurrently by two works (Wei et al., 2022b; Sri- vastava et al., 2023), is based on the more general definition of emergence in physics: “Emergence is when quantitative changes in a system result in qualitative changes in behaviour” (Anderson, 1972). Emergent abilities are implied due to LLMs’ capacity to perform above the random baseline on the corresponding tasks without explicit training on those same tasks. For example, the emergent ability to understand social situations in LLMs is inferred from LLMs’ performing well above the random baseline on the Social IQA (Sap et al., 2019) task, which serves to evaluate models’ emotional and social intelligence and includes questions such as “Carson was excited to wake up to attend school.   5098         https://github.com/UKPLab/on-emergence        https://github.com/UKPLab/on-emergence        https://tudatalib.ulb.tu-darmstadt.de/handle/tudatalib/3931        https://tudatalib.ulb.tu-darmstadt.de/handle/tudatalib/3931Why did he do this?",
+        "score": 0.5319079807553053,
+        "source": "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+        "page": 1
+      },
+      {
+        "text": "Additionally, instruction-tuning datasets typ- ically include several variations of an instruction followed by the task input or context (see Figure 3). As such, we contend that the process of instruc- tion fine-tuning potentially enables models to map prompts to in-context examples (detailed in Sec- tion 4), thereby utilising ICL to respond to prompts. This would imply that the success of a model to solve a task in this scenario also does not indicate the emergence of the corresponding ability.   The safety issues associated with LLMs stem from their ability to perform well above the random baseline on tasks that cannot be solved through memorisation and are indicative of certain ‘abil- ities’, without explicit training on those tasks. Therefore, recognising that prompts act as a form of ‘training mechanism’ rather than simply a way of interfacing with a model with inherent functional linguistic abilities offers the potential to alter how we use these models and deepen our understanding of their capabilities and limitations. As such, it is crucial to conduct an independent evaluation of LLMs’ abilities, detached from ICL.   1.4 Research Questions and Contributions Our research seeks to answer two pivotal questions: Firstly, in light of ICL’s influence on perceived emergent abilities in LLMs, which abilities are truly emergent in the absence of ICL, including in- structional tuning?",
+        "score": 0.52661251702005,
+        "source": "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+        "page": 3
+      },
+      {
+        "text": "Highlighting the need for strategic interventions to address these issues, Jacovi et al. (2023) proposed several strategies for mitigat- ing testing data contamination. Additional work has further looked into test data contamination (Sainz et al. 2023b; Zhou et al. 2023; Golchin and Surdeanu 2023; Sainz et al. 2023a; Deng et al. 2023; Oren et al. 2023; Li 2023).   The previous work listed above has investigated test data contamination, but has not considered task contamination for zero-shot or few-shot settings. Prior work has noticed our proposed task contamination problem for zero-shot or few- shot learning (Blevins, Gonen, and Zettlemoyer 2023; Bri- akou, Cherry, and Foster 2023), but did not systematically analyze it. Our work seeks to add to the existing knowledge by providing an exhaustive evaluation of task contamination for few-shot or zero-shot learning scenarios.   11 Conclusion and Future Work We investigate task contamination for LLMs, and conduct a chronological analysis, training data inspection, task ex- ample extraction, and a membership inference attack to an- alyze it. We find evidence that some LLMs have seen task examples during pre-training for a range of tasks, and are therefore no longer zero or few-shot for these tasks.",
+        "score": 0.5253138229838887,
+        "source": "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+        "page": 9
+      }
+    ],
+    "sources": [
+      "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+      "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+      "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+      "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+      "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 1.525,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

@@ -500,7 +500,7 @@ def cmd_report(args: argparse.Namespace) -> None:
     rows = read_inventory()
     by_num = {r["num"]: r for r in rows}
     dup = json.loads(DUPLICATES_JSON.read_text(encoding="utf-8"))
-    results = [json.loads(l) for l in RESULTS_JSONL.read_text(encoding="utf-8").splitlines()
+    results = [json.loads(l) for l in RESULTS_JSONL.read_text(encoding="utf-8").split("\n")
                if l.strip()] if RESULTS_JSONL.exists() else []
 
     out: list[str] = ["# Document collection and coverage report", ""]

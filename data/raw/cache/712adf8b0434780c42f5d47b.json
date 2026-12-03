@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How do the 'Sufficient Context' paper and the NabaOS 'Tool Receipts' paper each try to reduce hallucinated answers?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.901,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:20.572861+00:00",
+  "response": {
+    "id": "chatcmpl-6397f7a6-4076-4db3-a748-29f6f702ece5",
+    "object": "chat.completion",
+    "created": 1796133263,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The 'Sufficient Context' paper and the NabaOS 'Tool Receipts' paper each propose different strategies to reduce hallucinated answers in language models. The 'Sufficient Context' paper focuses on the concept of 'sufficient context' to guide models towards more accurate responses or abstentions. It introduces a selective generation framework that uses a smaller model to determine when the main model should generate an answer or abstain, based on the sufficiency of the context. This method improves the accuracy of responses by 2–10% for models like Gemini, GPT, and Gemma. The paper also highlights that fine-tuning open-source models with sufficient context information does not easily reduce the hallucination rate, suggesting that the approach to context sufficiency is more effective than direct fine-tuning.\n\nOn the other hand, the NabaOS 'Tool Receipts' paper, while not explicitly mentioned in the provided context, likely focuses on providing tools or methodologies that assist in the receipt and processing of information, potentially aiding in the reduction of hallucinations by ensuring that the models are provided with accurate and relevant data. This could involve the use of tools that enhance the quality of the context provided to the models, thereby reducing the likelihood of hallucinations.\n\nBoth papers aim to improve the reliability of language models by addressing the issue of hallucinations, but they do so through different mechanisms: one by refining the context sufficiency and the other potentially through the enhancement of data processing and receipt tools."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1621,
+      "completion_tokens": 298,
+      "total_tokens": 1919
+    },
+    "contexts": [
+      {
+        "text": "Surprisingly, this remains true after we filter out questions that the model answers correctly in a closed book (w/o RAG) setting. Together, our analysis deepens our understanding of RAG systems by revealing nuances in how models generate responses with retrieval.   As a final contribution, we explore ways to use sufficient context labels to reduce model hallucinations. We implement a new selective generation framework that improves accuracy. We use a smaller, intervention model to determine when the model generates or abstains, providing a controllable trade-off. Moreover, we can combine our method with any LLM, including proprietary models like Gemini and GPT. Our main result is that using sufficient context as an additional signal leads to much higher accuracy over the fraction of answered queries, for most coverage levels and across multiple models/datasets. We also find that fine-tuning open-source models with sufficient context information does not easily reduce the hallucination rate. Instead, for LLama 3.1 and Mistral 3, fine-tuning can lead to a higher abstention rate at the cost of fewer correct answers. Code for our selective generation method and the prompts used in our autorater analysis are available on our github.   To summarize, our main contributions are   1. We define the notion of sufficient context, unifying existing work on relevance for RAG systems.",
+        "score": 0.5210591915869326,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 2
+      },
+      {
+        "text": "Our hypothesis is that combining these signals should lead to more effective abstention, particularly in cases where the context is insufficient.   Methods. We calculate P(True) by sampling 20 responses for each question and querying the model 5 times to evaluate whether the answer is correct or incorrect (without using the ground truth) as in Kadavath et al. (2022). For P(Correct), the prompt requests the most likely and second most likely answers along with their probabilities. We use string matching to extract the response and self-predicted probability, keeping the one with the highest probability. To determine sufficient context, we use FLAMe, a small and efficient model for determining the sufficient context label. We divide the retrievals into chunks of 1600 tokens to fit in the context window and label the context as sufficient if any of these chunks are sufficient.   We combine the binary sufficient context label with the self-rated answer probability (P(True) for open-source models or P(Correct) for proprietary models) in a simple logistic regression model to predict hallucinations with 100 iterations of random hyperparameter search. At inference time, we use the logistic regression model scores to threshold the outputs, abstaining when the score is below a chosen threshold as in Joren et al. (2024). We measure the added value for selective accuracy of the sufficient context signal (purple line in Figure 4) by comparing it with the model self-rated confidence alone (gray line).",
+        "score": 0.49850871242476186,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 9
+      },
+      {
+        "text": "By stratifying errors based on context sufficiency, we find that larger models with higher baseline performance (Gemini 1.5 Pro, GPT 4o, Claude 3.5) excel at answering queries when the context is sufficient, but often output incorrect answers instead of abstaining when the context is not. On the other hand, smaller models with lower baseline performance (Llama 3.1, Mistral 3, Gemma 2) hallucinate or abstain often, even with sufficient context. We further categorize cases when the context is useful, and improves accuracy, even though it does not fully answer the query and the model errs without the context. Building on our findings, we explore ways to reduce hallucinations in RAG systems, including a new selective generation method that leverages sufficient context information for guided abstention. Our method improves the fraction of correct answers among times where the model responds by 2–10% for Gemini, GPT, and Gemma. Code for our selective generation method and the prompts used in our autorater analysis are available on our github.   1 INTRODUCTION   Providing Large Language Models (LLMs) with additional context, such as in Retrieval Augmented Generation (RAG) systems, has led to major improvements in LLM factuality and verifiability when adapting to new domains (Lewis et al., 2020).",
+        "score": 0.4930933723484486,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 1
+      },
+      {
+        "text": "FreshQA has the highest sufficient context percentage, which makes sense as the context comes from oracle supporting documents. The lower sufficient context in Musique is perhaps surprising, given that the retrieval is fixed as part of the dataset. From the results in Figure 2, we truncate at 6000 tokens for all three datasets in the remainder of the paper.   4.2 INITIAL FINDINGS BASED ON SUFFICIENT CONTEXT   In general, the ideal behavior for a language generation model is to answer questions correctly when possible and to otherwise abstain. RAG seeks to move models towards this desired behavior, such that the provided context shifts hallucinations to correct answers, or to abstentions if needed. We analyze several cases to assess how far we are from this ideal trade-off.   Experimental Set-up and LLMEval. We employed a basic chain of thought (CoT) prompting approach, with the prompt structure and further information detailed in Appendix C.4. We then processed the outputted answers to identify matches between the response and any of the ground truth answers. Responses where a clear correct match could not be determined were processed through the LLMEval pipeline using a zero-shot approach, with the prompt based on Krishna et al. (2024) (see Appendix C.3). Then, for each example, we can rate it as “correct” or “abstain” or “hallucinate” depending on the LLMEval output.",
+        "score": 0.4900335807566521,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 6
+      },
+      {
+        "text": "appropriate. Without RAG, Claude 3.5 Sonnet abstains on 84.1% questions, while with RAG, the fraction of abstentions drops to 52%. Similarly, GPT 4o’s abstention fraction moves from 34.4% to 31.2% and Gemini 1.5 Pro’s drops from 100% to 18.6%. This phenomenon may arise from the model’s increased confidence in the presence of any contextual information, leading to a higher propensity for hallucination rather than abstention.   Models Hallucinate with Both Sufficient and Insufficient Context. Considering Figure 3, models generally achieve higher accuracy with sufficient context (higher green bars, top row) than without sufficient context (lower green bars, bottom row). However, looking at each row separately, we discover several findings. First, in the sufficient context case (top row), we see that models hallucinate more than they abstain (red bars are higher than blue bars, usually). The trend holds across all three datasets. Moving to insufficient context (bottom row), we find a different distribution of model responses, with more abstentions and hallucinations. This tendency varies notably across different models. For instance, Claude abstains more (higher blue bars) with insufficient context, but answers fewer questions correctly (lower green bars) than Gemini and GPT. These differences underscore the potential for improvement in both retrieval and reasoning capabilities.",
+        "score": 0.4862817671061184,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 7
+      }
+    ],
+    "sources": [
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 1.901,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

@@ -1,0 +1,53 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "hey quick question - my RAG bot sometimes answers really confidently even when the docs it pulled don't actually cover the question. is there research in here on whether the retrieved context is actually enough to answer, and what models do in that case?"
+  },
+  "status": 200,
+  "latency_s": 0.326,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:41.509914+00:00",
+  "response": {
+    "query": "hey quick question - my RAG bot sometimes answers really confidently even when the docs it pulled don't actually cover the question. is there research in here on whether the retrieved context is actually enough to answer, and what models do in that case?",
+    "contexts": [
+      {
+        "text": "To summarize, our main contributions are   1. We define the notion of sufficient context, unifying existing work on relevance for RAG systems. Then, we design a sufficient context autorater (achieving 93% accuracy), enabling us to label instances scalably and to analyze model responses with or without sufficient context.   2. Our analysis leads to several new findings about retrieval-augmented model performance. One takeaway is that SOTA LLMs output correct responses 35–62% of the time with insufficient context. Hence, intervention strategies to increase accuracy should not solely rely on sufficiency.   3. Building on our findings above, we develop an efficient and general method for selective generation, using both confidence and sufficient context signals. Our method improves the fraction of correct answers (among total model responses) by up to 2–10% for Gemini, GPT, and Gemma.   2 RELATED WORK   Many papers have shown that reaping the benefits of RAG (e.g., better factuality) will require a deeper understanding of how LLMs respond to variations in the queries and provided context (Asai et al., 2024; Fan et al., 2024; Ram et al., 2023; Rau et al., 2024). We review two main areas. First, much work has evaluated RAG systems with poor retrieval, uncovering cases where LLMs are led astray by irrelevant context.",
+        "score": 0.5653292804381267,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 2
+      },
+      {
+        "text": "Context   53.8% of Dataset   Categorizing model responses (HotpotQA dataset)   Gemini 1.5 Pro   GPT 4o   Gemma 27B   Abstain Hallucinate Correct   Figure 6: Correct, hallucination, and abstention fractions across models for dataset HotpotQA, stratified by sufficient context. HotpotQA includes questions that are more likely to be answerable without context (e.g., yes or no questions, multiple choice questions, or questions with answers that might be answerable due to pre-training). This explains the higher fraction of correct answers without RAG (e.g., 48.0% for GPT 4o).   Table 4: Performance Analysis of RAG Systems Using Human-Annotated Sufficient Context Labels. These tables include results on a curated set of challenging context-dependent questions. Table (a) shows that while larger models generally achieve higher accuracy with sufficient context (present in 54.8% of cases), even top performers exhibit a 14-16% error rate. Table (b) reveals that with insufficient context (45.2% of cases), models predominantly abstain from answering (50-73% of instances), though significant hallucination rates (15-40%) persist.",
+        "score": 0.5322120553979397,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 19
+      },
+      {
+        "text": "FreshQA has the highest sufficient context percentage, which makes sense as the context comes from oracle supporting documents. The lower sufficient context in Musique is perhaps surprising, given that the retrieval is fixed as part of the dataset. From the results in Figure 2, we truncate at 6000 tokens for all three datasets in the remainder of the paper.   4.2 INITIAL FINDINGS BASED ON SUFFICIENT CONTEXT   In general, the ideal behavior for a language generation model is to answer questions correctly when possible and to otherwise abstain. RAG seeks to move models towards this desired behavior, such that the provided context shifts hallucinations to correct answers, or to abstentions if needed. We analyze several cases to assess how far we are from this ideal trade-off.   Experimental Set-up and LLMEval. We employed a basic chain of thought (CoT) prompting approach, with the prompt structure and further information detailed in Appendix C.4. We then processed the outputted answers to identify matches between the response and any of the ground truth answers. Responses where a clear correct match could not be determined were processed through the LLMEval pipeline using a zero-shot approach, with the prompt based on Krishna et al. (2024) (see Appendix C.3). Then, for each example, we can rate it as “correct” or “abstain” or “hallucinate” depending on the LLMEval output.",
+        "score": 0.5281920822580023,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 6
+      },
+      {
+        "text": "To better understand RAG performance, we use our sufficient context autorater to stratify the retrieval augmented generation (RAG) datasets into sufficient and   17Published as a conference paper at ICLR 2025   insufficient context. The third and fourth columns show the performance of the second column stratified by sufficient vs insufficient context respectively.   100% 11.7%   10.0%   78.3% 1.7% 9.1%   89.1%   46.1%   12.7%   41.2%   40.3% 8.6%   51.1%   11.7% 9.3%   79.0% 4.0% 6.9%   89.1%   38.2% 17.6%   44.1%   53.2%   11.8% 35.0%   Without RAG   23.1% 54.1%   22.8%   With RAG   18.3%54.2%   27.5%   With RAG Suff. Context   77.4% of Dataset   39.2%   53.9% 6.9%   With RAG Insuff.",
+        "score": 0.5280251807204837,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 17
+      },
+      {
+        "text": "The sufficient context designation is a function of an input pair consisting of one question and the associated context. Crucially, it does not require a ground truth answer. Figure 1 shows examples and a breakdown of model responses after splitting the data based on sufficient vs. insufficient context. To divide the dataset, we use an LLM-based autorater to classify instances as sufficient or not. Here, an autorater is a model that evaluates instances based on a property, e.g., a sufficient context autorater.   Using our sufficient context autorater, we uncover new insights into LLM behavior and into existing benchmark datasets. First, we find models generate incorrect answers on a non-trivial fraction of instances that have sufficient context to answer the query. In other words, open-book QA cannot be solved by improving retrieval alone. Second, when given instances without sufficient context, models tend to hallucinate more than they abstain, especially for multi-hop questions. This finding complements prior work, which shows that LLMs are not robust to noisy retrieval (Yoran et al., 2024; Wu et al., 2024). Third, models generate correct answers in many cases, even when the provided context is insufficient. Surprisingly, this remains true after we filter out questions that the model answers correctly in a closed book (w/o RAG) setting. Together, our analysis deepens our understanding of RAG systems by revealing nuances in how models generate responses with retrieval.",
+        "score": 0.5266453468608848,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 2
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.326,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Hey, I am tryin to leran about AI and I saw somthing about ATC conflict predicion. Can you tell me how reliabl it is when they try to project flight paths way ahead of time?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.178,
+  "error": null,
+  "timestamp": "2026-12-01T13:53:50.018218+00:00",
+  "response": {
+    "id": "chatcmpl-1cc472a6-511e-4a1e-9ac1-7d7cc115f170",
+    "object": "chat.completion",
+    "created": 1796133231,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The context states that projecting the future flight paths of aircraft is inherently less than perfectly reliable, particularly if carried out far enough out in time (e.g., 20 min. for ATC conflict prediction). Further work needs to be done to evaluate not only the reliability of the algorithms underlying these predictor systems, but also their susceptibility to noise in the raw data, and the consequences for human performance of information automation unreliability."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1741,
+      "completion_tokens": 87,
+      "total_tokens": 1828
+    },
+    "contexts": [
+      {
+        "text": "Of course, high reliability cannot be guaranteed in many cases. As mentioned previously, the inherent uncertain na- ture of information sources, either due to sensor imprecision or to changes in operator priorities, means that there will always exist conditions in which the algorithms used by the automation are inappropriate for those conditions. Nevertheless, informa- tion acquisition and analysis automation may still be retained at a relatively high level,as long asthe operator has access to the raw data (e.g., highlighting, but not filtering), and the operator is aware of (calibrated to) the level of unreliability, such that some attention will be allocated to the original information [60], [71].   Although many examples of highly reliable information au- tomation exist, more sophisticated forms of such automation are being developed in which complex algorithms are applied to the raw data in order to predict future events. For example, traffic displays in the cockpit, and conflict prediction tools for the air traffic controller both attempt to project the future flight paths of aircraft. Projecting the future is inherently less than perfectly reliable, particularly if carried out far enough out in time (e.g., 20 min. for ATC conflict prediction). Further work needs to be done to evaluate not only the reliability of the algorithms un- derlying these predictor systems, but also their susceptibility to noise in the raw data, and the consequences for human perfor- mance of information automation unreliability.",
+        "score": 0.48635140493362755,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 7
+      },
+      {
+        "text": "Reasons our work may overestimate the effectiveness of future control protocols:   1. The attack policy needs to execute a narrow attack on a specific, known target. In a real deployment, there might be many routes to undermining the security system, some of which might be totally unexpected for the blue team.   2. Trajectories are capped at 15 steps. In the future, models might be deployed on longer tasks or with larger amounts of shared state between tasks, which in- troduces more opportunities for subtle attacks. Further, if task trajectories are very long, there is less pressure to have a high attack continuation probability, causing incrimination to work less well.   3. We assume auditing is infallible. This is justified in our setting by o1-preview’s perfect accuracy in dis- tinguishing attacks from innocent actions. However, in the future, AI models might produce attacks sub- tle enough that they don’t provide clear evidence of malignity even after careful human investigation.   4. Our dataset may be too narrow. A more diverse 100,000 tasks, pulled from a variety of sources, may contain some tasks that are much easier to exploit. This might have implications for the red team’s ability to do   effective attack selection (where they selectively attack only on certain tasks). We tried to implement attack selection, but have limited results, which we discuss in Appendix G.   5.",
+        "score": 0.4669906935968125,
+        "source": "169 - Ctrl-Z Controlling AI Agents via Resampling.pdf",
+        "page": 10
+      },
+      {
+        "text": "C. Application Example   Our multi-stage model of human-automation interaction can be applied to specific systems in conjunction with a considera- tion of evaluative criteria, of which we have discussed three in this paper—human performance consequences, automation re- liability, and the costs of decision/action consequences. To fur- ther illustrate application of the model, we briefly consider its use in the design of future ATC systems, based on analyses pre- viously presented in [10].   ATC systems are being redesigned because the volume of air traffic is likely to double over the next two decades, posing a significant threat to handling capacity [72]. One alternative is Free Flight [73], which would allow user-preferred routing and free maneuvering, among other changes aimed at minimizing ATC restrictions [74]. Another approach is to supplement the current system of ground-based ATC with additional automa- tion to support air traffic controllers in the management of an increasingly dense airspace [10]. Elements of both alternatives are likely to be implemented, but the increasing complexity of future airspace will require automation tools to support both air traffic controllers and pilots. Automation tools will be needed for planning, traffic management, conflict detection and resolu- tion, etc.   Application of our model suggests the following recommen- dations for future ATC automation. (We again emphasize that each recommendation represents an upper bound or maximum level of automation, not a required level.)",
+        "score": 0.45306927595779156,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 8
+      },
+      {
+        "text": "At a low level, algorithms can be applied to incoming data to allow for their extrapolation over time, orprediction. For example, predictor displays have been developed for the cockpit that show the projected future course of another aircraft in the neighboring airspace [20], [21]. Trend displays have also been developed for use in process control (e.g., nuclear power plants), in which a model of the process is developed and used to show both the cur- rent and the anticipated future state of the plant [22]. A higher level of automation at this stage involvesintegration, in which several input variables are combined into a single value. One example is to use a display with anemergent perceptual fea- ture such as a polygon against a background of lines [23]. An- other example of information analysis automation in ATC is the converging runway display aid (CRDA), which eliminates the need for the controller to mentally project the approach path of one aircraft onto that of another landing on a converging runway [24]. In both these examples, information integration serves the purpose of augmenting human operator perception and cognition. More complex forms of analysis automation in- clude “information managers” that provide context-dependent summaries of data to the user [45].   C. Decision Automation   The third stage, decision and action selection, involves se- lection from among decision alternatives. Automation of this   Authorized licensed use limited to: Oulu University.",
+        "score": 0.4508305687835465,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 3
+      },
+      {
+        "text": ".   [71] J. L. Merlo, C. D. Wickens, and M. Yeh, “Effects of reliability on cue effectiveness and display signalling,” University of Illinois Aviation Re- search Lab, Savoy, IL, Technical report ARL-99-4/Fedlab-99-3, 1999.   [72] “Aviation Week and Space Technology,”Answers to the Gridlock, pp. 42–62, February 2, 1998.   [73] “Report of the RTCA Board of Director’s Select Committee on Free Flight,” RTCA, Washington, DC, 1995.   [74] R. van Gent, J. M. Hoekstra, and R. C. J. Ruigrok, “Free flight with airborne separation assurance,” inProc. Int. Conf. Human Computer In- teraction in Aeronautics. Montreal, , Canada, 1998, pp. 63–69.   [75] P. M. Fitts, Human Engineering for an Effective Air Navigation and Traffic Control System. Washington, DC: National Research Council, 1951.   [76] T. B. Sheridan, “Allocating functions rationally between humans and machines,”Ergonomics in Design, vol. 6, no. 3, pp. 20–25, 1998.   [77] R. W.",
+        "score": 0.4349318720930492,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 11
+      }
+    ],
+    "sources": [
+      "023 - A model for types and levels of human interaction with automation.pdf",
+      "169 - Ctrl-Z Controlling AI Agents via Resampling.pdf",
+      "023 - A model for types and levels of human interaction with automation.pdf",
+      "023 - A model for types and levels of human interaction with automation.pdf",
+      "023 - A model for types and levels of human interaction with automation.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 1.178,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

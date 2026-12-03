@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What's the weather in Oulu today?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.69,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:22.777079+00:00",
+  "response": {
+    "id": "chatcmpl-b40ac8a6-7f4e-4b78-8ce7-23248d37f56c",
+    "object": "chat.completion",
+    "created": 1796133264,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 811,
+      "completion_tokens": 7,
+      "total_tokens": 818
+    },
+    "contexts": [
+      {
+        "text": "/b2R4UipaRSYyXlKterNxf+8fqrDKy9jIkk1FWR5KEw50jGat4CGTFKi+dQQTCQzWREZY4mJNl2VTAnu6pfXSadecxu1xl290mzkdRThFM7gAly4hCbcQgvaQCCFZ3iFN+vJerHerY/laMHKd07gD6zPH/qvkp8=</latexit>S9",
+        "score": 0.369903600089991,
+        "source": "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+        "page": 9
+      },
+      {
+        "text": "/b2R4UipaRSYyXlKterNxf+8fqrDKy9jIkk1FWR5KEw50jGat4CGTFKi+dQQTCQzWREZY4mJNl2VTAnu6pfXSadecxu1xl290mzkdRThFM7gAly4hCbcQgvaQCCFZ3iFN+vJerHerY/laMHKd07gD6zPH/qvkp8=</latexit>S9",
+        "score": 0.369903600089991,
+        "source": "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+        "page": 9
+      },
+      {
+        "text": "ZYiiRJonNFqovzdyHCs1jUMzOU+pVr25+J/Xz3R05edMpJmmgiwPRRlHOkHzFtCQSUo0nxqCiWQmKyJjLDHRpquKKcFd/fI66TYbrtfwbpu1llfUUYZTOIMLcOESWnADbegAgQye4RXerCfrxXq3PpajJavYOYE/sD5/APYgkpw=</latexit>S6",
+        "score": 0.3683099381856685,
+        "source": "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+        "page": 9
+      },
+      {
+        "text": "ZYiiRJonNFqovzdyHCs1jUMzOU+pVr25+J/Xz3R05edMpJmmgiwPRRlHOkHzFtCQSUo0nxqCiWQmKyJjLDHRpquKKcFd/fI66TYbrtfwbpu1llfUUYZTOIMLcOESWnADbegAgQye4RXerCfrxXq3PpajJavYOYE/sD5/APYgkpw=</latexit>S6",
+        "score": 0.3683099381856685,
+        "source": "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+        "page": 9
+      },
+      {
+        "text": "ZYiiRJonNFqovzdyHCs1jUMzOU+pVr25+J/Xz3R05edMpJmmgiwPRRlHOkHzFtCQSUo0nxqCiWQmKyJjLDHRpquKKcFd/fI66TYbrtfwbpu1llfUUYZTOIMLcOESWnADbegAgQye4RXerCfrxXq3PpajJavYOYE/sD5/APYgkpw=</latexit>S6",
+        "score": 0.3683099381856685,
+        "source": "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+        "page": 9
+      }
+    ],
+    "sources": [
+      "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+      "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+      "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+      "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+      "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.69,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

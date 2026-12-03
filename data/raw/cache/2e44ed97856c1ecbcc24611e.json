@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the ROPE (requirement-oriented prompt engineering) study, how reliable was the grading of the Overall Score according to the intraclass correlation coefficient?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.791,
+  "error": null,
+  "timestamp": "2026-12-01T13:53:42.445078+00:00",
+  "response": {
+    "id": "chatcmpl-466589ba-e166-445e-b8e4-641e0d6248b4",
+    "object": "chat.completion",
+    "created": 1796133224,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The grading of the Overall Score in the ROPE study was found to have strong reliability, with an Intraclass Correlation Coefficient (ICC) of 0.9 (95% Confidence Interval = [0.7, 0.98])."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1599,
+      "completion_tokens": 55,
+      "total_tokens": 1654
+    },
+    "contexts": [
+      {
+        "text": "For grading the Overall Score in the user study (Section 5), two authors (one of whom did not participate in the development of the rubrics during the pilot) independently grade 10% of the randomly chosen pre-post test responses. We check the Inter-Rater Reliability (IRR) between the authors’ Overall Scores by calculating the Intraclass Correlation Coefficient (ICC) [29], finding strong reliability (��� = 0.9, 95% Confidence Interval = [0.7, 0.98]). Any discrepancies in scoring are resolved through discussion, after which the authors individually grade half of the participants’ responses. Detailed rubrics are provided in supplemental materials.   4.3 Interactive Training Mechanism: Dedicated Practice and Feedback on Requirement Defects   We design a training mechanism to support deliberate practice on requirement elicitation and refinement by disentangling requirement articulation from peripheral tasks like persona crafting or paraphrasing in existing PE instructions. We apply key learning principles like scaffolding and worked example [28], and we implement the training into an interactive interface as shown in Figure 4.   ACM Transactions on Computer-Human Interaction, Vol. 32, No. 4, Article 41. Publication date: August 2025.         https://github.com/mqo00/rope41:12 Q. Ma et al.",
+        "score": 0.5243014024546002,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 11
+      },
+      {
+        "text": "https://github.com/mqo00/ropeTraining Humans in Requirement-Oriented Prompt Engineering (ROPE) 41:11   Fig. 4. Our ROPE training interface, with three types of feedback on requirement defects: (A) Chat-based hints on incomplete or inaccurate requirements, (B) Reference requirement examples to reinforce appropriately identified and expressed requirements, and (C) LLM output counterfactual to support user’s reflection on incorrect or ambiguous requirements.   interactions, we grade whether the GPTs’ replies display expected behaviors (e.g., asking a follow-up question when the user’s input is ambiguous). We grade 10 complete conversations per GPTs.    Assessment Validation. Three of the authors discuss and iterate the grading rubrics on the tasks during the pilot study. We confirm that an expert can measure requirement quality using the percentage of correct requirement clauses in novice prompts, and that this correlates positively with the expert’s judgment of overall requirement quality (Spearman’s d = 0.66). For grading the Overall Score in the user study (Section 5), two authors (one of whom did not participate in the development of the rubrics during the pilot) independently grade 10% of the randomly chosen pre-post test responses.",
+        "score": 0.5115711719680293,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 10
+      },
+      {
+        "text": "We hypothesize that these better initial prompts might also become more suitable for further iteration. Although still imperfect, ROPE participants’ prompts might allow the LLM to generate partially correct outputs that contain enough signal towards future improvements.   We suspect that effective PE training does require deterministic scaffolding. Novices may need reinforcement outside of LLM feedback until they reach a level where interpreting LLM responses becomes valuable.   6.2 In-Depth Analysis: The Validity of ROPE Paradigm Going beyond learning gains, we dive deeper into the connections between requirements in prompts and LLM output quality, the role of optimizers, as well as the differences brought by model advancement.    Requirement Quality vs. LLM Output Quality: Promising Correlation with Nuances. To examine whether more correct and complete requirements led to better LLM outputs, we calculated the correlation between the two components of ourOverall Scores: RequirementQuality and LLM Output Quality scores using two LLMs generating the outputs—GPT-4o as in our main experiment, and o3-mini as explained below. We found a strong positive correlation, with a Spearman’s correlation coefficient of d = 0.71 [60]. However, task-specific analysis revealed nuances. As shown in Table 3, while most tasks achieved d ≥ 0.7, Connect4 showed no correlation when LLM output is generated using GPT-4o.",
+        "score": 0.5094146677046524,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 17
+      },
+      {
+        "text": "While several tools like EvalLM [26] and EvalGen [62] have explored extracting user criteria to support prompt evaluation, the concept of requirements has not yet been fully emphasized in the context of prompt construction. We aim to address this gap by introducing the ROPE paradigm and developing a requirement-focused training mechanism to help end-users more effectively instruct LLMs to achieve their desired goals.   3 The ROPE Paradigm We offer our definition of ROPE and describe why, when, and who need it, and why we propose a training toward ROPE in this work. ROPE is a human-LLM partnering strategy where humans maintain agency and control of the goals via specifying requirements for LLM prompts. As shown in Figure 3, ROPE represents an emerging paradigm in how we interact with LLMs, focusing on the importance of crafting accurate and complete requirements to achieve better results, especially for complex, customized tasks.  The Definition of Requirements. We define a requirement as a skeleton instruction that communicates an essential condition or constraint on desired LLMs output (e.g., “Response is less than 100 words”). Requirements instruct LLMs to perform tasks that may deviate from their default behavior, guiding LLMs to align with user’s goals.   ACM Transactions on Computer-Human Interaction, Vol. 32, No. 4, Article 41.",
+        "score": 0.49665475050058555,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 6
+      },
+      {
+        "text": "This indicated that participants became more aware of requirements, but need additional training for requirements clarity and accuracy. 19We investigated whether the learning gains are associated with any demographic factors like age and did not find any significant indicator. There is a weak negative correlation between self-perceived familiarity with LLM and learning gains, which means that the lower LLM familiarity the participants rated, the more they learn from the training (d = −0.2). 20We did a linear mixed effects regression to account for the correlation across participants and task (both as random effects) of the repeated measures for the pre- and post-test times and for the requirement and LLM output scores. We found the same pattern of significant results as revealed by the t-tests. 21 Requirement Quality score improved by 25.4% and LLM Output Quality score improved by 12.7%, both significant (p < 0.05). Pre-test performances were not correlated with learning gains.   ACM Transactions on Computer-Human Interaction, Vol. 32, No. 4, Article 41. Publication date: August 2025.41:16 Q. Ma et al.   ROPE participants’ self-reflection highlighted that they understand the value of emphasizing and iterating on clear and complete requirements, which may contribute to their improvement.",
+        "score": 0.4934314203271599,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 15
+      }
+    ],
+    "sources": [
+      "018 - What Should We Engineer in Prompts.pdf",
+      "018 - What Should We Engineer in Prompts.pdf",
+      "018 - What Should We Engineer in Prompts.pdf",
+      "018 - What Should We Engineer in Prompts.pdf",
+      "018 - What Should We Engineer in Prompts.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.791,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

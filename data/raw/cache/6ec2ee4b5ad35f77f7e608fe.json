@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How does HyDE (Hypothetical Document Embeddings) do zero-shot dense retrieval without any relevance labels?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.704,
+  "error": null,
+  "timestamp": "2026-12-01T13:55:06.914817+00:00",
+  "response": {
+    "id": "chatcmpl-49a08084-22d1-489c-b309-8fbc852d7ea8",
+    "object": "chat.completion",
+    "created": 1796133309,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "HyDE (Hypothetical Document Embeddings) performs zero-shot dense retrieval without any relevance labels by generating a hypothetical document that captures relevance patterns but is unreal and may contain false details. Here's how it works:\n\n1. **Generating Hypothetical Document**: Given a query, HyDE uses an instruction-following language model (e.g., InstructGPT) to generate a hypothetical document. This document is designed to capture the relevance patterns of the query but is not a real document and may include incorrect details.\n\n2. **Encoding the Hypothetical Document**: The hypothetical document is then encoded into an embedding vector using an unsupervised contrastively learned encoder (e.g., Contriever). This encoder has been trained to learn document-document similarity in an unsupervised manner.\n\n3. **Identifying a Neighborhood in the Corpus**: The embedding vector of the hypothetical document identifies a neighborhood in the corpus embedding space. This neighborhood contains similar real documents based on vector similarity.\n\n4. **Retrieving Similar Real Documents**: The encoder's dense bottleneck filters out the incorrect details from the hypothetical document, grounding it to the actual corpus. This allows for the retrieval of similar real documents based on the similarity of their embeddings.\n\nBy using this approach, HyDE can perform zero-shot dense retrieval without needing any relevance labels or training data, as it relies on the contrastive learning of document embeddings and the generation of hypothetical documents to capture relevance patterns."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1594,
+      "completion_tokens": 293,
+      "total_tokens": 1887
+    },
+    "contexts": [
+      {
+        "text": "Precise Zero-Shot Dense Retrieval without Relevance Labels   Luyu Gao∗ † Xueguang Ma∗ ‡ Jimmy Lin‡ Jamie Callan† †Language Technologies Institute, Carnegie Mellon University   ‡David R. Cheriton School of Computer Science, University of Waterloo {luyug, callan}@cs.cmu.edu, {x93ma, jimmylin}@uwaterloo.ca   Abstract   While dense retrieval has been shown effec- tive and efficient across tasks and languages, it remains difficult to create effective fully zero-shot dense retrieval systems when no rel- evance label is available. In this paper, we recognize the difficulty of zero-shot learning and encoding relevance. Instead, we pro- pose to pivot through Hypothetical Document Embeddings (HyDE). Given a query, HyDE first zero-shot instructs an instruction-following language model (e.g. InstructGPT) to gen- erate a hypothetical document. The docu- ment captures relevance patterns but is unreal and may contain false details. Then, an un- supervised contrastively learned encoder (e.g. Contriever) encodes the document into an embedding vector. This vector identifies a neighborhood in the corpus embedding space, where similar real documents are retrieved based on vector similarity. This second step ground the generated document to the actual corpus, with the encoder’s dense bottleneck filtering out the incorrect details.",
+        "score": 0.7343305370160066,
+        "source": "039 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+        "page": 1
+      },
+      {
+        "text": "Precise Zero-Shot Dense Retrieval without Relevance Labels   Luyu Gao∗ † Xueguang Ma∗ ‡ Jimmy Lin‡ Jamie Callan† †Language Technologies Institute, Carnegie Mellon University   ‡David R. Cheriton School of Computer Science, University of Waterloo {luyug, callan}@cs.cmu.edu, {x93ma, jimmylin}@uwaterloo.ca   Abstract   While dense retrieval has been shown effec- tive and efficient across tasks and languages, it remains difficult to create effective fully zero-shot dense retrieval systems when no rel- evance label is available. In this paper, we recognize the difficulty of zero-shot learning and encoding relevance. Instead, we pro- pose to pivot through Hypothetical Document Embeddings (HyDE). Given a query, HyDE first zero-shot instructs an instruction-following language model (e.g. InstructGPT) to gen- erate a hypothetical document. The docu- ment captures relevance patterns but is unreal and may contain false details. Then, an un- supervised contrastively learned encoder (e.g. Contriever) encodes the document into an embedding vector. This vector identifies a neighborhood in the corpus embedding space, where similar real documents are retrieved based on vector similarity. This second step ground the generated document to the actual corpus, with the encoder’s dense bottleneck filtering out the incorrect details.",
+        "score": 0.7343305370160066,
+        "source": "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+        "page": 1
+      },
+      {
+        "text": "In comparison, our method uses the standard MIPS index and requires no training or training data. Our generative model produces an intermediate hypothetical document to be fed into a dense encoder, instead of a real document.   3 Methodology   In this section, we first formally define the prob- lem of (zero-shot) dense retrieval. Then we will introduce how HyDE is designed to solve it.   3.1 Preliminaries Dense retrieval models similarity between query and document with inner product similarity. Given a query q and document d, it uses two encoder function encq and encd to map them into d dimen- sion vectors vq,vd, whose inner product is used as similarity measurement.   sim(q, d) = 〈encq(q), encd(d)〉 = 〈vq,vd〉 (1)   For zero-shot retrieval, we consider L query sets Q1, Q2, ..., QL and their corresponding search cor- pus, document sets D1, D2, ..., DL. Denote the j-th query from i-th set query set Qi as qij . We need to fully define mapping functions encq and encd without access to any query set Qi, document set Di, or any relevance judgment rij .",
+        "score": 0.658201863679467,
+        "source": "039 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+        "page": 3
+      },
+      {
+        "text": "In comparison, our method uses the standard MIPS index and requires no training or training data. Our generative model produces an intermediate hypothetical document to be fed into a dense encoder, instead of a real document.   3 Methodology   In this section, we first formally define the prob- lem of (zero-shot) dense retrieval. Then we will introduce how HyDE is designed to solve it.   3.1 Preliminaries Dense retrieval models similarity between query and document with inner product similarity. Given a query q and document d, it uses two encoder function encq and encd to map them into d dimen- sion vectors vq,vd, whose inner product is used as similarity measurement.   sim(q, d) = 〈encq(q), encd(d)〉 = 〈vq,vd〉 (1)   For zero-shot retrieval, we consider L query sets Q1, Q2, ..., QL and their corresponding search cor- pus, document sets D1, D2, ..., DL. Denote the j-th query from i-th set query set Qi as qij . We need to fully define mapping functions encq and encd without access to any query set Qi, document set Di, or any relevance judgment rij .",
+        "score": 0.658201863679467,
+        "source": "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+        "page": 3
+      },
+      {
+        "text": "We need to fully define mapping functions encq and encd without access to any query set Qi, document set Di, or any relevance judgment rij .   The difficulty of zero-shot dense retrieval lies precisely in Equation 1: it requires learning of two embedding functions (for query and document re- spectively) into the same embedding space where inner product captures relevance. Without rele- vance judgments/scores to fit, learning becomes intractable.   3.2 HyDE HyDE circumvents the aforementioned learning problem by performing search in document- only embedding space that captures document- document similarity. This can be easily learned using unsupervised contrastive learning (Izacard et al., 2021; Gao et al., 2021; Gao and Callan, 2022). We set document encoder encd directly as a contrastive encoder enccon.   f = encd = enccon (2)   This function is also denoted as f for simplic- ity. This unsupervised contrastive encoder will be shared by all incoming document corpus.   vd = f(d) ∀d ∈ D1 ∪D2 ∪ ... ∪DL (3)   To build the query vector, we consider in addition an instruction following LM, InstructLM. It takes a query q and a textual instruction INST and follows them to perform the task specified by INST.",
+        "score": 0.6339129662343013,
+        "source": "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+        "page": 3
+      }
+    ],
+    "sources": [
+      "039 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "039 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 1.704,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

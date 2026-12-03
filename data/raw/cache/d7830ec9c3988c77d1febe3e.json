@@ -1,0 +1,53 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "Why does adding more agents make LLM performance worse in 'More Agents Is All You Need'?"
+  },
+  "status": 200,
+  "latency_s": 0.275,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:31.140743+00:00",
+  "response": {
+    "query": "Why does adding more agents make LLM performance worse in 'More Agents Is All You Need'?",
+    "contexts": [
+      {
+        "text": "Additionally, the experimental results indicate that there are greater performance improvements when addressing difficult tasks and when using weaker models. To understand the reasons behind these performance improvements, we analyze the influence of problem difficulty on the effectiveness of our method. We classify difficulty into three dimensions: the inherent difficulty, the length of reasoning steps, and the prior probability of the correct answer. Through a series of experiments, we adjust these dimensions and observe their effects independently. We observe and summarize a few properties, based on which, we further develop optimization strategies that can intrigue the power of “More Agents”.   Our contributions are summarized as follows:   2Published in Transactions on Machine Learning Research (10/2024)   • We present the first systematic study on the scaling property of raw agents instantiated by LLMs. We find that the performance scales with the increase of agents, using the simple(st) way of sampling and voting.   • We explore the compatibility of our method with existing complicated methods that stimulate the potential of LLMs, revealing that our method can enhance these methods to achieve further performance improvements.",
+        "score": 0.5866357173717324,
+        "source": "002 - More Agents Is All You Need.pdf",
+        "page": 2
+      },
+      {
+        "text": "Importantly, this method is orthogonal to different existing methods, which can lead to further improvements when combined with them.   Furthermore, we observe that the performance gains are influenced by the difficulty of the task. To explore this correlation, we isolate and analyze three dimensions of task difficulty: the inherent difficulty, the length of reasoning steps, and the prior probability of a correct answer. We find that: 1) the performance gains increase then decrease by rising the inherent difficulty; 2) performance gains increase with the number of steps; and 3) performance increases with the prior probability. Based on these properties, we also develop ways to boost the effectiveness of “More Agents”.   Considering that each input remains the same when we increase the number of agents, the sampling phase can be optimized to reduce the cost. Nonetheless, such a challenge of escalating costs commonly exists in works requiring multiple LLM calls Wang et al. (2023b); Du et al. (2023). This aligns with recent findings as discussed in Kapoor et al. (2024) that current benchmarks focus narrowly on accuracy, leading to costly agents. Additionally, the lack of adequate holdout sets and standardization in evaluation practices further complicates the development of cost-effective agents. Addressing these issues can enhance the practical efficiency of AI agents in real-world scenarios.",
+        "score": 0.5736559528955097,
+        "source": "002 - More Agents Is All You Need.pdf",
+        "page": 12
+      },
+      {
+        "text": "Similarly, When the ensemble size scales up to 15 and 20, Llama2-70B and GPT-3.5-Turbo achieve comparable accuracy with their more powerful counterparts. The error bars represent the standard error.   lead to a performance gain. We realize that the LLM performance may likely be improved by a brute-force scaling up of the number of agents instantiated. However, since the scaling property of “raw” agents is not the focus of these works, the scenarios/tasks and experiments considered are limited. So far, there lacks a dedicated in-depth study on such a phenomenon. Hence, a natural question arises: Does this phenomenon generally exist?   To answer the research question above, we conduct the first comprehensive study on the scaling property of LLM agents. To dig out the potential of multiple agents, we propose to use a simple(st) sampling-and-voting method, which involves two phases. First, the query of the task, i.e., the input to an LLM, is iteratively fed into a single LLM, or a multiple LLM-Agents collaboration framework, to generate multiple outputs. Subsequently, majority voting is used to determine the final result. The procedure is inspired by that of the CoT-SC, but it does not rely on designing complex CoT paths. In fact, it can be used as a plug-in to further enhance CoT-based methods, as will be shown in our evaluations.",
+        "score": 0.5376395903762695,
+        "source": "002 - More Agents Is All You Need.pdf",
+        "page": 2
+      },
+      {
+        "text": "Published in Transactions on Machine Learning Research (10/2024)   More Agents Is All You Need   Junyou Li∗ junyouli@tencent.com Tencent   Qin Zhang∗ adrienzhang@tencent.com Tencent   Yangbin Yu yangbinyu@tencent.com Tencent   Qiang Fu leonfu@tencent.com Tencent   Deheng Ye† dericye@tencent.com Tencent   Reviewed on OpenReview: https: // openreview. net/ forum? id= bgzUSZ8aeg   Abstract   We find that, simply via a sampling-and-voting method, the performance of large language models (LLMs) scales with the number of agents instantiated. Also, this method, termed as Agent Forest, is orthogonal to existing complicated methods to further enhance LLMs, while the degree of enhancement is correlated to the task difficulty. We conduct comprehensive experiments on a wide range of LLM benchmarks to verify the presence of our finding, and to study the properties that can facilitate its occurrence. Our code is publicly available at: https://github.com/MoreAgentsIsAllYouNeed/AgentForest.   1 Introduction   Although large language models (LLMs) demonstrate remarkable capabilities in variety of applications (Zhao et al., 2023), such as language generation, understanding, and reasoning, they struggle to provide accurate answers when faced with complicated tasks.",
+        "score": 0.5358688629479926,
+        "source": "002 - More Agents Is All You Need.pdf",
+        "page": 1
+      },
+      {
+        "text": "A skilled agent may follow a similar strategy, especially when memory is limited. However, as shown in Figure 13, there is no significant difference in the use of memory-related tools between agents with varying memory capacities.   3.6 Is the problem long input length? As noted above, agents with larger memory capacities performed worse than those with less memory. Moreover, as can be seen in the \"days until sales stop\" column in Table 1, the agent’s performance degrades after some time. Could it be the case that the eventual performance degradation can solely be attributed to the fact that LLMs generally struggle with long input length?",
+        "score": 0.5352341744582535,
+        "source": "136 - Vending-Bench A Benchmark for Long-Term Coherence of Autonomous Agents.pdf",
+        "page": 23
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.275,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

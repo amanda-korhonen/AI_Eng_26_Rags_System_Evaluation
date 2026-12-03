@@ -1,0 +1,53 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "Why is ROPE training still importent?"
+  },
+  "status": 200,
+  "latency_s": 0.368,
+  "error": null,
+  "timestamp": "2026-12-01T13:53:46.647111+00:00",
+  "response": {
+    "query": "Why is ROPE training still importent?",
+    "contexts": [
+      {
+        "text": "In the PE group, most participants either chose not to make any iterations (5 out of 15) or only made superficial edits (e.g., altering wording or grammar, 8 out of 15), with only 2 adjusting prompt requirements. In contrast, after ROPE training, participants were more likely to engage in substantive requirement engineering, updating or adding specific requirements instead of making random edits typical of EUPE. Eight of 15 ROPE participants made meaningful requirement adjustments (5 were fully successful, 2 made partial progress, and 1 introduced an incorrect requirement). Participants   ACM Transactions on Computer-Human Interaction, Vol. 32, No. 4, Article 41. Publication date: August 2025.Training Humans in Requirement-Oriented Prompt Engineering (ROPE) 41:17   were also aware of their requirement-centric iterations: “[My strategies were to] break down my requirement into several key points, use examples, iterate, self-check if more details are needed, or if more steps should be elaborated, …, see the test result using examples” (S10). Overall, ROPE training effectively equipped users with a more structured and systematic approach to prompt generation.    Key to Success: Deterministic Feedback as a Jump Start. Looking at both learning gains and behavioral changes, we speculate that the success of requirement-focused training stemmed from our use of requirement-focused feedback.",
+        "score": 0.5095990927995429,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 16
+      },
+      {
+        "text": "Automatically refine a user’s prompt for Trip Advisor using the optimizer Prompt Maker. Customized requirements still need to come from the human prompt, while the optimizer improves on non-requirement prompt- ing aspects such as fluency, role plays, structures, and so on.   Articulating clear and complete require- ments is a known challenge in fields such as product design and software engineer- ing [34, 46, 66], and poor requirements often cause inefficiency, frustrations, and software failures [43, 79]. This difficulty is amplified by the unpredictable nature of LLMs, which complicates controlling outputs [3, 12]. Even experts need multi- ple iterations to refine requirements [61], and novices frequently make requirement mistakes [4]. Recognizing both the impor- tance and difficulty of this task, we pose the research question: Can we help end- users better instruct LLMs to achieve their goals through ROPE training?   To answer this question, we present the ROPE paradigm as a future human-LLM partnering strategy (Section 3), and we de- velop requirement-focused training and assessments to (1) help users practice writ- ing complete and correct requirements, and (2) deepen our understanding of how requirements affect the quality of LLM outputs.",
+        "score": 0.49506461429217824,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 3
+      },
+      {
+        "text": "While several tools like EvalLM [26] and EvalGen [62] have explored extracting user criteria to support prompt evaluation, the concept of requirements has not yet been fully emphasized in the context of prompt construction. We aim to address this gap by introducing the ROPE paradigm and developing a requirement-focused training mechanism to help end-users more effectively instruct LLMs to achieve their desired goals.   3 The ROPE Paradigm We offer our definition of ROPE and describe why, when, and who need it, and why we propose a training toward ROPE in this work. ROPE is a human-LLM partnering strategy where humans maintain agency and control of the goals via specifying requirements for LLM prompts. As shown in Figure 3, ROPE represents an emerging paradigm in how we interact with LLMs, focusing on the importance of crafting accurate and complete requirements to achieve better results, especially for complex, customized tasks.  The Definition of Requirements. We define a requirement as a skeleton instruction that communicates an essential condition or constraint on desired LLMs output (e.g., “Response is less than 100 words”). Requirements instruct LLMs to perform tasks that may deviate from their default behavior, guiding LLMs to align with user’s goals.   ACM Transactions on Computer-Human Interaction, Vol. 32, No. 4, Article 41.",
+        "score": 0.4939495855817216,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 6
+      },
+      {
+        "text": "The largest improvement in correlation came from the Connect4 task, where o3-mini showed better abilities to implement customized requirements like “Highlight the hovered column.” These findings underscore the continued relevance of human-authored re- quirements even as LLMs evolve (more discussions in Section 7.2).   7 Discussion In this work, we introduce ROPE, a human-AI collaborative prompting paradigm where humans focus on effective requirements specification. Our evaluation shows that requirement-focused training significantly enhances novices’ ability to extract and articulate requirements in prompts, leading to more goal-aligned LLM outputs; we also notice a key communication barrier between humans’ under-specified requirements and LLMs’ misinterpretations (Section 6.2).   While our work made an important step toward ROPE, several limitations remain, and there are many interesting questions to explore. Here, we reflect on possible immediate extensions on requirement-focused training, as well as the longer-term evolution of the ROPE paradigm.   ACM Transactions on Computer-Human Interaction, Vol. 32, No. 4, Article 41. Publication date: August 2025.41:20 Q. Ma et al.   7.1 Limitations and Next Steps on Requirement-Focused Training Our training program significantly improved participants’ ability to extract and articulate require- ments, though the skill remains challenging.",
+        "score": 0.48943231308561846,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 19
+      },
+      {
+        "text": "While our article focused on a ROPE training system, our insights can also be useful for designing better prompting support tools.   ACM Transactions on Computer-Human Interaction, Vol. 32, No. 4, Article 41. Publication date: August 2025.Training Humans in Requirement-Oriented Prompt Engineering (ROPE) 41:21    What Should Humans Be Equipped with for ROPE? End-to-End Prompting Skills. To ensure the success of ROPE, multiple skills need to be cultivated among humans. Our training successfully helped users develop the ability to extract requirements from given examples and express them completely and correctly, but our study also revealed more opportunities in requirement iteration and testing skills of an end-to-end prompting procedure. Specifically, users need to identify examples to compare LLM outputs and adjust the requirements accordingly.   For example, users should create diverse and representative examples to identify and test require- ments, particularly for ambiguous or open-ended tasks involving edge cases or complex interactions. In our study, many users, especially those unfamiliar with games like Connect4, missed the test- ing scenarios like a tie game, which led them to omit the requirement “Display a ‘Tie Game!’ message if no player wins” in their prompt.This is consistent to findings in debugging training [38] and other EUPE work [79], as novices often create too few test examples.",
+        "score": 0.48259596177919106,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 20
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.368,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How do 'AI Agents That Matter' and the Agentic ROI position paper each argue that agents should be judged on more than task accuracy?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.021,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:18.362092+00:00",
+  "response": {
+    "id": "chatcmpl-24fbc958-26fa-43dd-a6fa-f74f3e23c2ba",
+    "object": "chat.completion",
+    "created": 1796133260,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "'AI Agents That Matter' argues that agents should be judged on more than task accuracy by highlighting the need to jointly optimize cost and accuracy, and by emphasizing the importance of avoiding overfitting and improving reproducibility. The Agentic ROI position paper argues that agents should be judged on more than task accuracy by introducing the concept of Agentic ROI, which balances improvements in information quality and time savings against the cost of agent usage. Both papers advocate for a shift from narrow focus on accuracy to a broader evaluation that includes real-world usability and tangible value delivered to users."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1513,
+      "completion_tokens": 112,
+      "total_tokens": 1625
+    },
+    "contexts": [
+      {
+        "text": "AI Agents That Matter   Sayash Kapoor∗, Benedikt Stroebl∗, Zachary S. Siegel, Nitya Nadgir, Arvind Narayanan   Princeton University July 2, 2024   Abstract   AI agents are an exciting new research direction, and agent development is driven by benchmarks. Our analysis of current agent benchmarks and evaluation practices reveals several shortcomings that hinder their usefulness in real-world applications. First, there is a narrow focus on accuracy without attention to other metrics. As a result, SOTA agents are needlessly complex and costly, and the community has reached mistaken conclusions about the sources of accuracy gains. Our focus on cost in addition to accuracy motivates the new goal of jointly optimizing the two metrics. We design and implement one such optimization, showing its potential to greatly reduce cost while maintaining accuracy. Second, the benchmarking needs of model and downstream developers have been conflated, making it hard to identify which agent would be best suited for a particular application. Third, many agent benchmarks have inadequate holdout sets, and sometimes none at all. This has led to agents that are fragile because they take shortcuts and overfit to the benchmark in various ways. We prescribe a principled framework for avoiding overfitting. Finally, there is a lack of standardization in evaluation practices, leading to a pervasive lack of reproducibility.",
+        "score": 0.5640120754919956,
+        "source": "005 - AI Agents That Matter.pdf",
+        "page": 1
+      },
+      {
+        "text": "This means designing systems that reduce interaction friction and anticipate user intent. By shifting the focus from raw model capability to real-world usability, we can create agents that are not only powerful, but also intuitive and dependable.   Second, to make informed and scalable deployment deci- sions, we must adopt Agentic ROI as a first-class evalua- tion metric. Unlike traditional benchmarks, Agentic ROI captures the tangible value delivered to users by balanc- ing improvements in information quality and time savings against the cost of agent usage. Its utility spans the ecosys- tem: for researchers, it offers a benchmark that aligns model progress with real-world human benefit; for developers, it guides optimization across quality, latency, and computa- tional efficiency; for organizations, it provides a framework for assessing the economic viability and practical impact of agent integration; and for users, it ensures that systems are responsive to their time, expectations, and constraints.   We encourage the community to collaborate on shared datasets, benchmarks, and tools for estimating Agentic ROI across tasks, domains, and user populations. This shift from abstract performance scores to metrics grounded in lived experience is essential for meaningful progress.   LLM agents are at a pivotal moment. The foundational capa- bilities are already in place: we now have general-purpose models with unprecedented capacity for reasoning, plan- ning, and acting.",
+        "score": 0.5557860267578192,
+        "source": "004 - The Real Barrier to LLM Agent Usability is Agentic ROI.pdf",
+        "page": 8
+      },
+      {
+        "text": "This includes evaluating Long-Horizon Task Success on complex, multi-step tasks (e.g., “research a topic and write a report with citations”), often measured by final outcome quality as judged by humans or a powerful LLM “judge.” Other critical dimensions are Con- text Window and Memory Management, which assess an agent’s ability to utilize information across extended interactions; Tool Use Proficiency, encompassing tool selection accuracy, call sequence efficiency, and error recovery; Robustness to Prompts, testing consistency across in- struction rephrasings and resilience to injection attacks; and practical Cost and Latency metrics, measuring computational expense (e.g., total tokens, API calls) and time-to-completion, which are crucial for real-world deployment.   A comprehensive evaluation framework for Agentic AI must therefore integrate these di- mensions. It is not enough for an agent to eventually succeed at a task; it must do so efficiently, reliably, and in a manner that is transparent and auditable where required. This typically involves a synergistic combination of automated metrics (e.g., success rate, number of steps), human eval- uation for qualitative judgment of output coherence and usefulness, and adversarial testing (e.g., “red teaming”) to probe for specific failure modes like hallucination or goal divergence.",
+        "score": 0.5486936536613849,
+        "source": "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+        "page": 22
+      },
+      {
+        "text": "We define Agentic ROI as:   Agentic ROI   Agentic ROI (1)   = Information Gain × Time Savings   Cost   = max(QAgent −Q0, 0)× max(T0 − TAgent, 0)   Cost .   Specifically, Agentic ROI computes the compound value de- rived from the agent’s ability to improve output quality and reduce task completion time compared to a human baseline, normalized by the total cost of applying the agent, where Agentic ROI ∈ [0,+∞). A higher ROI indicates better us- ability of LLM agents for the corresponding domain. The formulation is composed of three components:   • Information Gain captures the improvement in output quality delivered by the agent over a human baseline. Here, QAgent refers to the quality of the agent (i.e., accu- racy, usefulness, and completeness), while Q0 represents the baseline human quality, measuring the minimum ac- ceptable standard for human performance. The function max(·, 0) acts as a filter: if an agent performs worse than the human baseline (QAgent < Q0), the information gain is zero, resulting in zero Agentic ROI regardless of time savings. In practice, information gain can be assessed through user ratings or proxy metrics on standardized scales (e.g., 0–1, 1–5).",
+        "score": 0.5330106019040913,
+        "source": "004 - The Real Barrier to LLM Agent Usability is Agentic ROI.pdf",
+        "page": 2
+      },
+      {
+        "text": "One of the key features of the Agentic ROI framework is its personalizability. Since both the human baseline quality Q0   and task completion time T0 are user-dependent, Agentic ROI naturally varies across individuals. For instance, users with lower baseline performance, such as those with dis- abilities, limited domain expertise, or lower digital literacy, may experience significant benefits from even modest im- provements in task quality or efficiency. In such cases, the resulting Agentic ROI can be disproportionately high.   3. Empirical Observations of Agentic ROI In this section, we provide a demonstration of practically computing and analyzing Agentic ROI.   3.1. Agentic ROI Quantification   To quantify Agentic ROI, we collected a total of 34 valid survey responses from individuals who regularly interact with LLM agents. The sample comprised 14 AI practitioners and 20 end-users, ensuring a balanced perspective across both technical and non-technical audiences. All responses were gathered via an online questionnaire, with questions randomized at the domain level to mitigate potential order effects.",
+        "score": 0.5301398158219972,
+        "source": "004 - The Real Barrier to LLM Agent Usability is Agentic ROI.pdf",
+        "page": 2
+      }
+    ],
+    "sources": [
+      "005 - AI Agents That Matter.pdf",
+      "004 - The Real Barrier to LLM Agent Usability is Agentic ROI.pdf",
+      "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+      "004 - The Real Barrier to LLM Agent Usability is Agentic ROI.pdf",
+      "004 - The Real Barrier to LLM Agent Usability is Agentic ROI.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 1.021,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

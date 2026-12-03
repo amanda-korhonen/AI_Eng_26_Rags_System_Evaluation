@@ -1,0 +1,53 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "react paper table 1 palm540b hotpot EM + fever acc??"
+  },
+  "status": 200,
+  "latency_s": 0.294,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:44.032480+00:00",
+  "response": {
+    "query": "react paper table 1 palm540b hotpot EM + fever acc??",
+    "contexts": [
+      {
+        "text": "a HotpotQA EM is 27.1, 28.9, 33.8 for Standard, CoT,   CoT-SC in Wang et al. (2022b). b   (Zhu et al., 2021; Lewis et al., 2020)   0 5 10 15 20 #CoT-SC trials   26   28   30   32   34   Ho tp   ot QA   E M   0 5 10 15 20 #CoT-SC trials   47.5   50.0   52.5   55.0   57.5   60.0   62.5   65.0   Fe ve   r A cc   Method CoT-SC -> ReAct ReAct -> CoT-SC CoT-SC ReAct CoT   Figure 2: PaLM-540B prompting results with respect to number of CoT-SC samples used.   search reformulation (“maybe I can search/look up x instead”), and synthesize the final answer (“...so the answer is x”). See Appendix C for more details.",
+        "score": 0.4350134293142226,
+        "source": "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 5
+      },
+      {
+        "text": "a HotpotQA EM is 27.1, 28.9, 33.8 for Standard, CoT,   CoT-SC in Wang et al. (2022b). b   (Zhu et al., 2021; Lewis et al., 2020)   0 5 10 15 20 #CoT-SC trials   26   28   30   32   34   Ho tp   ot QA   E M   0 5 10 15 20 #CoT-SC trials   47.5   50.0   52.5   55.0   57.5   60.0   62.5   65.0   Fe ve   r A cc   Method CoT-SC -> ReAct ReAct -> CoT-SC CoT-SC ReAct CoT   Figure 2: PaLM-540B prompting results with respect to number of CoT-SC samples used.   search reformulation (“maybe I can search/look up x instead”), and synthesize the final answer (“...so the answer is x”). See Appendix C for more details.",
+        "score": 0.4350134293142226,
+        "source": "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 5
+      },
+      {
+        "text": "Specifically, we use a combination of thoughts that decompose questions (“I need to search x, find y, then find z”), extract information from Wikipedia observations (“x was started in 1844”, “The paragraph does not tell x”), perform commonsense (“x is not y, so z must instead be...”) or arithmetic reasoning (“1844 < 1989”), guide   2We find more examples do not improve performance.   4Published as a conference paper at ICLR 2023   Prompt Methoda HotpotQA Fever (EM) (Acc)   Standard 28.7 57.1 CoT (Wei et al., 2022) 29.4 56.3 CoT-SC (Wang et al., 2022a) 33.4 60.4   Act 25.7 58.9 ReAct 27.4 60.9 CoT-SC→ ReAct 34.2 64.6 ReAct→ CoT-SC 35.1 62.0   Supervised SoTAb 67.5 89.5   Table 1: PaLM-540B prompting results on HotpotQA and Fever.",
+        "score": 0.4291324846934401,
+        "source": "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 4
+      },
+      {
+        "text": "Specifically, we use a combination of thoughts that decompose questions (“I need to search x, find y, then find z”), extract information from Wikipedia observations (“x was started in 1844”, “The paragraph does not tell x”), perform commonsense (“x is not y, so z must instead be...”) or arithmetic reasoning (“1844 < 1989”), guide   2We find more examples do not improve performance.   4Published as a conference paper at ICLR 2023   Prompt Methoda HotpotQA Fever (EM) (Acc)   Standard 28.7 57.1 CoT (Wei et al., 2022) 29.4 56.3 CoT-SC (Wang et al., 2022a) 33.4 60.4   Act 25.7 58.9 ReAct 27.4 60.9 CoT-SC→ ReAct 34.2 64.6 ReAct→ CoT-SC 35.1 62.0   Supervised SoTAb 67.5 89.5   Table 1: PaLM-540B prompting results on HotpotQA and Fever.",
+        "score": 0.4291324846934401,
+        "source": "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 4
+      },
+      {
+        "text": "For compiling, we use a teacher program consisting of an ensemble (union) of two multihop with llama2-13b-chat. Considering its extremely small size and local availability, this compiled program with T5-Large would impose orders of magnitude lower costs for inference than a proprietary LM like GPT-3.5.   Our results may be pegged against the evaluation on HotPotQA in a number of recent papers, though there is significant variation in evaluation methodology and test set samples across studies in this space. Using CoT prompting, Si et al. (2022) achieve 25.2% EM. With a “recite-and-answer” tech- nique that uses PaLM-62B (Chowdhery et al., 2022) to recite evidence passages, Sun et al. (2022) achieve 26.5% EM. Wang et al. (2022a) achieve 33.8% EM and 44.6% F1 when applying self- consistency for PaLM-540B. Yao et al. (2022) achieve 27.4% EM using ReAct with PaLM-540B and 30.8 with text-davinci-002, with a tool giving it the ability for search using a Wikipedia API.",
+        "score": 0.40804693114084484,
+        "source": "065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf",
+        "page": 11
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.294,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "According to the task contamination paper, why do LLMs perform better on datasets released after their training data was collected?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.821,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:31.417475+00:00",
+  "response": {
+    "id": "chatcmpl-f9d285d8-e803-4627-b136-beaed53ee03b",
+    "object": "chat.completion",
+    "created": 1796133273,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "According to the task contamination paper, LLMs perform better on datasets released after their training data was collected because of the possibility of task contamination. This means that the datasets may have been influenced by the LLMs' prior knowledge or experimentation, leading to better performance. The paper suggests that the date of the dataset relative to the training data collection date for the LLM is more important than the absolute date of the dataset."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1630,
+      "completion_tokens": 86,
+      "total_tokens": 1716
+    },
+    "contexts": [
+      {
+        "text": "First, datasets may have become more difficult over time, meaning LLMs are less likely to outperform the majority baseline despite the lack of task contamination. To account for this, we carefully review the tasks and remove tasks known to be difficult for LLMs, such as GSM8K (Cobbe et al. 2021) and TrackingShuffledObjects (Srivastava et al. 2023). The remaining datasets all have acceptable performance us- ing fine-tuned pretrained language models (PLMs), and, im- portantly, there is no correlation between release date and the performance of fine-tuned PLMs (?2 = 0.001) on our   datasets, as shown in Fig. 4. Secondly, post-collection datasets, despite being released   after data collection, may still suffer from contamination. For example, the FOMC dataset (Shah, Paturi, and Chava 2023) was officially released post-collection for the GPT-3 series, but the performance of subsequent versions of GPT-3 is no- tably high. This may be the result of the authors? preliminary experimentation with the GPT-3 series (as stated in their pa- per), as OpenAI may have then utilized their experimental data for model updates.",
+        "score": 0.6856295958828099,
+        "source": "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+        "page": 4
+      },
+      {
+        "text": "2 = .001, which indicates that the task difficulty for our datasets does not increase over time.   egories to be statistically significant at 95% confidence ac- cording to the paired sign test (Dixon and Mood 1946).   We plot the percentage of datasets larger than the major-   ity baseline as in the last section, but for each LLM indi- vidually. The results are shown in Fig. 2. We observe that the global trend from the previous section has remained true across models with the full range of dates, further indicating that the absolute date of the dataset is not the main factor, but rather the date of the dataset relative to the training data col- lection date for the LLM is the more important factor. (Note: because of the recency of BLOOM, LLaMA, Alpaca, and Vicuna, we have fewer datasets in our experiments post their training data collection date). The results indicate the possi- bility of task contamination for both open LLMs and GPT-3 series LLMs, with a stronger indication of contamination in the GPT-3 series with davinci-001 and after. Performance over Time Next we perform a chronological analysis that examines the change in average performance over time for both GPT-3 se- ries and open LLMs (Fig. 3). In the ?",
+        "score": 0.6398863483109384,
+        "source": "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+        "page": 5
+      },
+      {
+        "text": "Dark color is the percentage of datasets significantly larger (? = .99) than the majority baseline using a t-test. Below each LLM, we list the training data collection year, and the total number of datasets in pre- or post-collection in parenthesis (e.g. MoE has 7 datasets post training collection date.) For tasks without demonstrated possibility of task contamination (post-collection datasets (b) and (d), with no extracted task examples in red), models rarely show statistically significant improvements over majority baselines (see �for details).   pre and post are statistically significant at the 99% confidence level for both zero and few shot settings.   These results indicate the possibility of task contamination for open LLMs and GPT-3 series LLMs. Caveats There are two considerations we need to make in the global chronological analysis.   First, datasets may have become more difficult over time, meaning LLMs are less likely to outperform the majority baseline despite the lack of task contamination. To account for this, we carefully review the tasks and remove tasks known to be difficult for LLMs, such as GSM8K (Cobbe et al. 2021) and TrackingShuffledObjects (Srivastava et al. 2023).",
+        "score": 0.6176770436325761,
+        "source": "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+        "page": 4
+      },
+      {
+        "text": "Note models without in- struction tuning cannot follow the instructions directing them to generate task examples, so this analysis is not conclusive for these models.   Comparison to Training Data Inspection   Comparing Tables 3 and 4, we find that training data inspec- tion (TDI) and task example extraction (TEE) both suffer from low recall. TDI has demonstrated task contamination in Alpaca for SST-2 and NewsMet datasets, but TEE failed to catch this contamination. Similarly, TEE has demonstrated task contamination for Vicuna for NewsMTSC, but TDI has failed to catch it. Both suffer from low recall, and highlight the difficulties of employing these methods for detecting task contamination.   7 LLM Performance on Tasks With No Contamination   We find that for tasks without demonstrated possibility of task contamination, LLMs rarely show statistically signifi- cant improvements over majority baselines. In Table 4, for the 51 model/dataset combinations that are post-collection and have no extracted task examples, only 1 out of 51, or 2%, demonstrate a statistically significant improvements over the majority baseline for either zero or few-shot settings. This combination is davinci-001 on MTSC-RW, which shows a statistically significant improvement over the ma- jority baseline (Tables 8 and 9 in the Appendix) but does not generate task examples with our prompt.",
+        "score": 0.6123581309816339,
+        "source": "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+        "page": 7
+      },
+      {
+        "text": "However, along with this explosion of work in ICL, many have raised concerns about data contamination (Brown et al. 2020; Jacovi et al. 2023), that is, prior knowledge of data or a task which is thought to be unseen by the model. Data contamination can happen in multiple ways. One common contaminant is test data contamination, the inclusion of Copyright © 2024, Association for the Advancement of Artificial Intelligence (www.aaai.org). All rights reserved.   datasets prior datasets post 0   20   40   60   80   100   Pe rc   en ta   ge la   rg er   th an   m aj   or ity   b as   el in   e zero-shot few-shot zero-shot stat. sig. few-shot stat. sig.   Figure 1: Percentage of datasets with accuracy higher than the majority baseline for datasets released prior and post LLM training data collection date, for both zero-shot (blue, left) and few-shot (green, right). Results are across all mod- els and all datasets. On datasets released post training data collection date for the LLM, the LLM is much less likely to improve upon the simple majority baseline. Stat. sig. (darker) is the percent of datasets for which the performance above majority baseline is significant at the 99% confidence level.   test data examples and labels in the pre-training data.",
+        "score": 0.6055332254694167,
+        "source": "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+        "page": 1
+      }
+    ],
+    "sources": [
+      "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+      "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+      "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+      "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf",
+      "155 - Task Contamination Language Models May Not Be Few-Shot Anymore.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.821,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

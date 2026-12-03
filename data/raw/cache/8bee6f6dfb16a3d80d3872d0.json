@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How does the Hermes agentic framework utilize Lean4 to improve upon the limitations of PRMs and ORMs in mathematical reasoning?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 2.238,
+  "error": null,
+  "timestamp": "2026-12-01T13:53:53.535067+00:00",
+  "response": {
+    "id": "chatcmpl-975b4db5-2118-440e-a219-09d0f413ea38",
+    "object": "chat.completion",
+    "created": 1796133236,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The Hermes agentic framework utilizes Lean4 to improve upon the limitations of PRMs (Proof Reasoning Models) and ORMs (Open Reasoning Models) in mathematical reasoning by integrating formal verification into the LLM reasoning process. Specifically, Hermes leverages Lean4's theorem-proving and autoformalization models to validate intermediate steps that would otherwise be prone to hallucinations or logical errors. This is achieved through the following mechanisms:\n\n1. **Formalization and Verification**: Hermes formalizes natural-language statements into Lean goals and verifies formalization consistency through back-formalization. This ensures that the intermediate steps are correctly translated into formal language.\n\n2. **Prover Module**: For each critical proof step, Hermes invokes a prover module to attempt a proof or counter-proof. This provides kernel-based correctness signals for mathematical reasoning, which helps in guiding the LLM towards a correct solution.\n\n3. **Memory Block**: Hermes incorporates a dedicated memory mechanism that accumulates and validates intermediate claims in context, ensuring cross-step consistency and reducing the propagation of errors in long reasoning chains.\n\n4. **Interpretable Feedback**: Hermes provides interpretable, step-level correctness feedback, offering transparency into how reasoning paths evolve and why certain trajectories lead to valid conclusions while others result in hallucinations.\n\nBy combining the flexibility of informal problem solving with the rigor of formal verification, Hermes achieves higher accuracy on mathematical benchmarks while consuming substantially fewer inference resources than reward-based approaches. This integration of formal verification with LLM reasoning helps mitigate the stochasticity, biases, and instability inherent in LLM-based judgment."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1662,
+      "completion_tokens": 321,
+      "total_tokens": 1983
+    },
+    "contexts": [
+      {
+        "text": "Ultimately, because both PRMs and ORMs rely on LLMs as evaluative backbone, their reward signals in- herit the stochasticity, biases, and instability of LLM-based judgment (Shao et al., 2024).   In parallel to these, another line of work has focused on formal theorem proving, which relies on proof assistants with trusted kernels such as Lean4 (Moura & Ullrich, 2021),   1   ar X   iv :2   51 1.   18 76   0v 2   [ cs   .A I]   2 9   M ay   2 02   6         https://github.com/aziksh-ospanov/HERMES        https://github.com/aziksh-ospanov/HERMES        https://arxiv.org/abs/2511.18760v2HERMES: Towards Efficient and Verifiable Mathematical Reasoning in LLMs   Reasoning LLM   Problem   Candidate step   context   Prover ModuleFormalization Module   Lean-Driven Tool Agent Framework: Hermes   Feedback Module   Answer Candidate step   context   verified   Figure 1. Overview of Hermes framework. Hermes is a Lean4-driven, multi-modular reasoning agent integrating LLM reasoning with formal verification for reliable mathematical problem solving.",
+        "score": 0.6430517631798521,
+        "source": "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+        "page": 1
+      },
+      {
+        "text": "The framework combines the flexibility of informal problem solving with the rigor of formal verification by validating intermediate steps that would otherwise be prone to hallu- cinations or logical errors. Built on state-of-the-art Lean4 theorem-proving and autoformalization models, Hermes in- corporates a dedicated memory mechanism that preserves proof continuity across long reasoning chains and guides the reasoning LLM towards a correct solution. Experimental results show that Hermes achieves higher accuracy on four challenging mathematical benchmarks while consuming substantially fewer inference resources than reward-based approaches. On average, Hermes improves accuracy by 14% while using at least 4× fewer reasoning tokens. This im- provement stems from the synergistic interaction between its memory module, back-translator, and Lean4’s native solvers. Overall, Hermes represents a step toward unify- ing informal and formal mathematical reasoning within a scalable, verifiable, interpretable, and modular framework.   Acknowledgments The work of Farzan Farnia is partially supported by a grant from the Research Grants Council of the Hong Kong Spe- cial Administrative Region, China, Project 14210725, and is partially supported by CUHK Direct Research Grants with CUHK Project No. 4055164. The work is also sup- ported by a grant under 1+1+1 CUHK-CUHK(SZ)-GDSTC Joint Collaboration Fund.",
+        "score": 0.6093916147384061,
+        "source": "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+        "page": 9
+      },
+      {
+        "text": "It reduces token usage compared to traditional score-based methods and provides interpretable, step-level correctness feedback, offering transparency into how reasoning paths evolve and why certain trajectories lead to valid conclusions while others result in hallucinations. Our contributions are as follows:   • We develop the first tool-based Lean4 reasoning agent that verifies feasible intermediate proof steps during inference, providing LLMs with kernel-based correct- ness signals for mathematical reasoning.   • We introduce a Lean4-powered memory block that accumulates and validates intermediate claims in con- text, ensuring cross-step consistency and reducing the propagation of errors in long reasoning chains.   • Hermes improves average accuracy by 23% across four benchmarks, notably achieving 40% higher accuracy on AIME’25 with 80% less compute. We demonstrate scalability by showing additional performance gains when integrating Hermes with Best-of-N sampling.   2. Related Works Automatic Theorem Proving. Recent LLM-based provers have achieved remarkable advances in formal reasoning within Lean4. Goedel-Prover-V2 (Lin et al., 2025b) introduces large-scale, verifier-guided training with scaffolded data synthesis to achieve state-of-the-art accu- racy on MiniF2F and PutnamBench. Kimina-Prover (Wang et al., 2025b;a) emphasizes structured reasoning patterns and reinforcement learning to improve sample efficiency.",
+        "score": 0.5977976657864138,
+        "source": "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+        "page": 2
+      },
+      {
+        "text": "Topic MATH AIME   equations/polynomials 21 16 arithmetic 12 6 inequality 5 3 geometry 1 6 sets/sequences 3 4 trigonometric equations 2 3 functions 3 2 combinatorics 0 9 others 3 1   Finally, to diagnose failure modes within Hermes, we classi- fied a subset of steps for which the Prover Module could find   neither a valid proof nor a counter-proof (Table 6). These re- sults underscore the agent’s dependency on the current state of the formal mathematical library. However, because Her- mes is designed with modularity in mind, its performance will improve with the ATP community as better prover and autoformalization models emerge.   Table 6. Topic distribution of formalized steps with no found proof based on the DeepSeek-V3.2 outputs.   Topic MATH AIME   geometry 16 14 trigonometry 6 5 functions 7 3 number theory 0 8 sets/sequences 4 9 equations/polynomials 7 6 others 10 5   6. Conclusion In this work, we introduced Hermes, a Lean4-powered, tool- augmented agent for advanced mathematical reasoning. The framework combines the flexibility of informal problem solving with the rigor of formal verification by validating intermediate steps that would otherwise be prone to hallu- cinations or logical errors.",
+        "score": 0.5925402275491881,
+        "source": "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+        "page": 9
+      },
+      {
+        "text": "Inspired by the strengths of both paradigms, in this work, we bridge the gap between formal and informal mathemat- ics by combining the verifiability of formal reasoning with the flexibility and expressiveness of LLM-based informal reasoning. We introduce Hermes, a multi-modular scalable tool-augmented agent (abbreviated from \"Hybrid AgEnt for Reasoning in Mathematics with NEuro-Symbolic Lean4 verification\"), designed to integrate formal verification into the LLM reasoning process. Hermes leverages modern LLMs’ tool-calling capability to verify individual reason- ing steps during inference and builds a memory block that ensures continuity of proof claims. For each critical proof step, the agent formalizes the natural-language statement into Lean goal, verifies formalization consistency through back-formalization, and invokes a prover module to attempt a proof or counter-proof. The resulting formal signal is then fed back into the LLM to inform its next reasoning step. The overview of our agentic framework is illustrated in Figure 1. We show that incorporating Hermes significantly enhances LLM accuracy across mathematical reasoning benchmarks of varying difficulty. It reduces token usage compared to traditional score-based methods and provides interpretable, step-level correctness feedback, offering transparency into how reasoning paths evolve and why certain trajectories lead to valid conclusions while others result in hallucinations.",
+        "score": 0.5779608589427466,
+        "source": "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+        "page": 2
+      }
+    ],
+    "sources": [
+      "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+      "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+      "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+      "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+      "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 2.238,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

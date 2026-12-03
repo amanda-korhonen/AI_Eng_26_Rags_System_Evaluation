@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How much did RAAS improve HumanEval pass@1 and MATH accuracy over the baselines?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.922,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:09.527309+00:00",
+  "response": {
+    "id": "chatcmpl-1b9f3407-bad3-4597-aa66-eec77c7a5b73",
+    "object": "chat.completion",
+    "created": 1796133251,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "RAAS improved HumanEval pass@1 by +4.08 and MATH accuracy by +8.79 over the baselines."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1639,
+      "completion_tokens": 30,
+      "total_tokens": 1669
+    },
+    "contexts": [
+      {
+        "text": "RAAS demonstrates faster and more stable convergence compared to baseline methods across all four evaluation domains. The red line (RAAS) consistently reaches higher performance levels with fewer optimization steps, while maintaining smoother search trajectories with reduced performance fluctuation (shown by confidence bands).   Figure 4. Impact of cohort size N and trial count K on MATH accuracy. The heatmap shows accuracy (in %) as a function of the number of architectures sampled per query (N ) and independent executions per architecture (K).   Most benchmarks in our evaluation are single-turn reason- ing or coding tasks, while GAIA provides evidence in a multi-step tool-use setting. We follow standard data splits and evaluation protocols consistent with prior work [39] to ensure fair comparison. Baselines. We compare against: (i) single-agent methods such as Chain-of-Thought (CoT) [35] and Self-Consistency (SC) [34]; (ii) hand-crafted multi-agent systems (LLM- Debate [8], AgentVerse [5]); and (iii) automated agen- tic systems including GPTSwarm [44], AgentSquare [29], AFlow [40], and the strong baseline MaAS [39]. Im- plementation Details. Following the MaAS experimental setup, we utilize the same multi-domain dataset arrange- ment covering math, reasoning, coding, and knowledge Q&A to optimize the agentic supernet parameters.",
+        "score": 0.5622700443321952,
+        "source": "040 - RAAS LLM Agentic System Architecture Search with GRPO.pdf",
+        "page": 7
+      },
+      {
+        "text": "Im- plementation Details. Following the MaAS experimental setup, we utilize the same multi-domain dataset arrange- ment covering math, reasoning, coding, and knowledge Q&A to optimize the agentic supernet parameters. All ex- periments are conducted using GPT-4o-mini [21] and qwen- 2.5-72b [37] as the underlying LLM.   4.2. Superiority (Q1) We evaluate overall performance in Table 1. RAAS im- proves over automated and hand-crafted baselines on the reported benchmarks, achieving 60.87% MATH (+8.79), 95.16% GSM8K (+3.32), 96.31% HumanEval (+4.08), 84.18% MBPP (+5.47), and 20.84% GAIA (+2.78), with   an average gain of +5.41 over MaAS. Coverage across settings. Obs. ❶ Math: +8.79 (16.9% relative) highlights strength under high difficulty variance. Obs. ❷ Code: consistent gains on HumanEval/MBPP show that the method is not limited to math reasoning. Obs. ❸ Multi-step tools: GAIA improvements across levels provide initial evidence that the approach also helps in a multi-step tool-use setting. Against baselines.",
+        "score": 0.5286398624678093,
+        "source": "040 - RAAS LLM Agentic System Architecture Search with GRPO.pdf",
+        "page": 7
+      },
+      {
+        "text": "In 2, we observe a notable discrepancy between the false positive labels produced by internal test execution, P(not pass@1 generation correct | tests pass). That is, the probability that a submission will fail given that it passes all unit tests. For HumanEval and MBPP Python, the baseline pass@1 accuracies are relatively similar, 82% and 80%, respectively. However, the false positive test execution rate for MBPP Python is 16.3% while the rate for HumanEval Python is a mere 1.4%, leading to 91% overall accuracy 1.   Approach Test Generation Self-reflection Pass@1 (Acc) Base model False False 0.60 Test generation omission False True 0.52 Self-reflection omission True False 0.60 Reflexion True True 0.68   Table 3: Pass@1 accuracy for various compromised approaches on the Reflexion approach using GPT-4 as the base model on HumanEval Rust - 50 hardest problems   Ablation study We test the composite approach of Reflexion for test generation and self-reflection cooperation on a subset of the 50 hardest HumanEval Rust problems. Our Rust compiler environment provides verbose error logs and helpful debugging hints, therefore serving as a good playground for compromised approaches.",
+        "score": 0.5200888030045413,
+        "source": "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+        "page": 8
+      },
+      {
+        "text": "Obs. ❸ Multi-step tools: GAIA improvements across levels provide initial evidence that the approach also helps in a multi-step tool-use setting. Against baselines. RAAS outperforms the compared single-agent (CoT, SC), hand-crafted (LLM-Debate, Agent- Verse), and automated systems (GPTSwarm, AgentSquare, AFlow), and leads the strongest baseline MaAS by +5.41 on average.   4.3. Resilience (Q2)   We study convergence in Figure 3. Obs. ❶ Fast start: Within 2–3 checkpoints RAAS exceeds MaAS on all tasks (e.g., MATH 57.8 by the 4th point), cutting time-to-target. Obs. ❷ Smooth ascent: Near-monotonic progress with a tight band reflects CAO+MTAS filtering of task and exe- cution shocks. Obs. ❸ Higher plateau: Large final mar- gins (e.g., +8.79 on MATH) indicate durable gains, not early peaks.   4.4. Sensitivity (Q3)   We analyze how cohort size N and trial count K shape accuracy on MATH (Figure 4).",
+        "score": 0.5153175612416644,
+        "source": "040 - RAAS LLM Agentic System Architecture Search with GRPO.pdf",
+        "page": 7
+      },
+      {
+        "text": "(preprint). Webshop: Towards scalable real-world web interaction with grounded language agents. In ArXiv.   [30] Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., and Cao, Y. (2023). ReAct: Synergizing reasoning and acting in language models. In International Conference on Learning Representations (ICLR).   [31] Yoran, O., Wolfson, T., Bogin, B., Katz, U., Deutch, D., and Berant, J. (2023). Answering questions by meta-reasoning over multiple chains of thought. arXiv preprint arXiv:2304.13007.   11A Evaluation with additional models   We further investigated the applicability of trial-and-error problem-solving with models of various strengths. We found that the ability to specify self-corrections is an emergent quality of stronger, larger models.   Approach Pass@1 accuracy (avg over 8 trials) Pass@1 accuracy (std) Baseline 0.26 0.00481 Reflexion 0.26 0.00305   Table 4: Pass@1 accuracy on HumanEval Python using starchat-beta [13].",
+        "score": 0.5145366935353776,
+        "source": "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+        "page": 11
+      }
+    ],
+    "sources": [
+      "040 - RAAS LLM Agentic System Architecture Search with GRPO.pdf",
+      "040 - RAAS LLM Agentic System Architecture Search with GRPO.pdf",
+      "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+      "040 - RAAS LLM Agentic System Architecture Search with GRPO.pdf",
+      "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.922,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

@@ -1,0 +1,53 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "Where do LLMs fall short as world models for computer-use agents according to the R-WoM paper, and how much does R-WoM improve over baselines on OSWorld and WebArena?"
+  },
+  "status": 200,
+  "latency_s": 0.349,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:14.599034+00:00",
+  "response": {
+    "query": "Where do LLMs fall short as world models for computer-use agents according to the R-WoM paper, and how much does R-WoM improve over baselines on OSWorld and WebArena?",
+    "contexts": [
+      {
+        "text": "• RQ4: Whether R-WoM can be extended to scenarios where existing tutorials are scarce?   5.1 SETUP   We evaluate R-WoM against three baselines:   • Vanilla: The vanilla approach is adapted from the official implementations: the screenshot-only version for OSWorld provided by GTA-1 (Yang et al., 2025), and the screenshot+accessibilty tree version for WebArena provided by WMA (Chae et al., 2024). This approach relies solely on the task objective, current observation and prior interaction history.   • RAG: A retrieval-augmented generation pipeline that retrieves relevant documentation and aug- ments the LLM before action prediction, which is built upon the vanilla approach.   • WebDreamer: A world model method proposed by Gu et al. (2024) where it adopts an iterative way of generating rollouts through the communication between policy model and world model.   We conduct experiments on two challenging online environments: WebArena (Zhou et al., 2023), which spans web-based tasks across domains (e.g., e-commerce, social forums); and OSWorld (Xie et al., 2024), which covers tasks in various desktop applications (e.g., chrome, gimp, libreoffice).",
+        "score": 0.6120909332794449,
+        "source": "031 - R-WoM Retrieval-augmented World Model For Computer-use Agents.pdf",
+        "page": 7
+      },
+      {
+        "text": "We propose R-WoM, a retrieval-augmented framework that grounds LLM-based world models with external tutorials, enabling environment- specific adaptation through retrieval-augmented simulation and listwise reward estimation.   2Published as a conference paper at ICLR 2026   • Empirical validation on realistic benchmarks. We demonstrate R-WoM’s effectiveness on two challenging computer-use benchmarks, WebArena (Zhou et al., 2023) and OSWorld (Xie et al., 2024), achieving consistent and substantial improvements (i.e., 5.6% to 23.4%) over competitive baselines, with particular advantages in longer-horizon scenarios.   2 BACKGROUND   2.1 PROBLEM FORMALIZATION   Given an initial task goal g, a computer-use agent interacts with the environment by iteratively receiving observations and executing actions to accomplish the task. Following the notation of prior work (Qin et al., 2025; Fang et al., 2025), we also introduce an intermediate reasoning component thought t, to capture thinking process. The resulting interaction trajectory can be expressed as   (g, (o1, t1, a1), (o2, t2, a2), . . . , (on, tn, an)), (1)   where oi is the observation at step i, ti is the reasoning thought generated before action selection, and ai is the executed action.",
+        "score": 0.5807313285270477,
+        "source": "031 - R-WoM Retrieval-augmented World Model For Computer-use Agents.pdf",
+        "page": 2
+      },
+      {
+        "text": "Figure 1: Example task: “Copy the screenshot 1.png from the desktop to where my cursor is lo- cated.” (Left:) Using LLM’s internal world knowledge, the agent loses cursor location and gets stuck. (Right:) With grounded world knowledge from tutorials, the agent uses the correct “Insert Image” operation while maintaining cursor position.   To systematically investigate whether LLMs can serve as effective world models, we probe two core capabilities: future state prediction and reward estimation. We design three evaluation tasks: next-state prediction and full-procedure planning alignment to assess LLMs’ future state prediction capability; and milestone transition recognition to assess LLMs’ reward estimation capability. Our analysis reveals that while LLMs demonstrate strong short-term dynamics understanding, such as identifying state changes and recognizing transition outcomes, they fail to maintain accuracy in full-procedure planning. This performance degradation over longer-horizon reasoning highlights fundamental limitations of LLM-based world modeling.   Motivated by these findings, we propose the Retrieval-augmented World Model (R-WoM) frame- work, which enhances LLM-based simulations by grounding them in external knowledge drawn from environment-specific tutorials. The core insight behind R-WoM is that while LLMs possess broad world knowledge from pretraining, they lack the specific, up-to-date procedural knowledge required for accurate simulation in dynamic digital environments.",
+        "score": 0.567142932816316,
+        "source": "031 - R-WoM Retrieval-augmented World Model For Computer-use Agents.pdf",
+        "page": 2
+      },
+      {
+        "text": "Published as a conference paper at ICLR 2026   R-WOM: RETRIEVAL-AUGMENTED WORLD MODEL FOR COMPUTER-USE AGENTS   Kai Mei Rutgers University kai.mei@rutgers.edu   Jiang Guo∗, Shuaichen Chang, Mingwen Dong AWS Agentic AI {gujiang, cshuaich, mingwd}@amazon.com   Dongkyu Lee, Xing Niu & Jiarong Jiang AWS Agentic AI {dkleekr, xingniu, jiarongj}@amazon.com   ABSTRACT   Large Language Models (LLMs) can serve as world models to enhance agent decision-making in digital environments by simulating future states and predicting action outcomes, potentially eliminating costly trial-and-error exploration. How- ever, this capability is fundamentally limited by LLM’s tendency to hallucination and their reliance on static training knowledge, which could lead to compound- ing errors that inhibit long-horizon simulations. To systematically investigate whether LLMs are appropriate for world modeling, we probe two core capabil- ities of world models – future state prediction and reward estimation – through three tasks: next-state identification, full-procedure planning alignment, and mile- stone transition recognition. Our analysis shows that while LLMs effectively cap- ture immediate next states and identify meaningful state transitions, their perfor- mance rapidly degrades in full-procedure planning.",
+        "score": 0.565790367806892,
+        "source": "031 - R-WoM Retrieval-augmented World Model For Computer-use Agents.pdf",
+        "page": 1
+      },
+      {
+        "text": "Claude-3.7-Sonnet achieves the highest accuracy (86.7%), followed by Claude-3.5-Sonnet (85.7%) and Qwen-2.5-VL-72B (83.7%). The consistently high performance across models suggests that LLMs possess reasonable ability to eval- uate which transitions are conducive to task progress.   3.4 DISCUSSION   Overall, our probing analysis reveals that modern LLMs demonstrate relatively good short-term predictive and local evaluative capabilities: they can reliably identify next states and recognize task- relevant transitions. However, these strengths do not extend to long-horizon planning, where perfor- mance deteriorates sharply in aligning its knowledge to specific environments. This suggests that LLMs might inherently lack robust generalization for world modeling across dynamic environments, thus may require external guidance to sustain accurate simulations over extended horizons.   4 R-WOM FRAMEWORK   From the probing analysis in Section 3, we identify grounding as a key mechanism for improving the alignment of LLMs to specific environments, which motivates the design of our R-WoM framework.   4.1 OVERVIEW   As illustrated in Figure 2, the R-WoM framework employs the retrieval-augmented way to ground world modeling during simulation.",
+        "score": 0.5645287184683376,
+        "source": "031 - R-WoM Retrieval-augmented World Model For Computer-use Agents.pdf",
+        "page": 5
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.349,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

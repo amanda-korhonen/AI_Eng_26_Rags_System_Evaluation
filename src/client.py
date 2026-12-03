@@ -108,10 +108,9 @@ class RAGClient:
     ) -> None:
         self.base_url = os.environ.get("RAG_BASE_URL", "").rstrip("/")
         self.api_key = os.environ.get("RAG_API_KEY", "")
-        if not self.base_url or not self.api_key:
-            raise RuntimeError(
-                "RAG_BASE_URL and RAG_API_KEY must be set in .env (see README.md)."
-            )
+        # Without credentials the client still works in offline mode: cached
+        # responses are served, and only an actual network request fails (see
+        # _send_once). This lets others reproduce the results from data/raw/cache.
 
         self.budget = budget
         self.max_retries = max_retries
@@ -223,8 +222,12 @@ class RAGClient:
         #    (2xx) and client errors (4xx except 429), because sending the same
         #    request again would give the same result. We do NOT cache 429/5xx
         #    or network errors: those are temporary and worth retrying later.
+        #    A fresh request (use_cache=False, e.g. repeats or latency tests)
+        #    never overwrites an existing cache file: the cache keeps the first
+        #    response, so scripts rebuilt from the cache always give the same
+        #    result. Callers that send fresh requests store those themselves.
         status = rec["status"]
-        if status is not None and status < 500 and status != 429:
+        if status is not None and status < 500 and status != 429 and not cache_file.exists():
             cache_file.write_text(
                 json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8"
             )
@@ -284,6 +287,11 @@ class RAGClient:
         self, route: str, payload: Any, api_key: str | None
     ) -> dict[str, Any]:
         """Send exactly one HTTP request and measure how long it takes."""
+        if not self.base_url or not self.api_key:
+            raise RuntimeError(
+                "This request is not in the cache and RAG_BASE_URL / RAG_API_KEY are not "
+                "set in .env (see README.md). Cached responses can be used without them."
+            )
         # Reserve a slot in the budget *before* sending (under the lock).
         with self._lock:
             if self._request_count >= self.budget:

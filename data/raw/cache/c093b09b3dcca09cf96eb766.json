@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How does ReAct differ from chain-of-thought prompting, and why does interleaving actions with reasoning help?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.334,
+  "error": null,
+  "timestamp": "2026-12-01T13:53:58.088643+00:00",
+  "response": {
+    "id": "chatcmpl-ef3e00a7-39bd-42df-8ddc-6fb99414095c",
+    "object": "chat.completion",
+    "created": 1796133240,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The context does not provide a direct comparison between ReAct and chain-of-thought (CoT) prompting, nor does it explicitly explain why interleaving actions with reasoning helps. However, it does mention that ReAct outperforms vanilla action generation models and is competitive with CoT, and that the best approach overall is a combination of ReAct and CoT. This suggests that ReAct may offer a more integrated approach to reasoning and action, potentially leading to better performance and interpretability. The interleaving of actions with reasoning might help by allowing the model to continuously update its reasoning based on the outcomes of its actions, leading to more adaptive and context-aware decision-making."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1470,
+      "completion_tokens": 136,
+      "total_tokens": 1606
+    },
+    "contexts": [
+      {
+        "text": "For HotPotQA and Fever, with access to a Wikipedia API that the model can interact with, ReAct outperforms vanilla action generation models while being competitive with chain-of- thought reasoning (CoT) (Wei et al., 2022). The best approach overall is a combination of ReAct and CoT that allows for the use of both internal knowledge and externally obtained information during reasoning. On ALFWorld and WebShop, two or even one-shot ReAct prompting is able to outperform imitation or reinforcement learning methods trained with 103 ∼ 105 task instances, with an absolute improvement of 34% and 10% in success rates respectively. We also demonstrate the importance of sparse, versatile reasoning in decision making by showing consistent advantages over controlled baselines with actions only. Besides general applicability and performance boost, the combination of reasoning and acting also contributes to model interpretability, trustworthiness, and diagnosability across all domains, as humans can readily distinguish information from model’s internal knowledge versus external environments, as well as inspect reasoning traces to understand the decision basis of model actions.",
+        "score": 0.6130246382161663,
+        "source": "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 3
+      },
+      {
+        "text": "For HotPotQA and Fever, with access to a Wikipedia API that the model can interact with, ReAct outperforms vanilla action generation models while being competitive with chain-of- thought reasoning (CoT) (Wei et al., 2022). The best approach overall is a combination of ReAct and CoT that allows for the use of both internal knowledge and externally obtained information during reasoning. On ALFWorld and WebShop, two or even one-shot ReAct prompting is able to outperform imitation or reinforcement learning methods trained with 103 ∼ 105 task instances, with an absolute improvement of 34% and 10% in success rates respectively. We also demonstrate the importance of sparse, versatile reasoning in decision making by showing consistent advantages over controlled baselines with actions only. Besides general applicability and performance boost, the combination of reasoning and acting also contributes to model interpretability, trustworthiness, and diagnosability across all domains, as humans can readily distinguish information from model’s internal knowledge versus external environments, as well as inspect reasoning traces to understand the decision basis of model actions.",
+        "score": 0.6130246382161663,
+        "source": "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 3
+      },
+      {
+        "text": "<QUERY> Here is the task. You are in the middle of the room ... Your task is to put some soapbottle in toilet.   ReAct   Interleaved Think tag Reasoning Trace / Guidance Example Task / Query Task   Figure 1: An example of ReAct in AlfWorld. We highlight the main components of ReAct, i.e., Interleaved reasoning and acting, the reasoning trace / plan guidance and the example and query task.   Given the seemingly wide spread adoption of ReAct methodology, the brittleness we witnessed calls for a systematic study of the factors contributing to the performance of ReAct-based LLM Agents. Based on the claims of [Yao et al., 2022], we isolate three possible reasons for the claimed performance of ReAct framework: 1) the utility of interleaving reasoning trace during action execution, 2) the utility of providing plan guidance, and, 3) the significance of example prompt provided to the the LLM. However, the brittleness of ReAct becomes apparent when considering the variability in prompt designs. Depending on the domain and task, prompt designers may provide abstract guidance, task-specific instructions within the same domain, analogical examples, or global reasoning traces. ReAct’s inability to robustly adapt to such variations underscores its limitations in handling diverse input prompts, thereby necessitating a closer examination of its design and implementation.",
+        "score": 0.6127486453926037,
+        "source": "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+        "page": 2
+      },
+      {
+        "text": "Each in-context example is a human trajectory of actions, thoughts, and environment observations to solve a task instance (see Appendix C). For the tasks where reasoning is of primary importance (Figure 1(1)), we alternate the generation of thoughts and actions so that the task-solving trajectory consists of multiple thought-action-observation steps. In contrast, for decision making tasks that potentially involve a large number of actions (Figure 1(2)), thoughts only need to   1We show some GPT-3 (Brown et al., 2020) results in Appendix A.1, which outperforms PaLM-540B.   3Published as a conference paper at ICLR 2023   appear sparsely in the most relevant positions of a trajectory, so we let the language model decide the asynchronous occurrence of thoughts and actions for itself.   Since decision making and reasoning capabilities are integrated into a large language model, ReAct enjoys several unique features: A) Intuitive and easy to design: Designing ReAct prompts is straightforward as human annotators just type down their thoughts in language on top of their actions taken. No ad-hoc format choice, thought design, or example selection is used in this paper. We detail prompt design for each task in Sections 3 and 4.",
+        "score": 0.5994863072008144,
+        "source": "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 3
+      },
+      {
+        "text": "Each in-context example is a human trajectory of actions, thoughts, and environment observations to solve a task instance (see Appendix C). For the tasks where reasoning is of primary importance (Figure 1(1)), we alternate the generation of thoughts and actions so that the task-solving trajectory consists of multiple thought-action-observation steps. In contrast, for decision making tasks that potentially involve a large number of actions (Figure 1(2)), thoughts only need to   1We show some GPT-3 (Brown et al., 2020) results in Appendix A.1, which outperforms PaLM-540B.   3Published as a conference paper at ICLR 2023   appear sparsely in the most relevant positions of a trajectory, so we let the language model decide the asynchronous occurrence of thoughts and actions for itself.   Since decision making and reasoning capabilities are integrated into a large language model, ReAct enjoys several unique features: A) Intuitive and easy to design: Designing ReAct prompts is straightforward as human annotators just type down their thoughts in language on top of their actions taken. No ad-hoc format choice, thought design, or example selection is used in this paper. We detail prompt design for each task in Sections 3 and 4.",
+        "score": 0.5994863072008144,
+        "source": "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 3
+      }
+    ],
+    "sources": [
+      "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+      "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+      "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+      "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+      "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 1.334,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

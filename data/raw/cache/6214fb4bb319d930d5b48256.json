@@ -1,0 +1,53 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "In the Music AI Agent architecture for the post-streaming era, how does the multi-agent system orchestrate the workflow and what is the role of the Intent Agent?"
+  },
+  "status": 200,
+  "latency_s": 0.405,
+  "error": null,
+  "timestamp": "2026-12-01T13:53:57.682132+00:00",
+  "response": {
+    "query": "In the Music AI Agent architecture for the post-streaming era, how does the multi-agent system orchestrate the workflow and what is the role of the Intent Agent?",
+    "contexts": [
+      {
+        "text": "This architecture acts as the central controller for all user-facing tasks, managing user interaction, resource retrieval, and tool execution within an iterative, human-in-the- loop process.   1. Intent Agent: Devising a Task Plan The workflow begins when a user submits a prompt. Intent Agent is the first to process this input, analyzing the user’s high-level creative goal to devise a direct task plan. This plan is a dependency graph that specifies which tools from the toolset to use and in what sequence. The agent determines how data should flow between these tools to achieve the desired outcome. For example, for a complex request like, \"create a new retro-pop synth track with my scratch melody audio over my drum track,\" the Intent Agent constructs a multi-tool plan:   1. First, execute a transcription tool to convert the user’s scratch melody audio into a symbolic MIDI file.   2. Second, retrieve a suitable synth sound from BlockDB to serve as the prompt audio for the timbre.   9Figure 4: This diagram shows a multi-agent AI’s workflow for creating music, where it analyzes a user’s prompt and audio files, retrieves a relevant sound Block from BlockDB, and uses various tools to generate new musical stems as a final output.   3.",
+        "score": 0.6852272210473018,
+        "source": "131 - From Generation to Attribution Music AI Agent Architectures for the Post-Streaming Era.pdf",
+        "page": 9
+      },
+      {
+        "text": "The agent can process and generate various forms of musical information, including:   • Text: Descriptive prompts, lyrics, genre tags, or emotional descriptors.   • Symbolic Music: MIDI or other sheet music formats representing melody, harmony, and rhythm.   • Audio: Raw waveforms containing timbral, stylistic, and performance characteristics.   This framework allows for complex and creative workflows. For example, the agent can perform stem-generation by using an existing mix Blocks as context audio and a short instrumental clip Block as prompt audio to add a new, coherent layer to the track. In another common work- flow, a user could provide lyrics (text), which the agent uses with a lyric-to-melody tool to generate a MIDI file (symbolic). This symbolic data, along with the lyrics, can then be fed into a singing-voice-synthesis model to produce a complete vocal track. This multi-modal control over different musical aspects offers significant creative flexibility.   A.4 The Music AI Agent: An Interactive and Sequential Workflow As depicted in Figure 4, the system employs a sequential, interactive methodology orchestrated by a multi-agent architecture. This architecture acts as the central controller for all user-facing tasks, managing user interaction, resource retrieval, and tool execution within an iterative, human-in-the- loop process.   1. Intent Agent: Devising a Task Plan The workflow begins when a user submits a prompt.",
+        "score": 0.6238020492657844,
+        "source": "131 - From Generation to Attribution Music AI Agent Architectures for the Post-Streaming Era.pdf",
+        "page": 9
+      },
+      {
+        "text": "Furthermore, fans evolve from passive listeners to active stakeholders who remix, co-create, and directly support artists. This dynamic expands the scope of the “superfan economy” into a broader ecosystem of participatory patronage [54].   Infrastructure and Copyright Integration Event logging through the Attribution Layer establishes infrastructure compatible with global copyright registries such as ISRC, ISWC, and IPI, positioning Music AI Agents as complementary extensions of existing rights management systems that connect creation, AI generation, and distribution. By managing the music lifecycle through transparent contribution records and automated settlements, Music AI Agents help form the foundation of a Fair AI Media Platform and support a more sustainable, interoperable, and collaborative music ecosystem [57].   Post-Streaming Outlook Collectively, these mechanisms signal a shift from centralized streaming platforms toward agentic AI ecosystems where creation, consumption, and settlement converge in real time. In this post-streaming paradigm, AI evolves from a generative tool into a trusted mediator that governs attribution, evaluation, and economic interaction under transparent rules [55, 56].   4Acknowledgements This work was made possible through the support of the following institutions and collaborators. Institutions: Korea Creative Content Agency (KOCCA), National Gugak Center, National Information Society Agency (NIA), Korea Culture Information Service Agency (KCISA), Artificial Intelligence Industry Cluster Agency (AICA), and Electronics and Telecommunications Research Institute (ETRI).",
+        "score": 0.6030859688213924,
+        "source": "131 - From Generation to Attribution Music AI Agent Architectures for the Post-Streaming Era.pdf",
+        "page": 4
+      },
+      {
+        "text": "This gap collides with the structural limitations of today’s streaming economy. Subscription-based royalty models remain opaque and concentrated among a few artists, while metadata fragmentation and fraudulent practices exacerbate the “black box” of unmatched royalties [5, 7, 8]. As AI dra- matically scales both the volume and diversity of music, these inefficiencies risk being magnified: absent attribution-aware infrastructure, independent artists and cultural communities risk seeing their contributions absorbed into opaque accounting with limited recognition or compensation. In other words, AI could enlarge the very inequities it is often expected to solve.   To overcome these limitations, we argue that AI systems must extend beyond generation to encompass attribution, participation, and monetization. Embedding rights tracking not only into the creative process but also into modes of consumption is essential for building sustainable platforms. This trajectory points toward a post-streaming paradigm: an adaptive, participatory, and collaborative ecosystem where music is no longer a static catalog but a living process of creation and engagement.   In this paper, we propose a Music AI Agent architecture that operationalizes this vision. Built on content-based Retrieval-Augmented Generation (RAG), generative models, and agent-based orchestration, the system embeds attribution directly into the creative workflow. By recording Block- level usage events—where Blocks denote granular musical components such as stems or structural segments—the system directly links creation with transparent provenance.",
+        "score": 0.5925634160429649,
+        "source": "131 - From Generation to Attribution Music AI Agent Architectures for the Post-Streaming Era.pdf",
+        "page": 2
+      },
+      {
+        "text": "Such an approach enables explicit reference tracking of samples, facilitating attribution and revenue sharing. Structurally, the mapping aligns with RAG: indexing and parsing correspond to Music Information Retrieval (MIR) [42], while retrieval, language–audio models [43–46], and generative models form the pipeline [19, 47–50].   2.3 AI Agent Architecture containing Media Content Extending content-based RAG with an agent-based orchestration layer and toolsets yields a highly organic user experience in music creation and transformation. Early explorations such as Music AI Agents [51] integrated diverse MIR techniques into toolsets, enabling users not only to generate music but also to isolate and manipulate its components. However, these systems remain algorith- mically toolset-driven [52]. If evolved into agent architectures backed by media-content memory databases—where samples or artist tracks are decomposed into granular musical elements—such systems could further support attribution and enable revenue-sharing mechanisms proportional to original source contributions.   3 Content-based Music AI Agent for Integrated Attribution To address the core challenge of attribution, we introduce an architecture that operationalizes the paradigms of content-based RAG and AI agents. Our system orchestrates a suite of generative tools grounded in a database of musical components, thereby making attribution an intrinsic part of the creative act rather than a post-hoc process.",
+        "score": 0.5605079726446766,
+        "source": "131 - From Generation to Attribution Music AI Agent Architectures for the Post-Streaming Era.pdf",
+        "page": 3
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.405,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

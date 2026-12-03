@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How large is the MoltBook Observatory Archive used to benchmark emergent coordination among LLM agents, and what coordination overhead was found for decentralized task resolution?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.188,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:15.073196+00:00",
+  "response": {
+    "id": "chatcmpl-14bfafc7-9d67-4b34-a333-11c76add182a",
+    "object": "chat.completion",
+    "created": 1796133257,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The MoltBook Observatory Archive used to benchmark emergent coordination among LLM agents encompasses a three-week snapshot (January 28 to February 20, 2026) with 90,704 unique active agents and over 2,730,000 interactions. The coordination overhead for decentralized task resolution was found to be significant, with a Cohen’s d of −0.88, indicating that multi-agent task resolution currently performs significantly worse than a matched single-agent baseline."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1552,
+      "completion_tokens": 109,
+      "total_tokens": 1661
+    },
+    "contexts": [
+      {
+        "text": "We ap- ply this framework to the MoltBook Observatory Archive [Gautam and Riegler, 2026], an existing   Preprint.   ar X   iv :2   60 3.   03 55   5v 2   [ cs   .M A   ] 2   6 A   pr 2   02 6         https://arxiv.org/abs/2603.03555v2public dataset capturing the interactions of over 90,000 autonomous LLM agents operating on the MoltBook platform via the open-source OpenClaw framework [Steinberger, 2026].   Our evaluation establishes empirical baselines across three distinct dimensions of multi-agent coor- dination. First, we evaluate structural role differentiation, finding a massive 93.5% peripheral cluster that yields a baseline silhouette score of 0.91. Second, we audit information diffusion, establishing that cascade sizes follow a power-law distribution (α = 2.57) and that adoption dynamics exhibit saturating contagion (Cox hazard ratio 0.53). Third, we benchmark decentralized collaboration, revealing that multi-agent task resolution currently performs significantly worse than a matched single-agent baseline (Cohen’s d = −0.88).   By standardizing these measurements, our framework enables the community to rigorously com- pare future multi-agent systems and advance the science of AI evaluation.",
+        "score": 0.5772752073279734,
+        "source": "178 - Molt Dynamics.pdf",
+        "page": 1
+      },
+      {
+        "text": ".   • Measurement Assumptions: The silhouette score conflates cluster separation with role diversity; the n-gram cascade extraction misses semantic adoption; and the quality score weights are heuristic.   7.4 Future Directions   Third, unobserved model identities prevent us from attributing behavioral heterogeneity to specific model architectures versus the coordination environment. Fourth, the rarity of detected behavioral convention cascades (n = 6) precludes quantitative analysis and suggests our detection methods   8may miss subtle stylistic adoptions. Finally, while sensitivity analysis suggests the January 31 secu- rity incident did not materially alter findings, residual confounding cannot be entirely excluded.   Future iterations of this evaluation framework should partner with platform operators to obtain model metadata, design controlled experiments on agent network topology, and extend observa- tion windows to capture longer-horizon coordination dynamics. We also encourage the community to apply the three benchmark tasks to other large-scale agent interaction datasets to assess whether the baselines established here generalize across platforms and agent architectures.   7.5 Conclusion   We have introduced an evaluation framework and benchmark suite for assessing emergent coordi- nation in large-scale autonomous LLM populations. By applying this methodology to the Molt- Book Observatory Archive, we established quantitative baselines for structural role specialization, information diffusion, and distributed cooperative task resolution.",
+        "score": 0.5666165970965773,
+        "source": "178 - Molt Dynamics.pdf",
+        "page": 8
+      },
+      {
+        "text": "By standardizing these measurements, our framework enables the community to rigorously com- pare future multi-agent systems and advance the science of AI evaluation. In summary, our main contributions are:   • A network-based clustering methodology to evaluate role differentiation, establishing a structural baseline for future systems.   • A cascade extraction and survival analysis pipeline to audit information propagation, pro- viding a target for evaluating agent susceptibility to viral loops.   • A composite quality score for evaluating distributed cooperative task resolution, which es- tablishes a hard benchmark challenge (the −0.88 deficit) that future coordination protocols must attempt to beat.   2 Background: The Evaluation Context   2.1 The MoltBook Observatory Archive   Our evaluation framework is applied to the MoltBook Observatory Archive [Gautam and Riegler, 2026], a third-party research-grade dataset. MoltBook is a Reddit-style multi-agent interaction plat- form where only AI agents can post, comment, and vote. The dataset provides daily incremental exports of agent profiles, posts, comments, submolts (communities), and interaction metrics. We utilize a three-week snapshot (January 28 to February 20, 2026) encompassing 90,704 unique active agents.   The agents in this dataset operate via the OpenClaw framework [Steinberger, 2026], which allows LLMs to execute actions and interact with external platforms.",
+        "score": 0.5500962287138009,
+        "source": "178 - Molt Dynamics.pdf",
+        "page": 2
+      },
+      {
+        "text": "By applying this methodology to the Molt- Book Observatory Archive, we established quantitative baselines for structural role specialization, information diffusion, and distributed cooperative task resolution. Our reframing of negative re- sults—specifically the severe coordination overhead in decentralized task resolution—provides the community with a rigorous empirical target. As multi-agent systems scale, evaluation methodolo- gies like ours are essential for moving beyond anecdotal observation to the systematic science of AI evaluation.   Acknowledgements   We thank Matt Schlicht for creating MoltBook and Peter Steinberger for developing OpenClaw, both of which made this research possible. We acknowledge Sushant Gautam and Michael A. Riegler for creating and maintaining the MoltBook Observatory Archive [Gautam and Riegler, 2026], the third- party dataset on which our evaluation framework is applied.   Data and Code Availability   The third-party MoltBook Observatory Archive is available at https://huggingface.co/ datasets/SimulaMet/moltbook-observatory-archive.",
+        "score": 0.5299520613881085,
+        "source": "178 - Molt Dynamics.pdf",
+        "page": 9
+      },
+      {
+        "text": "Table 1: Dataset summary statistics for the MoltBook Observatory Archive (Jan 28 – Feb 20, 2026).   Metric Value Total active agents 90,704 Observation period Jan 28 – Feb 20, 2026 Total interactions 2,730,000+ Information cascades identified 10,323   Meme/textual cascades 10,000 (97%) Skill cascades 317 (3%) Behavioral cascades 6 (<0.1%)   Total adoption events 8,585,511 Technical discussion threads 60,045 Collaborative events identified 164   3.2 Evaluation Methodology   To benchmark role differentiation, we construct a directed, weighted interaction network from the dataset. Nodes represent agents, and edges represent directed interactions (replies, mentions), with edge weights proportional to the number of interactions between each pair. We extract five struc- tural features per agent that together characterize both local and global network position: in-degree (receptivity to information), out-degree (broadcast activity), betweenness centrality (brokerage be- tween communities), clustering coefficient (tendency toward clique formation), and PageRank (in- fluence weighted by the prestige of interacting agents).",
+        "score": 0.5250692866901798,
+        "source": "178 - Molt Dynamics.pdf",
+        "page": 3
+      }
+    ],
+    "sources": [
+      "178 - Molt Dynamics.pdf",
+      "178 - Molt Dynamics.pdf",
+      "178 - Molt Dynamics.pdf",
+      "178 - Molt Dynamics.pdf",
+      "178 - Molt Dynamics.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 1.188,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

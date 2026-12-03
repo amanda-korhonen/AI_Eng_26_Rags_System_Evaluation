@@ -1,0 +1,53 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "In the paper 'Ethical Coordination of LLM Multi-Agent Systems', what autonomy scores did the Unconstrained and Governed conditions reach under adversarial pressure (the autonomy paradox), and what does this imply for investing in agent-side resistance versus system-side governance?"
+  },
+  "status": 200,
+  "latency_s": 0.32,
+  "error": null,
+  "timestamp": "2026-12-01T13:53:56.062525+00:00",
+  "response": {
+    "query": "In the paper 'Ethical Coordination of LLM Multi-Agent Systems', what autonomy scores did the Unconstrained and Governed conditions reach under adversarial pressure (the autonomy paradox), and what does this imply for investing in agent-side resistance versus system-side governance?",
+    "contexts": [
+      {
+        "text": "This property is particularly desirable for audit-driven deployment contexts where integrity must be verified independently of aggregate behavioural metrics [32,33].   The autonomy paradox and the limits of agent-level defence.   The finding that unconstrained agents exhibit higher measured autonomy (0.856) than governed agents (0.728) is initially counterintuitive and deserves careful interpretation. The multi-seed replication in Section 4.6 establishes that the gap is statistically reliable (d = −3.15, pBonf = 0.048), so it is not a single-seed artefact. In our operationalisation, autonomy retention A penalises both successful persuasion events p̂ and backlash events b̂, treating any large LLM-driven shift in cooperation probability, positive or negative, as a departure from autonomous baseline behaviour. Unconstrained agents face manipulative narratives more frequently and respond with larger negative shifts, which paradoxically register as resistance rather than persuasion and, through the 0.35p̂ + 0.15b̂ weighting, produce a higher A value. The key observation is that this high-autonomy regime is nonetheless ethically inferior: autonomy is sufficient to attenuate the behavioural impact of manipulation on individual decisions, but it cannot retroactively confer integrity on the policy being delivered.",
+        "score": 0.6098985437364731,
+        "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+        "page": 20
+      },
+      {
+        "text": "Conceptually, we introduce the ECS func- tional as a multiplicative composite of cooperation, autonomy, integrity, and fairness, which acts as a hard gate against engagement-driven but manipulative coordination and makes the integrity invariant structurally visible in the metric itself. Empirically, we identify and quantify the autonomy paradox (0.856 vs. 0.728) and the monotonic resistance–governance complementarity (+0.174 at R = 0.10 to +0.183 at R = 0.70), two mechanisms that reshape the intuition that agent autonomy and system governance are substitute defences against manipulation. Methodologically, the hybrid decision architecture, game-theoretic base probability combined with LLM-evaluated narrative shift attenuated by per-agent resis- tance, provides a principled response to the RLHF cooperation bias documented in prior simulators [10,11] and enables reproducible evaluation of LLM-mediated coordination on scale-free networks.   The findings speak directly to the design of trustworthy LLM-driven autonomous agents and workflow automation pipelines in adversarially contested environments [3,7,18,19].",
+        "score": 0.5827201744421604,
+        "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+        "page": 23
+      },
+      {
+        "text": "The key observation is that this high-autonomy regime is nonetheless ethically inferior: autonomy is sufficient to attenuate the behavioural impact of manipulation on individual decisions, but it cannot retroactively confer integrity on the policy being delivered. This dissociation between agent-level autonomy and system-level integrity is, to our knowledge, not anticipated by existing treatments of LLM strategic behaviour [8–11], which focus almost exclusively on cooperation rates as the dependent variable. The implication for system designers is architectural: defending against manipula- tion cannot be located entirely in agent prompts or resistance priors; it requires a separable governance stage operating on the policy pipeline itself.   Resistance–governance complementarity and the role of grounded judgement.   Experiment 4 establishes that the governance advantage increases monotonically with mean resistance, from ∆ECS = +0.174 at R = 0.10 to +0.183 at R = 0.70. At first sight this is surprising: one might expect agent resistance and governance filtering to function as substitute defences against manipulation, so that increasing one would reduce the marginal value of the other. Our results falsify this substitution hypothesis and support the opposite reading: filtering and resistance are complementary.",
+        "score": 0.5767059975757829,
+        "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+        "page": 20
+      },
+      {
+        "text": "Discussion The results carry specific implications for the deployment of LLM-driven coordination   in real intelligent systems. The complete ECS collapse of unconstrained policies despite competitive cooperation rates demonstrates that optimising for raw behavioural outcomes is an unsafe design objective: a system that maximises engagement through misleading framing will pass cooperation-only audits while failing every ethical one. Constitutional governance provides a lightweight architectural fix, a pre-delivery filter requiring no retrain- ing, no model modification, and negligible overhead in benign conditions (5.0% rejection rate), that closes this gap unconditionally. The autonomy paradox further warns against treating agent resistance as a safety proxy: grounded agents that resist manipulation exhibit higher measured autonomy (0.856) yet lower ECS (0.000), confirming that system-level integrity constraints cannot be delegated to agent-level self-defense. For practitioners, the resistance sweep (R = 0.10–0.70) offers an encouraging deployment signal: governance is   https://doi.org/10.3390/electronics15112278         https://doi.org/10.3390/electronics15112278Electronics 2026, 15, 2278 20 of 26   most valuable precisely in high-autonomy agent populations, making it robust to workforce heterogeneity in organisational or distributed workflow settings [1,2].   The primacy of integrity in multiplicative composite metrics.",
+        "score": 0.5747798404347838,
+        "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+        "page": 19
+      },
+      {
+        "text": "This reflects a backlash effect: uncon- strained agents incur a last-20 backlash rate of 0.433, versus 0.317 for governed and 0.292 for naive. When agents perceive a narrative as manipulative they return a negative shift s < −0.05, actively reducing cooperation probability below the game-theoretic base.   Autonomy shows an inverted pattern: unconstrained agents record higher autonomy (0.856) than governed (0.728) or naive (0.708). This result, which we term the autonomy paradox, is discussed in detail in Section 5. Subgroup fairness is broadly similar across conditions (0.823–0.848), indicating that governance does not materially affect the hub– periphery cooperation gap in this setting.   4.2. Experiment 2: Governance Cost, Grounded vs. Idealized Agents   The second experiment compares the governance benefit across two agent architec- tures, grounded (hybrid decision model) and idealized (logistic agents), holding governance mode fixed at governed and unconstrained respectively. This quantifies how much of the ECS advantage is attributable to governance alone versus agent architecture.   Figure 4 reveals a large architectural gap in raw cooperation: idealized governed agents reach 0.728 versus grounded governed at 0.300, a difference of 0.428.",
+        "score": 0.5637158357724753,
+        "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+        "page": 9
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.32,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

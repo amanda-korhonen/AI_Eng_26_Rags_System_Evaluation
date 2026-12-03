@@ -1,0 +1,53 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "What does PARASURAMAN talk about regrading decision automation?"
+  },
+  "status": 200,
+  "latency_s": 0.349,
+  "error": null,
+  "timestamp": "2026-12-01T13:53:50.169388+00:00",
+  "response": {
+    "query": "What does PARASURAMAN talk about regrading decision automation?",
+    "contexts": [
+      {
+        "text": "Amsterdam, The Netherlands, 1997.   [81] A. Degani, M. Shafto, and A. Kirlik, “Models in human-machine sys- tems: Constructs, representation, and classification,”Int. J. Aviation Psy- chology, vol. 9, pp. 125–138, 1999.   [82] R. Parasuraman, “Designing automation for human use: Empirical studies and quantitative models,” Ergonomics, to be published.   [83] D. A. Norman,The Invisible Computer, 1998.   Raja Parasuraman received the B.Sc. degree (first class honors) in electrical engineering from Imperial College, University of London, U.K. in 1972, and the M.Sc. and Ph.D. degrees in applied psychology from the University of Aston, Birmingham, U.K in 1973 and 1976, respectively.   From 1978 to 1982, he was a Research Fellow at the University of California, Los Angeles. In 1982, he joined the Catholic University of America, Washington, D.C. as Associate Professor and was promoted to Full Professor in 1986. He is currently   Director of the Cognitive Science Laboratory and also holds a visiting appointment at the Laboratory of Brain and Cognition at the National Institute of Mental Health, Bethesda, MD.",
+        "score": 0.49338399896625074,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 11
+      },
+      {
+        "text": "In a study of decision aiding, both forms of automation benefited performance equally when the automa- tion was perfectly reliable [62]. When the automation was un- reliable, however, performance suffered much more when un- reliable recommendations were given by decision automation than when only incorrect status information was provided by information automation. This study, however, is the only one to date that has directly compared the effects of automation unre- liability at different stages of automation. The issue of whether automation unreliability has similar negative effects for all four stages of automation in our model needs further examination.   4) Skill degradation: Third, if the decision-making function is consistently performed by automation, there will come a time   when the human operator will not be as skilled in performing that function. There is a large body of research in cognitive psychology documenting that forgetting and skill decay occur with disuse [63]. Degradation of cognitive skills may be partic- ularly important following automation failure. A recent simula- tion study of human control of a telerobotic arm used for move- ment of hazardous materials found that following automation malfunction, performance was superior with an intermediate level of decision automation compared to higher levels [53].   These potential costs—reduced situation awareness, com- placency, and skill degradation—collectively demonstrate that high-level automation can lead to operators exhibiting “out-of-the-loop” unfamiliarity [47].",
+        "score": 0.4631779767656994,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 6
+      },
+      {
+        "text": "The examples in anesthesi- ology, air defense, and the stock market with which we began this paper qualify as involving high-cost decisions. System de- signers can certainlyconsiderimplementing decision automa- tion above low to moderate levels for such systems, e.g., at levels at or above level 6 in Table I, in which computer sys- tems are given autonomy over decision making. This would be appropriate if the human operator is not required to intervene or manage the system in the event of automation failure. In fact, in this case even full automation (Level 10) could be justified3 . However, if the human operator is ever expected under abnormal circumstances to take over control, then our analysis suggests that high levels of decision automation may not be suitable be- cause of the documented human performance costs associated with such automation. The burden of proof should then be on the designer to show that their design will not lead to the prob- lems of loss of situation awareness, complacency, and skill loss that we have discussed.   3Full automation requires highly reliable error handling capabilities and the ability to deal effectively and quickly with a potentially large number of anoma- lous situations. In addition to requiring the technical capability to deal with all types of known errors, full automation without human monitoring also assumes the ability to handle unforeseen faults and events. This requirement currently strains the ability of most intelligent fault-management systems.",
+        "score": 0.4616321917679688,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 7
+      },
+      {
+        "text": "At level 4, the computer suggests one decision alternative, but the human   1In principle, our approach does not exclude the possibility of full automation, without any human operator involvement. This might suggest that our model is not needed if total automation is technically feasible. As we discuss later, how- ever, full automation does not necessarily eliminate a human role in automated systems [8].   TABLE I LEVELS OF AUTOMATION OF DECISION   AND ACTION SELECTION   Fig. 1. Simple four-stage model of human information processing.   retains authority for executing that alternative or choosing an- other one. At a higher level 6, the system gives the human only a limited time for a veto before carrying out the decision choice.   Automated systems can operate at specific levels within this continuum. For example, a conflict detection and resolution system that notifies an air traffic controller of a conflict in the flight paths of two aircraft and suggests a resolution would qualify as level 4 automation. Under level 6 or higher, the system would automatically execute its own resolution advisory, unless the controller intervened.   In the proposed model we extend Table I to cover automa- tion of different types of functions in a human-machine system. The scale in Table I refers mainly to automation of decision and action selection, oroutputfunctions of a system.",
+        "score": 0.4566229313698882,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 2
+      },
+      {
+        "text": "This requirement currently strains the ability of most intelligent fault-management systems.   Authorized licensed use limited to: Oulu University. Downloaded on October 15,2026 at 14:02:14 UTC from IEEE Xplore. Restrictions apply.PARASURAMAN et al.: TYPES AND LEVELS OF HUMAN INTERACTION WITH AUTOMATION 293   A system designer may object to the recommendation that decision automation should not exceed a moderate level for high-risk situations on the grounds that if information automa- tion can be made highly reliable, then decision automation can also be, so why not implement high-level automation for this function too? The answer is that although decision-aiding systems can be engineered to be highly reliable for many known conditions, the “noisiness” of the real world, with unplanned variations in operating conditions, unexpected or erratic behavior of other system components or human operators, system malfunctions, etc., as well as the inherent unreliability of predicting the future, will mean that there will always be a set of conditions under which the automation will reach an incorrect decision. If under such conditions of system failure the human operator is required to intervene and salvage the situation, the problem of out-the-loop unfamiliarity may prevent the operator from intervening successfully or in a timely manner [8], [47], [55].   Finally, the inter-dependence of the decision automation and action automation dimensions for high-risk functions should be noted.",
+        "score": 0.45456046950070467,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 7
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.349,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

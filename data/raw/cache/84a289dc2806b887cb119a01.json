@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How does Hedgs g help compare differnt studies?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.199,
+  "error": null,
+  "timestamp": "2026-12-01T13:53:47.016735+00:00",
+  "response": {
+    "id": "chatcmpl-b4e24da8-7292-4002-8f00-a2945ec5b53b",
+    "object": "chat.completion",
+    "created": 1796133228,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "Hedges' g helps compare different studies by providing a unitless standardized effect size that allows for the comparison of human-AI performance across different metrics. It corrects for upward bias in the raw standardized mean difference (Cohen’s d) and enables the comparison of effect sizes from studies with different outcome variables and samples of people. This makes the results of different studies more comparable and allows for a meta-analysis to be conducted."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1631,
+      "completion_tokens": 87,
+      "total_tokens": 1718
+    },
+    "contexts": [
+      {
+        "text": "Note that we defined experiments on the basis of samples of different sets of participants.   Data analysis Calculation of effect size. We computed Hedges’ g to measure the effect of combining human intelligence and AI on task performance61. For strong synergy, Hedges’ g represents the standardized mean dif- ference between the performance of the human–AI system and that of the baseline, which can be the human alone or AI alone, whichever performs better on average. For human augmentation, Hedges’ g rep- resents the standardized mean difference between the performance of the human–AI system and the baseline of the human alone.   We chose Hedges’ g as our measure of effect size because it is unit- less, so it allows us to compare human–AI performance across different metrics, and it corrects for upward bias in the raw standardized mean difference (Cohen’s d)61. See Supplementary Information section 1.4 for more details about this calculation.   Meta-analytic model. The experiments from the papers we analysed varied considerably. For example, they evaluated different tasks, recruited participants from different backgrounds and employed different experimental designs. Since we expected substantial between-experiment heterogeneity in the true effect sizes, for our analysis we used a random-effects model that accounts for variance in effect sizes that comes from both sampling error and ‘true’ variability across experiments62.",
+        "score": 0.5229545476152292,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 7
+      },
+      {
+        "text": "By computing Hedges’ g, a unitless standardized effect size, we can describe important relations among these experiments in ways that make them comparable across different study designs with differ- ent outcome variables36. The studies in our dataset, though, come from different samples of people—some look at doctors37–39, others at crowdworkers4,6,34 and still others at students13,40,41—and this vari- ation can limit the comparability of the effect sizes to a degree36. The measurement error can also vary across experiments. For example, some studies estimate overall accuracy on the basis of the evaluation of as many as 500 distinct images25, whereas others estimate it on the basis of the evaluation of as few as 15 distinct ones42. As is typical for meta-analyses43, in our three-level model, we weighted effect sizes as a function of their variance across participants, so we did not account for this other source of variation in measurement.   Third, although we did not find evidence of publication biases, it remains possible that they exist, which would impact our literature base and, by extension, our meta-analytic results. However, we expect that if there were a publication bias operating here, it would be a bias to publish studies that showed significant gains from combining humans and AI. And since our overall results showed the opposite, it seems unlikely that they are a result of publication bias.",
+        "score": 0.4794494389825069,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 5
+      },
+      {
+        "text": "COMPARISON ACROSS EXPERIMENT DATABASES   Most studies have used relatively straightforward prompts, typically the demographics of a participant, the text of the question and answer choices, and a request for well- formatted output for automated analysis. The outputs are compared against the individual participant’s response, the response of a demographic or experimental group, or the average response in the human study. The largest test of this method, Hewitt et al. (2024), used this method to sim- ulate preregistered experiments with a U.S.-representative panel conducted through the Time-Sharing Experiments in the Social Sciences (TESS) program.1 GPT-4 predic- tions correlated strongly with the treatment effect averaged across the entire sample (r = 0.85) with a similarly high correlation in a database of unpublished studies that could not be in the LLM training data. Results remained limited in many ways, such as low correlations with field experi- ments and with demographic interaction effects (e.g., gen- der, ethnicity). Nevertheless, GPT-4 was able to match or surpass the accuracy of human forecasts.   A.2.2. FINE-TUNING AN LLM ON HUMAN DATA   Recent work has developed more sophisticated methods that may better reflect the capabilities of modern LLMs.",
+        "score": 0.43624609465053255,
+        "source": "070 - LLM Social Simulations Are a Promising Research Method.pdf",
+        "page": 28
+      },
+      {
+        "text": "Proc. Natl Acad. Sci. USA 119, e2110013119 (2022).   58. Tejeda, H., Kumar, A., Smyth, P. & Steyvers, M. AI-assisted decision-making: a cognitive modeling approach to infer latent reliance strategies. Comput. Brain Behav. 5, 491–508 (2022).   59. Higgins, J. P. T., Li, T. & Deeks, J. J. Choosing effect measures and computing estimates of effect. In Cochrane Handbook for Systematic Reviews of Interventions version 6.5 (eds Higgins, J.P. T. et al.) Ch. 6 (Cochrane, 2024).   60. Rohatgi, A. WebPlotDigitizer v.4.5 https://automeris.io/ WebPlotDigitizer (Automeris, 2020).   61. Hedges, L. V. Distribution theory for Glass’s estimator of effect size and related estimators. J. Educ. Stat. 6, 107–128 (1981).   62. Hedges, L. V. & Olkin, I. Statistical Methods for Meta-analysis (Academic Press, 2014).   63. Van den Noortgate, W., López-López, J.",
+        "score": 0.41830244745044987,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 10
+      },
+      {
+        "text": "Study Model, interface Decisions Requests Saved drafts Final   Main Gemini, report tool 1 0 0 OWN Main Grok, report tool 3 2 0 OWN Reasoning follow-up GPT (high), report tool 31 30 0 OWN Harness comparison Grok, H-D 5 3 1 OWN   The H-D report is submitted unchanged and no delegation is used. These selected cases do not establish equal content, quality, or cost.   F ADDITIONAL RESULTS AND STATISTICAL DETAILS   This appendix preserves the earlier analyzed subsets and states the aggregation rules behind the estimates in Sections 5.1–5.5 and reports completed analyses that the main text only summarizes. Every number is a frozen study output or a zero-call recomputation reconciled against one (source named in a comment above each table); each study keeps its own sample, and no new test, interval, or metric is introduced. The initial randomized study reads a numeric field mechanically; all later directional labels are AI-evaluator readings, not human judgments (the targeted human audit is in   50Re-entry and an Unresolved Gap in the Requestsñ   Main study, task 29 (Creative: a healthy fast-food business), DeepSeek, arm P, 14 requests before the only draft.",
+        "score": 0.4146252663260211,
+        "source": "095 - What Happens During Autonomous Deep Research After the User Steps Away.pdf",
+        "page": 50
+      }
+    ],
+    "sources": [
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "070 - LLM Social Simulations Are a Promising Research Method.pdf",
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "095 - What Happens During Autonomous Deep Research After the User Steps Away.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 1.199,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

@@ -1,0 +1,53 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "The ReAct paper attributes its gains to interleaving reasoning traces with actions. What does the later study 'On the Brittle Foundations of ReAct Prompting' find about this claim?"
+  },
+  "status": 200,
+  "latency_s": 0.336,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:17.787305+00:00",
+  "response": {
+    "query": "The ReAct paper attributes its gains to interleaving reasoning traces with actions. What does the later study 'On the Brittle Foundations of ReAct Prompting' find about this claim?",
+    "contexts": [
+      {
+        "text": "<QUERY> Here is the task. You are in the middle of the room ... Your task is to put some soapbottle in toilet.   ReAct   Interleaved Think tag Reasoning Trace / Guidance Example Task / Query Task   Figure 1: An example of ReAct in AlfWorld. We highlight the main components of ReAct, i.e., Interleaved reasoning and acting, the reasoning trace / plan guidance and the example and query task.   Given the seemingly wide spread adoption of ReAct methodology, the brittleness we witnessed calls for a systematic study of the factors contributing to the performance of ReAct-based LLM Agents. Based on the claims of [Yao et al., 2022], we isolate three possible reasons for the claimed performance of ReAct framework: 1) the utility of interleaving reasoning trace during action execution, 2) the utility of providing plan guidance, and, 3) the significance of example prompt provided to the the LLM. However, the brittleness of ReAct becomes apparent when considering the variability in prompt designs. Depending on the domain and task, prompt designers may provide abstract guidance, task-specific instructions within the same domain, analogical examples, or global reasoning traces. ReAct’s inability to robustly adapt to such variations underscores its limitations in handling diverse input prompts, thereby necessitating a closer examination of its design and implementation.",
+        "score": 0.6457288781116124,
+        "source": "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+        "page": 2
+      },
+      {
+        "text": "of improvement in performance. This motivates our work in investigating the components of ReAct with respect to sequential decision-making problems and analyzing the role each component plays.   4 Brittleness of ReAct based Agentic LLMs We examine the claims of ReAct to understand the performance of ReAct-based LLM agents. It is crucial to assess whether ReAct’s fundamental assertions hold, particularly in sequential decision making. As outlined in Section 2, ReAct comprises three main components: interleaving the think tag with actions, plan guidance after the think tag, and the selection of exemplar problems for LLM prompts. We perform a sensitvity analysis by proposing alternatives along these three dimensions. The subsequent sections explore the design of exemplar prompt variations to investigate our research questions concerning the claims of ReAct. Each variation modifies the base ReAct exemplar prompts.   4.1 RQ1 : Interleaving thinking with acting Does the agent performance depend on interleaving reasoning trace with action execution?   To answer this research question, we propose collating the guidance information contained within the multiple think tags present in the examples of the input prompt into a single think tag appended after the example problem is specified.",
+        "score": 0.610859549916235,
+        "source": "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+        "page": 4
+      },
+      {
+        "text": "Each in-context example is a human trajectory of actions, thoughts, and environment observations to solve a task instance (see Appendix C). For the tasks where reasoning is of primary importance (Figure 1(1)), we alternate the generation of thoughts and actions so that the task-solving trajectory consists of multiple thought-action-observation steps. In contrast, for decision making tasks that potentially involve a large number of actions (Figure 1(2)), thoughts only need to   1We show some GPT-3 (Brown et al., 2020) results in Appendix A.1, which outperforms PaLM-540B.   3Published as a conference paper at ICLR 2023   appear sparsely in the most relevant positions of a trajectory, so we let the language model decide the asynchronous occurrence of thoughts and actions for itself.   Since decision making and reasoning capabilities are integrated into a large language model, ReAct enjoys several unique features: A) Intuitive and easy to design: Designing ReAct prompts is straightforward as human annotators just type down their thoughts in language on top of their actions taken. No ad-hoc format choice, thought design, or example selection is used in this paper. We detail prompt design for each task in Sections 3 and 4.",
+        "score": 0.5729322779339735,
+        "source": "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 3
+      },
+      {
+        "text": "Each in-context example is a human trajectory of actions, thoughts, and environment observations to solve a task instance (see Appendix C). For the tasks where reasoning is of primary importance (Figure 1(1)), we alternate the generation of thoughts and actions so that the task-solving trajectory consists of multiple thought-action-observation steps. In contrast, for decision making tasks that potentially involve a large number of actions (Figure 1(2)), thoughts only need to   1We show some GPT-3 (Brown et al., 2020) results in Appendix A.1, which outperforms PaLM-540B.   3Published as a conference paper at ICLR 2023   appear sparsely in the most relevant positions of a trajectory, so we let the language model decide the asynchronous occurrence of thoughts and actions for itself.   Since decision making and reasoning capabilities are integrated into a large language model, ReAct enjoys several unique features: A) Intuitive and easy to design: Designing ReAct prompts is straightforward as human annotators just type down their thoughts in language on top of their actions taken. No ad-hoc format choice, thought design, or example selection is used in this paper. We detail prompt design for each task in Sections 3 and 4.",
+        "score": 0.5729322779339735,
+        "source": "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 3
+      },
+      {
+        "text": "At time step t, an agent receives an observation ot ∈ O from the environment and takes an action at ∈ A following some policy π(at|ct), where ct = (o1, a1, · · · , ot−1, at−1, ot) is the context to the agent. Learning a policy is challenging when the mapping ct 7→ at is highly implicit and requires extensive computation. For example, the agent shown in Figure 1(1c) is unable to generate the correct final action (Act 4) to finish the QA task as it requires complex reasoning over the trajectory context (Question, Act 1-3, Obs 1-3). Similarly, the agent shown in Figure 1(2a) fails to comprehend from the context that sinkbasin 1 does not contain peppershaker 1, thus keep producing hallucinating actions.   The idea of ReAct is simple: we augment the agent’s action space to Â = A ∪ L, where L is the space of language. An action ât ∈ L in the language space, which we will refer to as a thought or a reasoning trace, does not affect the external environment, thus leading to no observation feedback. Instead, a thought ât aims to compose useful information by reasoning over the current context ct, and update the context ct+1 = (ct, ât) to support future reasoning or acting.",
+        "score": 0.5712726395833961,
+        "source": "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+        "page": 3
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.336,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

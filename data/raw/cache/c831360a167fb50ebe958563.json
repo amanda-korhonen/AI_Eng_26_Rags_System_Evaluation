@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How could an aircraft's flight management system (FMS) be involved in a process that allows for error-trapping during automated decision execution?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.235,
+  "error": null,
+  "timestamp": "2026-12-01T13:53:50.519255+00:00",
+  "response": {
+    "id": "chatcmpl-a377cc6f-58cf-4a77-957a-03e6272c7019",
+    "object": "chat.completion",
+    "created": 1796133232,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The context describes a scenario where an aircraft's flight management system (FMS) could be involved in a process that allows for error-trapping during automated decision execution. Specifically, if the consequences of an incorrect or inappropriate decision are significant, it would be prudent to require that the action automation level be sufficiently low so that the (automated) decision choice is executed by the pilot. This means that the pilot would actively press a button that \"loads\" the proposed flight plan into the FMS, providing a \"last chance opportunity\" to trap errors. This process ensures that the pilot reviews the decision choice and forces a conscious overt action, which acts as an error-trapping mechanism that can guard against mindless acquiescence in computer-generated solutions that are not contextually appropriate."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1617,
+      "completion_tokens": 157,
+      "total_tokens": 1774
+    },
+    "contexts": [
+      {
+        "text": "Finally, the inter-dependence of the decision automation and action automation dimensions for high-risk functions should be noted. A system could be designed to have high-level deci- sion automation, in which decision choices are selected without human involvement or veto power. For example, currently an air traffic controller issues a verbal clearance to a pilot, who ac- knowledges and then executes a flight maneuver consistent with the clearance. With the development of two-way electronic data link communications between aircraft and ATC, however, the clearance (which itself may be a computer choice) could be up- linked and loaded in the aircraft’s flight management system (FMS) automatically. The aircraft could then carry out the ma- neuver, without pilot intervention. If the consequences of an incorrect or inappropriate decision are great, however, then it would be prudent to require that the action automation level be sufficiently low so that the (automated) decision choice is exe- cuted by the pilot (i.e., by actively pressing a button that “loads” the proposed flight plan into the FMS). Giving the pilot the op- portunity to review the decision choice and forcing a conscious overt action, provides an “error-trapping” mechanism that can guard against mindless acquiescence in computer-generated so- lutions that are not contextually appropriate. Note that we are not implying that some degree of human action isalwaysneeded for the purposes of error trapping.",
+        "score": 0.5991105410244562,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 8
+      },
+      {
+        "text": "Note that we are not implying that some degree of human action isalwaysneeded for the purposes of error trapping. The need only arises at the last action implementation stage if the previous decision selection stage has been highly automated. In this situation having some human involvement at the action stage provides a “last chance opportunity” to trap errors.   Recent studies have examined the relative effects of low and high levels of action automation on use of the FMS [30], [31]. Use of a lower level of automation of action selection—in en- tering data-linked flight information into the flight management computer—allowed for more errors of decision making automa- tion to be caught, than a higher level, in which data entry was ac- complished by pressing a single “accept” button. Of course this advantage for error trapping must be balanced against the added workload, and possible error source of less automated (manual) data entry [32]. Certainly cumbersome and clumsy data entry remains a viable candidate for automation. But to reiterate the linkage between decision and action automation, if high au-   tomation is selected for the latter, then designers should resist the temptation for high automation levels of decision making.   C.",
+        "score": 0.5786341512742721,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 8
+      },
+      {
+        "text": "Note that high-level automation of decision selection and ac- tion may also be justified in highly time-critical situations in which there is insufficient time for a human operator to respond and take appropriate action. For example, if certain serious prob- lems are detected in the reactor of a nuclear power plant, control rods are automatically lowered into the core to turn off the re- actor, without any human operator intervention. Bypassing the human operator is justified in this case because the operator cannot reliably respond in time to avoid an accident. As pre- viously discussed, automating the decision to abort or continue the takeoff of an aircraft when an engine malfunction occurs too near in time to the critical V1 speed for appropriate pilot action would represent another qualifying example [37], as would the decision to take control of the aircraft if a fighter aircraft is about to run into the ground [29].   It is also appropriate to consider high-level automation for decisions involving high risk in situations in which human op- erators have time to respond. In this case, the cost of adverse consequences define major evaluative criteria for determining appropriate levels of automation. The examples in anesthesi- ology, air defense, and the stock market with which we began this paper qualify as involving high-cost decisions.",
+        "score": 0.45921109988469644,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 7
+      },
+      {
+        "text": "The examples in anesthesi- ology, air defense, and the stock market with which we began this paper qualify as involving high-cost decisions. System de- signers can certainlyconsiderimplementing decision automa- tion above low to moderate levels for such systems, e.g., at levels at or above level 6 in Table I, in which computer sys- tems are given autonomy over decision making. This would be appropriate if the human operator is not required to intervene or manage the system in the event of automation failure. In fact, in this case even full automation (Level 10) could be justified3 . However, if the human operator is ever expected under abnormal circumstances to take over control, then our analysis suggests that high levels of decision automation may not be suitable be- cause of the documented human performance costs associated with such automation. The burden of proof should then be on the designer to show that their design will not lead to the prob- lems of loss of situation awareness, complacency, and skill loss that we have discussed.   3Full automation requires highly reliable error handling capabilities and the ability to deal effectively and quickly with a potentially large number of anoma- lous situations. In addition to requiring the technical capability to deal with all types of known errors, full automation without human monitoring also assumes the ability to handle unforeseen faults and events. This requirement currently strains the ability of most intelligent fault-management systems.",
+        "score": 0.4545217764791626,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 7
+      },
+      {
+        "text": "At a low level, algorithms can be applied to incoming data to allow for their extrapolation over time, orprediction. For example, predictor displays have been developed for the cockpit that show the projected future course of another aircraft in the neighboring airspace [20], [21]. Trend displays have also been developed for use in process control (e.g., nuclear power plants), in which a model of the process is developed and used to show both the cur- rent and the anticipated future state of the plant [22]. A higher level of automation at this stage involvesintegration, in which several input variables are combined into a single value. One example is to use a display with anemergent perceptual fea- ture such as a polygon against a background of lines [23]. An- other example of information analysis automation in ATC is the converging runway display aid (CRDA), which eliminates the need for the controller to mentally project the approach path of one aircraft onto that of another landing on a converging runway [24]. In both these examples, information integration serves the purpose of augmenting human operator perception and cognition. More complex forms of analysis automation in- clude “information managers” that provide context-dependent summaries of data to the user [45].   C. Decision Automation   The third stage, decision and action selection, involves se- lection from among decision alternatives. Automation of this   Authorized licensed use limited to: Oulu University.",
+        "score": 0.45307727788778024,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 3
+      }
+    ],
+    "sources": [
+      "023 - A model for types and levels of human interaction with automation.pdf",
+      "023 - A model for types and levels of human interaction with automation.pdf",
+      "023 - A model for types and levels of human interaction with automation.pdf",
+      "023 - A model for types and levels of human interaction with automation.pdf",
+      "023 - A model for types and levels of human interaction with automation.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 1.235,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

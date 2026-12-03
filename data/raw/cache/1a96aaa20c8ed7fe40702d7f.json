@@ -1,0 +1,53 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "On hard math benchmarks such as AIME and HARDMath2, how large an accuracy gain does Hermes@1 achieve and how much compute does it save?"
+  },
+  "status": 200,
+  "latency_s": 0.309,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:11.823213+00:00",
+  "response": {
+    "query": "On hard math benchmarks such as AIME and HARDMath2, how large an accuracy gain does Hermes@1 achieve and how much compute does it save?",
+    "contexts": [
+      {
+        "text": "98.6 76.7 85.2 35.1 Hermes@5+Skywork 94.6 43.3 77.4 10.0 97.0 86.7 79.2 31.3 98.2 80.0 84.0 36.5   Math2 (Roggeveen et al., 2025). For brevity, we refer to them as MATH, AIME, CM, and HM2, respectively, throughout the experiments. Each problem has a 15-minute time limit and an 8,192-token budget (prompt + generation). All Hermes accuracy reports are @1, i.e., the reasoning models were given only one attempt per problem. For score- based methods, we evaluate each problem with N generated candidates (CoTs) and report Best-of-N (BoN). BoN accu- racy is computed based on the reasoning trace selected by the reward model from the N candidates. Unless stated otherwise, N is set to 5 reasoning traces, consistent with the configuration adopted in Safe (Liu et al., 2025).   5.2. Performance of Hermes against base LLMs and reward-based generation   Table 1 reports the accuracy of eight baseline inference methods and our proposed Hermes across three reasoning models and four benchmark datasets, with each method evaluated on every combination of model and dataset.",
+        "score": 0.5998313829440927,
+        "source": "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+        "page": 6
+      },
+      {
+        "text": "Datasets and evaluation. We conduct experiments on four widely used math benchmarks: MATH-500 (Lightman et al., 2023), AIME’25 (Competitions & of Problem Solv- ing, 2025), CollegeMath (Tang et al., 2024), and HARD-   5HERMES: Towards Efficient and Verifiable Mathematical Reasoning in LLMs   Table 1. Accuracy (%) of different reasoning models under four inference strategies: zero-shot CoT (@1), majority vote (@5), reward- model selection (Best-of-5), and Hermes (@1). Results are reported on four benchmarks: MATH500 (MATH), AIME’25 (AIME), CollegeMath (CM), and HARDMath2 (HM2). The best and second-best results are bolded and underlined, respectively.   Qwen3-8B OpenAI o3-mini DeepSeek-V3.2   MATH AIME CM HM2 MATH AIME CM HM2 MATH AIME CM HM2   CoT@1 84.8 20.0 69.1 4.3 95.8 63.3 75.2 23.2 95.8 50.0 79.8 25.6 CoT@5+Majority 87.0 16.7 70.3 4.7 96.8 70.0",
+        "score": 0.5799010949022175,
+        "source": "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+        "page": 5
+      },
+      {
+        "text": "Each problem has a 15-minute time limit and an 8,192-token budget (prompt + generation). All Hermes accuracy reports are @1, i.e., the reasoning models were given only one attempt per problem. For score- based methods, we evaluate each problem with N generated candidates (CoTs) and report Best-of-N (BoN). BoN accu- racy is computed based on the reasoning trace selected by the reward model from the N candidates. Unless stated otherwise, N is set to 5 reasoning traces, consistent with the configuration adopted in Safe (Liu et al., 2025).   5.2. Performance of Hermes against base LLMs and reward-based generation   Table 1 reports the accuracy of eight baseline inference methods and our proposed Hermes across three reasoning models and four benchmark datasets, with each method evaluated on every combination of model and dataset. We selected representative reasoning models from three distinct parameter scales: a sub-10B model (Qwen3-8B), a medium- sized model (o3-mini), and a large model (DeepSeek-V3.2), each from a distinct provider. Compared with non–Lean- based methods, Hermes consistently outperforms all base- lines across models and benchmarks, except on the AIME benchmark with Qwen3-8B, where Skywork and ArmoRM achieve comparable performance.",
+        "score": 0.564261634294827,
+        "source": "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+        "page": 6
+      },
+      {
+        "text": "0.5 66.7± 3.0 98.2± 0.4 74.7± 5.4   E. Additional results on benchmark results Complementing Table 1, we report the mean and standard deviation for all inference methods on the MATH500 and AIME’25 datasets, based on five independent runs. We observe that the performance of Hermes is stable, with variance comparable to that of CoT and RM-augmented baselines.   21HERMES: Towards Efficient and Verifiable Mathematical Reasoning in LLMs   F. Hermes Algorithm   Algorithm 1 Hermes Pseudocode   Input: Step st, Memory Database D, Hyperparameters Kf ,Kp, k Output: Tuple (st, status,D)   C ← RETRIEVETOPK(D, st, k) ▷ Retrieve top-k relevant correct steps from database S ← st ∪ C ▷ Augment context with retrieval status← VERIFICATION FAILURE   for i = 1 to Kf do ft ← πf(S) ▷ Translate to Lean if REPL(ft) is True then s̃t ← BackTranslation(ft) if st ≈ s̃t then   break ▷ Exit Formalization Module only when both REPL and Backtranslation are passed end if   end if end for if ft = ∅ then   Return (st, status,D) ▷ Verification failure is returned if no translation passed REPL and",
+        "score": 0.5563659757917426,
+        "source": "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+        "page": 21
+      },
+      {
+        "text": "Across all settings, Hermes reliably improves the reasoning accu- racy of base models while substantially reduc- ing reasoning token usage and computational cost compared to reward-based approaches. On dif- ficult datasets such as AIME and HARDMath2, Hermes@1 achieves up to a 40% accuracy im- provement while using 80% fewer total inference FLOPs. When scaled at test time, Hermes@5 boosts accuracy further by 20%. The implementa- tion and codebase are publicly available at https: //github.com/aziksh-ospanov/HERMES.   1Huawei Foundation Model Department 2Department of Com- puter Science & Engineering, The Chinese University of Hong Kong 3Celia Team. *First Author, aospanov9@cse.cuhk.edu.hk. †Corresponding Author, fengzijinn@gmail.com.   Proceedings of the 43 rd International Conference on Machine Learning, Seoul, South Korea. PMLR 306, 2026. Copyright 2026 by the author(s).   1.",
+        "score": 0.5470077622783192,
+        "source": "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+        "page": 1
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.309,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

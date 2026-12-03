@@ -1,0 +1,53 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "What does the paper 'Graph-of-Agents: Hypergraph Debate for Scaling Multi-Agent Reasoning' in the collection propose?"
+  },
+  "status": 200,
+  "latency_s": 0.319,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:33.141798+00:00",
+  "response": {
+    "query": "What does the paper 'Graph-of-Agents: Hypergraph Debate for Scaling Multi-Agent Reasoning' in the collection propose?",
+    "contexts": [
+      {
+        "text": "Towards a Science of Scaling Agent Systems Yubin Kim1,3,?, Ken Gu1, Chanwoo Park3, Chunjong Park2, Samuel Schmidgall2, A. Ali Heydari1, Yao Yan1, Zhihan Zhang1, Yuchen Zhuang2, Yun Liu1, Mark Malhotra1, Paul Pu Liang3, Hae Won Park3, Yuzhe Yang1, Xuhai Xu1, Yilun Du1, Shwetak Patel1, Tim Althoff1, Daniel McDuff1,? and Xin Liu1,? 1Google Research, 2Google DeepMind, 3Massachusetts Institute of Technology, ?Corresponding Author   Agents, language model-based systems capable of reasoning, planning, and acting are widely adopted in real-world tasks, yet how their performance changes as these systems scale across key dimensions remains underexplored. We introduce quantitative scaling principles for agent systems as a predictive model, capturing how performance varies with coordination, model capability, and measurable system and task factors. Across 260 configurations spanning six agentic benchmarks, five canonical architectures (Single-Agent and four Multi-Agent: Independent, Centralized, Decentralized, Hybrid), and three LLM families, we perform controlled evaluations standardizing tools, prompts, and compute to isolate architectural effects. The resulting model achieves a cross-validated ?2=0.373 across all six benchmarks (?",
+        "score": 0.49785279450668635,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 1
+      },
+      {
+        "text": "Corresponding author(s): ybkim95@mit.edu; dmduff@google.com; xliucs@google.com © 2026 Google. All rights reserved   ar X   iv :2   51 2.   08 29   6v 3   [ cs   .A I]   8 A   pr 2   02 6         https://arxiv.org/abs/2512.08296v3Towards a Science of Scaling Agent Systems   1. Introduction   Agents [1], language model-driven systems that operate through iterative cycles of reasoning, planning, and acting, adapting their behavior based on environmental or tool-generated feedback, have achieved strong performance in diverse applications, from code generation [2, 3], web browsing [4, 5], medical decision-making [6?8], finance [9], sustainability [10], to scientific discovery [11, 12]. As tasks becomemore complex and require long-horizon environmental interaction, multi-agent systems (MAS) have gained attention as a way to support task decomposition, parallel exploration, and verification. At the same time, concurrent works question whether multi-agent coordination outperforms single- agent systems (SAS), leaving the conditions under which MAS provides genuine benefits remain underexplored [13?18].",
+        "score": 0.4952068244802639,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 1
+      },
+      {
+        "text": "Ai safety via debate. arXiv preprint arXiv:1805.00899, 2018.   [618] Jitao Sang, Yuhang Wang, Jing Zhang, Yanxu Zhu, Chao Kong, Junhong Ye, Shuyu Wei, and Jinlin Xiao. Improving weak-to-strong generalization with scalable oversight and ensemble learning. arXiv preprint arXiv:2402.00667, 2024.   [619] Yexiang Liu, Jie Cao, Zekun Li, Ran He, and Tieniu Tan. Breaking mental set to improve reasoning through diverse multi-agent debate. In The Thirteenth International Conference on Learning Representations, 2025.   [620] Yu Cui, Hang Fu, Haibin Zhang, Licheng Wang, and Cong Zuo. Free-mad: Consensus-free multi-agent debate. arXiv preprint arXiv:2509.11035, 2025.   [621] Hao Lang, Fei Huang, and Yongbin Li. Debate helps weak-to-strong generalization. In Proceedings of the AAAI Conference on Artificial Intelligence, volume 39, pages 27410–27418, 2025.",
+        "score": 0.4927176117450478,
+        "source": "102 - A Survey of Vibe Coding with Large Language Models.pdf",
+        "page": 72
+      },
+      {
+        "text": "Each agent thus represents an atomic reasoning behavior participating in task solving.   1For example, mesh-structured multi-agent systems with 50 nodes can require up to 10 hours to develop software comprising only a few hundred lines of code.   2This paper refers to the dynamic organizational structure during real-time reasoning.   2For multi-agent collaboration, following [45], a MAS is naturally formalized as a directed graph G = (V, E), where each node v ∈ V corresponds to an agent a ∈ A, and each directed edge (vi, vj) ∈ E encodes a dependency or information flow, conveying intermediate context from agent ai to agent aj . Typically, this graph presents a single-source, single-sink configuration: the source node represents the input task, while the sink node yields the unified task output (i.e., artifact). This formalism underlies a unified and temporal modeling framework for LLM-based reasoning systems and is analogous to a \"graph-of-thought\" [2] that captures the deep thinking process.   2.1 Dynamic Orchestration   Centralized Puppeteer A challenge in multi-agent reasoning is achieving efficient orchestration as task complexity and agent diversity increase. In previous approaches, each agent autonomously selects collaborators, but this incurs coordination overhead and poor scalability, particularly as agents increase or change [87, 45].",
+        "score": 0.48596802413860185,
+        "source": "074 - Multi-Agent Collaboration via Evolving Orchestration.pdf",
+        "page": 2
+      },
+      {
+        "text": "However, our empirical findings suggest that scaling to larger collectives may face fundamental barriers: the communication overhead we measured grows superlinearly with agent count, and coordination efficiency degrades substantially beyond moderate team sizes. Whether such collectives can exhibit beneficial emergent behaviors, such as spontaneous specialization or hierarchical self-organization, or whether communication bottlenecks dominate remains an open question that parallels phase transitions in complex adaptive systems.   25Towards a Science of Scaling Agent Systems   (ii)While we explore capability heterogeneity by mixing models of different intelligence levels within the same LLM family, all agents share identical base architectures differing only in scale and role prompts. A preliminary investigation of 13 heterogeneous configurations on BrowseComp-Plus (mixing models within and across families) finds no evidence that model mixing bypasses the capability- saturation threshold: centralized heterogeneous configurations underperform their strong-model homogeneous counterparts by a mean of 12.6 percentage points, while decentralized configurations show marginal gains (+2.0 pp) largely attributable to the stronger constituent model (Table 12). Future work should investigate teams combining different model architectures, domain-specialized fine-tuning, or complementary reasoning strategies to understand when epistemic diversity yields robustness rather than coordination noise. Additionally, our heterogeneity experiments (Figure 4) hint that certain models may be better suited for orchestration versus execution roles; systematic study of role-specialized training or selection could enable more principled team composition.",
+        "score": 0.48549039889046747,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 25
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.319,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

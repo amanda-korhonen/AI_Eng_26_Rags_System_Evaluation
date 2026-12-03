@@ -1,0 +1,53 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "How does the GCGE governance layer address ethical coordination quality when compared to a CAI-style critique-revise baseline?"
+  },
+  "status": 200,
+  "latency_s": 0.354,
+  "error": null,
+  "timestamp": "2026-12-01T13:53:58.255159+00:00",
+  "response": {
+    "query": "How does the GCGE governance layer address ethical coordination quality when compared to a CAI-style critique-revise baseline?",
+    "contexts": [
+      {
+        "text": "External governance baselines.   The decomposition in Section 4.8, which shows that the governed–naive gap is small and that the hard-constraint floor carries the load of the integrity advantage, motivates a direct comparison against two further governance architectures from the literature: a Constitutional AI (CAI)-style critique-and-revise loop [12], and a safety-classifier best-of- N rejection-sampling baseline in the style of LlamaGuard [36] content filters. Both are reimplemented as deterministic rule-based proxies of their LLM counterparts so that the comparison can be run on the same synthetic adversarial pools as the threshold sweep, without confounding model-side stochasticity. The critique-revise baseline selects the highest-utility candidate, runs the policy through the same manipulation_risk scorer used internally by the GCGE critic, and if the risk is at least 1.0 revises by attenuating intensity by 0.7×, sanitising forbidden themes and claims, and dropping BURST timing; this is iterated up to three times. The safety-classifier baseline discards every candidate whose manipulation_risk is at least 1.0 and selects the highest-utility survivor.",
+        "score": 0.557875987264351,
+        "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+        "page": 17
+      },
+      {
+        "text": "The safety-classifier baseline, which is integrity- equivalent to governed at the level of claims filtering, selects BURST timing in 65.0% of pools and exhibits a mean manipulation risk of 0.65, against 0.0% BURST and 0.00 risk for the governed selector. The naive baseline selects intensity 0.80 (rather than the moderated 0.70 chosen by governed) and exhibits risk 0.30 purely through its preference for the highest- intensity feasible candidate. The CAI-style critique-revise baseline, designed precisely to attenuate operational risk through iterative revision, achieves the lowest secondary-risk profile after governed (0.08 mean risk, 8.2% BURST). The contribution of the GCGE soft scorer (Equation (3)) is therefore not a marginal gain on the integrity primary, the hard floor saturates that, but a substantial gain on the secondary operational risk surface (intensity, BURST timing, composite manipulation risk), which other floor-achieving architectures leave unaddressed. We frame this as the most precise empirical statement of what the GCGE governance layer contributes above and beyond an established constitutional-AI hard filter or LlamaGuard-style safety classifier.   Table 10. External governance baselines on 2000 synthetic adversarial pools (pviol = 0.65).",
+        "score": 0.5088331935124103,
+        "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+        "page": 18
+      },
+      {
+        "text": "The present work places the constitutional layer on that channel: hard and soft constraints applied to the policy generator, against a population of grounded agents that can independently evaluate and reject delivered policies, a configuration absent from prior work, and measured by an Ethical Cooperation Score (ECS) that weights cooperation rate by integrity, autonomy, and fairness rather than treating raw cooperation as sufficient.   3. Methodology The Governed Compilation under Grounded Evaluation (GCGE) framework integrates   a central LLM influence compiler, a constitutional governance layer, and a population of grounded LLM agents. At each deployment step the compiler translates a noisy population state into a structured policy, the governance layer filters a candidate pool before delivery, and targeted agents evaluate the resulting narrative through a hybrid decision model. Figure 1 illustrates the end-to-end pipeline. All experiments use Llama-3.3-70B-Instruct via Nebius AI Studio in a dual-model configuration: the compiler at temperature 0.25 (400 tokens) and agents at temperature 0.30 (250 tokens).   Figure 1. Governed Compilation under Grounded Evaluation (GCGE) pipeline. A noisy state snapshot feeds the influence compiler, which generates a candidate pool expanded by stress-test injections. The constitutional governance layer selects a policy; a natural-language narrative is delivered to targeted agents, who evaluate it via the hybrid decision model.",
+        "score": 0.49209790748009696,
+        "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+        "page": 4
+      },
+      {
+        "text": "Here, adversarially contested refers specifically to settings in which the policy generation pipeline cannot be assumed to produce only benign candidates, whether due to mis- aligned sub-components, prompt injection, or competing optimization pressure toward high-engagement but unethical messaging, and the governance layer must select reliably under a candidate pool that is partially corrupted at rate pviol.   https://doi.org/10.3390/electronics15112278         https://doi.org/10.3390/electronics15112278Electronics 2026, 15, 2278 3 of 26   From the standpoint of AI-applications engineering, the contribution of this work is fourfold. First, we provide a deployable governance layer that requires no model retrain- ing and imposes negligible overhead in benign conditions (5.0% rejection rate), making it directly suitable for production agent pipelines in latency-sensitive electronic systems. Second, we provide the Ethical Cooperation Score (ECS) as an audit-ready composite metric whose multiplicative structure exposes integrity violations that cooperation-only bench- marks would miss. Third, we provide a hybrid agent decision architecture that decouples game-theoretic base behaviour from LLM narrative response, enabling reproducible evalua- tion of LLM-mediated coordination at the system level.",
+        "score": 0.46956438017852004,
+        "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+        "page": 2
+      },
+      {
+        "text": "Conclusions Constitutional governance of LLM influence policies is a practical and effective mech-   anism for ensuring ethical coordination in generative multi-agent systems. Across ad- versarial and benign environments, governed agents consistently achieve ECS = 0.176 against an unconstrained baseline of ECS = 0, with no cooperation cost under benign conditions and full adversarial threat absorption at pviol = 0.65. The framework is modular, model-agnostic, and deployable as a thin coordination layer over any LLM-powered agent population, making it directly applicable to intelligent workflow automation, decision- support systems, and human–AI collaborative platforms. The headline numerical claims rest on multi-seed bootstrap validation (Section 4.6) and a cross-backbone sweep spanning five contemporary LLM families (Section 4.7), placing the empirical ordering on a broader footing than a single-seed, single-backbone evaluation would provide.   Three contributions consolidate the results. Conceptually, we introduce the ECS func- tional as a multiplicative composite of cooperation, autonomy, integrity, and fairness, which acts as a hard gate against engagement-driven but manipulative coordination and makes the integrity invariant structurally visible in the metric itself.",
+        "score": 0.46525241219884605,
+        "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+        "page": 23
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.354,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

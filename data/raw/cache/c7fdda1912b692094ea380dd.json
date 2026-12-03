@@ -1,0 +1,53 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "How does classifier-free guidance work in diffusion models?"
+  },
+  "status": 200,
+  "latency_s": 0.321,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:25.086554+00:00",
+  "response": {
+    "query": "How does classifier-free guidance work in diffusion models?",
+    "contexts": [
+      {
+        "text": "Relation To Predictor-Corrector And Distillation08   • DMCMC complements PC by improving initialization; accelerates PC pipelines.   • Compared to distillation, requires far less extra training compute.   • Achieves competitive FID at similar NFE with minimal overhead.   Related Work, Limitations, And Impact08   Limitations And Future Extensions Extensions to guided diffusion (classifier/CLIP) are natural next steps. Further theory on Langevin Gibbs convergence and adaptive priors needed. Trade-offs between stability and speed warrant deeper analysis.   Societal Impacts And Reproducibility Acceleration reduces compute and energy for generative models. Faster sampling can amplify misuse risks; responsible deployment is needed. Code and checkpoints provided with clear hyperparameters and pseudocode.   Main Takeaways09   • DMCMC samples in data–time space first, then denoises, shortening integration. • DLG is simple, plug‑ and‑ play, and scales to high resolution. • Delivers state‑ of‑ the‑ art results in low‑ NFE regimes.   THANKS!   Figure 18: SlideGen output using GPT-5 with the default blue theme (page 2 of 2).MM ’26, November 10–14, 2026, Rio de Janeiro, Brazil Xin Liang et al.",
+        "score": 0.4433802726675609,
+        "source": "096 - SlideGen Collaborative Multimodal Agents for Scientific Slide Generation.pdf",
+        "page": 25
+      },
+      {
+        "text": "Potential of Diverse Data Sources   Leveraging suboptimal and action-free data enriches supervision.   – Enables more robust learning. – Overcomes limitations of relying   solely on expert demonstrations. Key Contributions   PART 02   Introduction of Latent Diffusion Planning02   • Latent Diffusion Planning (LDP) separates planning from action prediction. – Uses a planner trained on action-   free data. – Inverse dynamics model (IDM)   trained on suboptimal data. • Operates over a learned latent space.   Benefits of Modular Approach02   • Modular design leverages heterogeneous data sources. – Improves performance with   limited expert demonstrations. – Effective in vision-based domains.   Method Overview   PART 03   Learning the Latent Space03   • Variational autoencoder learns a compact latent space. – Enables efficient planning over latent states. – Facilitates closed-loop robot policies.   Planner and Inverse Dynamics Model03   • Planner forecasts future latent states using diffusion models.   • IDM extracts actions from latent state pairs. – Components trained separately for   flexible data integration. Experiments and Datasets   PART 04   12   Simulated Tasks04   • Experiments conducted on image- based tasks. – Tasks include Robomimic Lift, Can,   Square, and ALOHA Sim Transfer Cube.   • Demonstrates LDP's use of suboptimal and action-free data.",
+        "score": 0.43433085846199826,
+        "source": "096 - SlideGen Collaborative Multimodal Agents for Scientific Slide Generation.pdf",
+        "page": 28
+      },
+      {
+        "text": "On the diffusion front, DIAMOND (Alonso et al., 2024) employs diffusion denoising as the one-step transition operator to preserve visual intricacies that may be overlooked by low-capacity latent dynamics.   Building on the principles of predictive coding (Rao and Ballard, 1999; Friston, 2010), methodologies such as CPC (Oord et al., 2018), SPR (Schwarzer et al., 2021), and JEPA (Bardes et al., 2024; Assran et al., 2023) forecast the latent embedding of the forthcoming observation rather than the observation itself. While SimPLe (Kaiser et al., 2020) showcased the viability of pixel-level video prediction as a world model for efficient Atari RL, the discrepancy in prediction fidelity between pixel-space and latent-space underscores the progression towards abstract dynamics and the transition from L1 to L2.   Beyond using dreaming for policy optimization, one-step dynamics models also function as generators of experience: MBPO (Janner et al., 2019) integrates short model rollouts into a replay buffer to enhance sample efficiency; Nagabandi et al. (2018) demonstrated that model-based pre-training combined with model-free fine-tuning leverages the strengths of both approaches.",
+        "score": 0.42367222752559763,
+        "source": "181 - Agentic World Modeling Foundations, Capabilities, Laws, and Beyond.pdf",
+        "page": 18
+      },
+      {
+        "text": "• Empirical results corroborate theory across tasks.   THANKS!   Figure 20: SlideGen output with colors extracted and refined by Refiner (GPT-5, page 2 of 2).MM ’26, November 10–14, 2026, Rio de Janeiro, Brazil Xin Liang et al.   Latent Diffusion Planning for Imitation Learning   Amber Xie, Oleh Rybkin, Dorsa Sadigh, Chelsea Finn   1. Motivation and Background 2. Key Contributions 3. Method Overview 4. Experiments and Datasets 5. Results and Analysis 6. Conclusion and Future Work   Motivation and Background   PART 01   Motivation and Background01   Challenges in Imitation Learning   Imitation learning in robotics relies on large datasets.   – Collecting expert demonstrations is difficult and costly.   – Current methods struggle with suboptimal or action-free data.   Limitations in real-world applications. – Effectiveness is limited by reliance on   expert demonstrations.   Potential of Diverse Data Sources   Leveraging suboptimal and action-free data enriches supervision.   – Enables more robust learning. – Overcomes limitations of relying   solely on expert demonstrations.",
+        "score": 0.41626759878443587,
+        "source": "096 - SlideGen Collaborative Multimodal Agents for Scientific Slide Generation.pdf",
+        "page": 27
+      },
+      {
+        "text": "Denoising MCMC for Accelerating Diffusion-Based   Generative Models   Beomsu Kim; Jong Chul Ye   1. Motivation And Problem Formulation 2. Background On Scores, MCMC, And Diffusion 3. Key Contributions And High-Level Idea 4. Method Overview And Algorithmic Steps 5. Technical Details And Practical Choices 6. Experiments, Datasets, And Integrators 7. Results, Ablations, And Analysis 8. Related Work, Limitations, And Impact 9. Conclusion And TakeawaysWhy Accelerate Diffusion Sampling?01   • Reverse S/ODE sampling needs hundreds–thousands of score evaluations.   • High compute hinders high‑ resolution, diverse generation.   • Traditional MCMC mixes poorly in high‑ dimensional, multimodal manifolds.   • Goal: faster sampling without sacrificing fidelity or diversity.   4   Diffusion Models, Reverse SDEs And ODEs02   • Forward diffusion admits reverse SDE and probability-flow ODE. • Integrating reverse dynamics with scores yields samples. • VE and VP are equivalent via change-of-variables; solver choice matters.   Denoising MCMC: Product-Space Initialization03   • Propose DMCMC: MCMC over (data, noise) then short reverse integration.   • Chains dwell near manifold at low noise, shortening integration interval.",
+        "score": 0.41464309666316573,
+        "source": "096 - SlideGen Collaborative Multimodal Agents for Scientific Slide Generation.pdf",
+        "page": 24
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.321,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

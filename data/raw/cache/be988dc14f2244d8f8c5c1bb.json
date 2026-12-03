@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What are Kolmogorov-Arnold Networks and how do they differ from MLPs?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.653,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:25.328426+00:00",
+  "response": {
+    "id": "chatcmpl-6f06c3d3-9d21-40af-8de3-57722d1415a0",
+    "object": "chat.completion",
+    "created": 1796133266,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1565,
+      "completion_tokens": 7,
+      "total_tokens": 1572
+    },
+    "contexts": [
+      {
+        "text": "Robotics & Manufacturing   Hybrid (Sym- bolic + Neural)   Physical safety, Real- time response, Embodi- ment   Amazon Prime Air [104] uses symbolic POMDPs for reliable, safe navigation under uncer- tainty. Siemens Smart Factories [105] layer neural orchestration frameworks over these low-level symbolic planners to coordinate units. This hybrid model lever- ages the reliability of symbolism for safety-critical functions and the flexibility of neural systems for coordination.   Education Neural / Con- versational   Personalization, Peda- gogical Efficacy, Student Engagement   Duolingo Smart Bot [106] and Carnegie LiveHint AI [107] utilize fine-tuned LLMs in a single-agent paradigm. Their focus is on gener- ating adaptive, context-aware in- teractions, a core capability of the neural paradigm, rather than on deterministic, rule-based tutoring.   Legal & Compli- ance   Neural (RAG- Heavy)   Precision, Comprehen- siveness, Jurisdictional nuance, Hallucination mitigation   JPMorgan COiN [108] and Thom- son Reuters AI [45] rely heavily on LlamaIndex-style retrieval to ground contract analysis in vast le- gal corpora.",
+        "score": 0.42148998976046503,
+        "source": "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+        "page": 25
+      },
+      {
+        "text": "The neural operator framework (Kovachki et al., 2023) provides a unified theoretical foundation for learning maps between infinite-dimensional function spaces, establishing approximation theory and error bounds that underpin FNO, DeepONet, and subsequent ar- chitectures. PINO (Li et al., 2024e) combines the neural operator architecture with physics-informed PDE residual losses, enabling zero-shot super-resolution and improved generalization under sparse data. PI-   86Preprint   DeepONet (Goswami et al., 2023) extends the DeepONet framework with physics-informed training, em- bedding governing PDE residuals directly into the operator learning objective. SchNet (Schütt et al., 2017) introduced continuous-filter convolutions for molecular graphs, enabling end-to-end learning of quantum chemical properties without handcrafted features and serving as the architectural precursor to equivari- ant GNN potentials. For a comprehensive treatment of ML approaches to molecular simulation, including neural potentials, coarse-grained models, and generative sampling, see Noé et al. (2020). Boltzmann Gener- ators (Noé et al., 2019) pioneered deep generative models for sampling thermodynamic equilibrium states of molecular systems, bypassing the sequential bottleneck of traditional molecular dynamics.",
+        "score": 0.4201125788054643,
+        "source": "181 - Agentic World Modeling Foundations, Capabilities, Laws, and Beyond.pdf",
+        "page": 86
+      },
+      {
+        "text": "ML is a type of artificial   intelligence that allows computers to learn from data and improve over time. It uses algorithms to analyse data and make decisions   Machine learning is a field of study in artificial intelligence concerned with the development of data and generalizing to unseen data, and thus performing tasks without explicit instructions   Machine learning (ML) is a subfield of artificial intelligence (AI) that involves developing statistical models and algorithms that enable computers to learn from data and make predictions or decisions without being explicitly programmed for specific tasks   Machine Learning is a branch of artificial intel- ligence that focuses on building algorithms and models that enable com- puters to learn from data and make decisions or predictions without being explicitly programmed for specific tasks   What is Deep Learning? Deep learning is a type of machine learning that uses artificial neural networks to learn from data. It's a key part of many artificial intelli- gence (AI) applications   Deep learning is a subset of machine learning that focuses on utilizing neu- ral networks to perform tasks such as classifica- tion, regression, and rep- resentation learning   Deep learning is a subset of machine learning that uses artificial neural networks with multiple layers, hence it's deep to model and solve complex problems   Deep learning is a subset of machine learning, which is essentially a neural network with three or more layers.",
+        "score": 0.41556539251041763,
+        "source": "055 - Leveraging HyDE and RAG in Gemma LLM Framework for Enlightened Deep Learning Chatbots.pdf",
+        "page": 13
+      },
+      {
+        "text": "Train and Predict with MLP on Morgan Fingerprints: ... Step 7. Compare Results: ...   PlanningQuery   RDK fingerprints   Morgan fingerprints   Electrical descriptors   Prediction accuracy   Chain-of-Tools   generate_RDK_ fingerprints   generate_Morgan_ fingerprints   generate_electrical_ descriptorsMLP_classifier   Train.csv & Test.csv   a   b   c d   MLP_classifier MLP_classifier   Prediction accuracy   Prediction accuracy   Based on the results that electrical descriptors perform best, I would like to compare the accuracy of different machine learning algorithms. Please use multiple algorithms (MLP, AdaBoost, and Random Forest) to predict reactivity and identify which algorithm yields the best performance.   Step 1. Generate Electrical Descriptors: ... Step 2. Train and Predict with MLP on Electrical Descriptors: ... Step 3. Train and Predict with AdaBoost on Electrical Descriptors: ... Step 4. Train and Predict with Random Forest on Electrical Descriptors: ... Step 5. Compare results: ...",
+        "score": 0.4130865879600389,
+        "source": "101 - SciToolAgent A Knowledge Graph-Driven Scientific Agent for Multi-Tool Integration.pdf",
+        "page": 9
+      },
+      {
+        "text": "Modern ML systems also encode invariances, such as translation equivariance in convolutions and shape bias in attention- based models (Geirhos et al., 2018), but do so implicitly, through architecture and training, rather than as explicitly modifiable structures. This suits L1 prediction and L2 simulation under a fixed model, but at L3 (where the task is to revise the model structure itself) it becomes a liability. Symbolic representations, by contrast, expose governing principles as first-class objects that can be directly inspected and modified.   10Preprint   Table 1: Notation summary used in this paper. Symbol Definition   Environment E = (X ,A,Ω, T,O,R, γ) POMDP environment tuple xt Hidden environment state at time t ot Observation at time t (pixels, tokens, audio, etc.) at Action at time t T (xt+1 | xt, at) Environment transition kernel O(ot | xt) Environment observation (emission) model R, γ Reward function and discount factor   Learned World-Model Components zt Learned latent / internal state qϕ(zt | o≤t, a≤t−1) State inference (encoder / filter); parameters ϕ pθ(zt | zt−1, at) Forward dynamics (one-step latent transition); parameters θ pψ(ot | zt) Observation decoder; parameters ψ πη(at |",
+        "score": 0.40868417229476095,
+        "source": "181 - Agentic World Modeling Foundations, Capabilities, Laws, and Beyond.pdf",
+        "page": 10
+      }
+    ],
+    "sources": [
+      "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+      "181 - Agentic World Modeling Foundations, Capabilities, Laws, and Beyond.pdf",
+      "055 - Leveraging HyDE and RAG in Gemma LLM Framework for Enlightened Deep Learning Chatbots.pdf",
+      "101 - SciToolAgent A Knowledge Graph-Driven Scientific Agent for Multi-Tool Integration.pdf",
+      "181 - Agentic World Modeling Foundations, Capabilities, Laws, and Beyond.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.653,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

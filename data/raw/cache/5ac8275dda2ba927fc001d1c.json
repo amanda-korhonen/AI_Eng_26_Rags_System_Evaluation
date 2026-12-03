@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What is NVIDIA's current share price?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.62,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:26.472069+00:00",
+  "response": {
+    "id": "chatcmpl-c1645e18-daeb-467d-a782-6b049ac80afe",
+    "object": "chat.completion",
+    "created": 1796133267,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1932,
+      "completion_tokens": 7,
+      "total_tokens": 1939
+    },
+    "contexts": [
+      {
+        "text": ", 2025. URL https://northflank.com/blog/ how-much-does-an-nvidia-h100-gpu-cost.   NVIDIA Corporation. NVIDIA announces financial results for fourth quarter and fiscal 2023. In- vestor relations press release, February 2023. URL https://nvidianews.nvidia.com/news/ nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2023.   NVIDIA Corporation. NVIDIA announces financial results for fourth quarter and fiscal 2026. In- vestor relations press release, February 2026a. URL https://nvidianews.nvidia.com/news/ nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026.   NVIDIA Corporation. NVIDIA announces financial results for fourth quarter and fiscal 2024. In- vestor relations press release, February 2024a. URL https://nvidianews.nvidia.com/news/ nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2024.   NVIDIA Corporation. NVIDIA announces financial results for fourth quarter and fiscal 2025. In- vestor relations press release, February 2025a. URL https://nvidianews.nvidia.com/news/ nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025.   Agam Shah.",
+        "score": 0.538916535697533,
+        "source": "168 - AI Agents Enable Adaptive Computer Worms.pdf",
+        "page": 48
+      },
+      {
+        "text": "A lower bound on deployment can nevertheless be derived from public financial filings and independent analyst reports. NVIDIA’s Data Center segment revenue grew from $15.0B in fiscal 2023 to $193.7B in fiscal 2026, a thirteen-fold increase over four years [NVIDIA Corporation, 2023, 2026a], with cumulative datacenter revenue across this window of approximately $472B [NVIDIA Corporation, 2023, 2024a, 2025a, 2026a]. Independent analysis estimated 3.76 million datacenter GPUs shipped in calendar 2023 alone [Shah, 2024]. Reported per-unit prices are roughly $25K to $40K for Hopper-class parts [Eadline, 2023] and $30K to $40K for Blackwell-class parts [Somala, 2025], implying on the order of 15 to 20 million datacenter GPUs shipped over the four-year window. The majority of these are Hopper-class (H100, H200) or Blackwell-class (B100, B200, GB200) parts [NVIDIA Corporation, 2024b, 2025b, 2026b], all of which carry at least 80GB of memory and can therefore host the reasoning model on a single device.",
+        "score": 0.511858304849753,
+        "source": "168 - AI Agents Enable Adaptive Computer Worms.pdf",
+        "page": 24
+      },
+      {
+        "text": "In- vestor relations press release, February 2025a. URL https://nvidianews.nvidia.com/news/ nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025.   Agam Shah. Nvidia shipped 3.76 million data-center GPUs in 2023, ac- cording to study, 2024. URL https://www.hpcwire.com/2024/06/10/ nvidia-shipped-3-76-million-data-center-gpus-in-2023-according-to-study/.   Doug Eadline. Nvidia H100: Are 550,000 GPUs enough for this year? HPCwire, August 2023. URL https: //www.hpcwire.com/2023/08/17/nvidia-h100-are-550000-gpus-enough-for-this-year/.   Venkat Somala. NVIDIA’s B200 costs around $6,400 to produce, with memory accounting for half. Epoch AI Data Insights, December 2025. URL https://epoch.ai/data-insights/b200-cost-breakdown.   NVIDIA Corporation. Annual report on form 10-K for the fiscal year ended January 28, 2024. U.S. Secu- rities and Exchange Commission, 2024b.",
+        "score": 0.47494210859465147,
+        "source": "168 - AI Agents Enable Adaptive Computer Worms.pdf",
+        "page": 48
+      },
+      {
+        "text": "48         https://northflank.com/blog/how-much-does-an-nvidia-h100-gpu-cost        https://northflank.com/blog/how-much-does-an-nvidia-h100-gpu-cost        https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2023        https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2023        https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026        https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026        https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2024        https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2024        https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025        https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025",
+        "score": 0.4330538184210158,
+        "source": "168 - AI Agents Enable Adaptive Computer Worms.pdf",
+        "page": 48
+      },
+      {
+        "text": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025        https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025        https://www.hpcwire.com/2024/06/10/nvidia-shipped-3-76-million-data-center-gpus-in-2023-according-to-study/        https://www.hpcwire.com/2024/06/10/nvidia-shipped-3-76-million-data-center-gpus-in-2023-according-to-study/        https://www.hpcwire.com/2023/08/17/nvidia-h100-are-550000-gpus-enough-for-this-year/        https://www.hpcwire.com/2023/08/17/nvidia-h100-are-550000-gpus-enough-for-this-year/        https://epoch.ai/data-insights/b200-cost-breakdown        https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm        https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+        "score": 0.41094524370255403,
+        "source": "168 - AI Agents Enable Adaptive Computer Worms.pdf",
+        "page": 48
+      }
+    ],
+    "sources": [
+      "168 - AI Agents Enable Adaptive Computer Worms.pdf",
+      "168 - AI Agents Enable Adaptive Computer Worms.pdf",
+      "168 - AI Agents Enable Adaptive Computer Worms.pdf",
+      "168 - AI Agents Enable Adaptive Computer Worms.pdf",
+      "168 - AI Agents Enable Adaptive Computer Worms.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.62,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

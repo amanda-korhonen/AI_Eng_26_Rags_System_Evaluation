@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In Vaccaro et al.'s meta-analysis of human-AI combinations, what was the pooled human-AI synergy effect size for decision tasks compared with creation tasks?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.022,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:07.138469+00:00",
+  "response": {
+    "id": "chatcmpl-436ec42a-7954-474b-afc2-17d6b67df32c",
+    "object": "chat.completion",
+    "created": 1796133248,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "For decision tasks, the pooled effect size for human-AI synergy was significantly negative (g = -0.27; t104 = -3.20; two-tailed P = 0.002; 95% CI, -0.44 to -0.10), indicating performance losses from combining humans and AI. In contrast, for creation tasks, the pooled effect size for human-AI synergy was positive (g = 0.19; t104 = 1.35; two-tailed P = 0.180; 95% CI, -0.09 to 0.48), pointing to synergy between humans and AI."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1452,
+      "completion_tokens": 154,
+      "total_tokens": 1606
+    },
+    "contexts": [
+      {
+        "text": "First, we found that the type of task significantly moderated human–AI synergy (F1,104 = 7.84, two-tailed P = 0.006). Among deci- sion tasks—those in which participants decided between a finite set of options—the pooled effect size for human–AI synergy was significantly negative (g = −0.27; t104 = −3.20; two-tailed P = 0.002; 95% CI, −0.44 to −0.10), which indicates performance losses from combining humans and AI. In contrast, among creation tasks—those in which participants created some sort of open-response content—the pooled effect size for human–AI synergy was positive (g = 0.19; t104 = 1.35; two-tailed P = 0.180; 95% CI, −0.09 to 0.48), pointing to synergy between humans and AI. Even though the average performance gains for creation tasks were not significantly different from 0 (presumably because of the relatively small sample size of n = 34), the difference between losses for decision tasks and gains for creation tasks was statistically sig- nificant.",
+        "score": 0.6543487755368051,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 3
+      },
+      {
+        "text": "But in these cases we found that the average effect size for human–AI synergy was significantly negative. In contrast, only about 10% of the effect sizes researchers studied were for creation tasks—those that involved open-ended responses. And in these cases we found that the average effect size for human–AI synergy was posi- tive and significantly greater than that for decision tasks. This result suggests that studying human–AI synergy for creation tasks—many of which can be done with generative AI—could be an especially fruitful area for research.   Much of the recent work on generative AI with human participants, however, tends to focus on attitudes towards the tool44,45, interviews or think-alouds with participants46–48, or user experience instead of task performance49–51. Furthermore, the relatively little work that does evaluate human–AI collaboration according to quantitative perfor- mance metrics tends to report only the performance of the human alone and that of the human–AI combination (not the AI alone)52. This limitation makes evaluating human–AI synergy difficult, as the AI alone may be able to perform the task at a higher quality and speed than the participants involved in the experiment (typically crowdworkers). We thus need studies that further explore human–AI collaboration across diverse tasks while reporting the performance of the human alone, AI alone and human–AI system.   Develop innovative processes.",
+        "score": 0.6213382825448818,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 6
+      },
+      {
+        "text": "We         http://www.nature.com/nathumbehavNature Human Behaviour | Volume 8 | December 2024 | 2293–2303 2296   Article https://doi.org/10.1038/s41562-024-02024-1   found that the type of task significantly moderated synergy in human– AI systems: decision tasks were associated with performance losses, and creation tasks were associated with performance gains.   We hypothesize that this advantage for creation tasks occurs because even when creation tasks require the use of creativity, knowl- edge or insight for which humans perform better, they often also   involve substantial amounts of somewhat routine generation of addi- tional content that AI can perform as well as or better than humans. For instance, generating a good artistic image usually requires some creative inspiration about what the image should look like, but it also often requires a fair amount of more routine fleshing out of the details of the image. Similarly, generating many kinds of text documents often   Subgroup n Human–AI synergy Hedges’ g with 95% CI   Human augmentation Hedges’ g with 95% CI   *^All e�ect sizes 370   *^Who performs better alone?",
+        "score": 0.6112211426966772,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 3
+      },
+      {
+        "text": "While this overall result may appear discouraging, we also identified specific factors that did or did not contribute to synergy in human–AI systems. On the one hand, for example, much of the recent research in human–AI collaboration has focused on using AI systems to help humans make decisions by providing not only suggested decisions but also confidence levels or explanations. But we found that neither of these factors significantly affected the performance of human–AI systems.   On the other hand, little work has investigated the effects of task types and the relative performance of humans alone and AI alone. But we found that both factors significantly affected human–AI perfor- mance. Our work thus sheds needed light on promising directions for designing future human–AI systems to unlock the potential for greater synergy.   Results Our initial literature search yielded 5,126 papers, and, per the review process described in the Methods (see ‘Literature review’), we identi- fied 74 that met our inclusion criteria (Supplementary Fig. 1). These papers reported the results of 106 unique experiments, and many of the experiments had multiple conditions, so we collected a total of 370 unique effect sizes measuring the impact of human–AI collaboration   coordination between humans and AI systems can hinder the col- laborative process4–9.   These seemingly contradictory results raise important questions: when do humans and AI complement each other, and by how much?",
+        "score": 0.5891265707937582,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 2
+      },
+      {
+        "text": "In light of these consid- erations, a growing body of work emphasizes evaluating and searching for synergy in human–AI systems4,8,17–20.   To evaluate synergy in human–AI systems, we analysed 370 unique effect sizes from 106 different experiments published between January 2020 and June 2023 that included the performance of the human-only, AI-only and human–AI systems.",
+        "score": 0.5887088038536438,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 2
+      }
+    ],
+    "sources": [
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 1.022,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

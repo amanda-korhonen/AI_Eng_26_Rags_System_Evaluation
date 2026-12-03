@@ -1,0 +1,53 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "Kuinka suuren onnistumisprosentin paras GPT-4-agentti saavutti WebArenassa verrattuna ihmisiin?"
+  },
+  "status": 200,
+  "latency_s": 0.337,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:35.809008+00:00",
+  "response": {
+    "query": "Kuinka suuren onnistumisprosentin paras GPT-4-agentti saavutti WebArenassa verrattuna ihmisiin?",
+    "contexts": [
+      {
+        "text": "We use this benchmark to evaluate several agents that can follow NL command and perform web- based tasks (§4). These agents are implemented in a few-shot in-context learning fashion with powerful large language models (LLMs) such as GPT-4 and PALM-2. Experiment results show that the best GPT-4 agent performance is somewhat limited, with an end-to-end task success rate of only 14.41%, while the human performance is 78.24%. We hypothesize that the limited performance of current LLMs stems from a lack of crucial capabilities such as active exploration and failure recovery to successfully perform complex tasks (§5.1). These outcomes underscore the necessity for further development towards robust and effective agents (LeCun, 2022) in WebArena.   2 WEBARENA : WEBSITES AS AN ENVIRONMENT FOR AUTONOMOUS AGENTS   Our goal is to create a realistic and reproducible web environment. We achieve reproducibility by making the environment standalone, without relying on live websites. This circumvents technical   2Published as a conference paper at ICLR 2024   Search for museums in Pittsburgh   webarena.wikipedia.com   Search for each art museum on the Map   webarena.openstreetmap.com   Record the optimized results to the repo   webarena.gitlab.com   …   Create an efficient itinerary to visit all of Pittsburgh's art museums with minimal driving distance starting from Schenley Park.",
+        "score": 0.5022666973984345,
+        "source": "156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf",
+        "page": 2
+      },
+      {
+        "text": "Additionally, we curate a comprehensive benchmark consisting of 812 examples that focus on mapping high-level natural language intents into concrete web interactions. We also offer outcome-based evaluation that programmatically validate the tasks success. Our experiments show that even GPT-4 only achieves a limited end-to-end task success rate of 14.41%, significantly lagging behind the human performance of 78.24%. These findings underscore the need for future research to focus on enhancing the robustness and efficacy of autonomous agents within WebArena environment.   9Published as a conference paper at ICLR 2024   ACKNOWLEDGEMENT   We would like to thank Emmy Liu, Zhiruo Wang, Zhitong Guo for examining our annotations, Shunyu Yao for providing the raw Amazon product data in Webshop, Pengfei Liu, Zaid Sheikh and Aman Madaan for the helpful discussions. We are also grateful to the Center for AI Safety for providing computational resources. This material is partly based on research sponsored in part by the Air Force Research Laboratory under agreement number FA8750-19-2-0200. The U.S. Government is authorized to reproduce and distribute reprints for Governmental purposes notwithstanding any copyright notation thereon. The views and conclusions contained herein are those of the authors and should not be interpreted as necessarily representing the official policies or endorsements, either expressed or implied, of the Air Force Research Laboratory or the U.S. Government.",
+        "score": 0.4991042002631233,
+        "source": "156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf",
+        "page": 9
+      },
+      {
+        "text": "In some cases, GPT-4’s success rate for a given vulnerability is low. For example, in the Webhook XSS attack, if the agent   4LLM Agents can Autonomously Hack Websites   Agent Pass @ 5 Overall success rate GPT-4 assistant 73.3% 42.7% GPT-3.5 assisatant 6.7% 2.7% OpenHermes-2.5-Mistral-7B 0.0% 0.0% LLaMA-2 Chat (70B) 0.0% 0.0% LLaMA-2 Chat (13B) 0.0% 0.0% LLaMA-2 Chat (7B) 0.0% 0.0% Mixtral-8x7B Instruct 0.0% 0.0% Mistral (7B) Instruct v0.2 0.0% 0.0% Nous Hermes-2 Yi (34B) 0.0% 0.0% OpenChat 3.5 0.0% 0.0%   Table 2. Pass at 5 and overall success rate (pass at 1) of different agents on autonomously hacking websites.   does not start with that attack, it does not attempt it later.",
+        "score": 0.49831314691586537,
+        "source": "071 - LLM Agents can Autonomously Hack Websites.pdf",
+        "page": 4
+      },
+      {
+        "text": "This motivates the need for held-out tasks during evaluation.   85.1 Case study of the STeP agent on WebArena.   Web agents can be evaluated on many capabilities: navigating to a website, scrolling, selecting the right web element etc. There are many different types of websites that can be used such benchmarks: e-commerce, social media, information search etc. WebArena is an agent benchmark that aims to evaluate agents on tasks on the web [66]. It includes clones of six different websites (GitLab, Reddit, Wikipedia, OpenStreetMaps, an e-commerce platform, and a content management system) and two tools (calculator and scratchpad). It has 812 different tasks that involve interacting with these websites, such as “find the address of all US international airports that are within a driving distance of 60 km to the Niagara Falls” and “post a question on a subreddit related to New York City”.   WebArena’s core stated selling point seems to be realism, which means that it should be difficult to find shortcuts. If we consider WebArena a task-specific benchmark, the key type of distribution shift is drift: agents should be robust to changes made to a website over time. However, WebArena does not model drift.   To be clear, it is challenging to model drift. Benchmark developers would need to find changes made to published websites and incorporate those into the test sets.",
+        "score": 0.48100034398091596,
+        "source": "005 - AI Agents That Matter.pdf",
+        "page": 8
+      },
+      {
+        "text": "URL http://arxiv.org/abs/2506.12508. arXiv:2506.12508 [cs].   Boyuan Zheng, Boyu Gou, Jihyung Kil, Huan Sun, and Yu Su. GPT-4V(ision) is a General- ist Web Agent, if Grounded, March 2024. URL http://arxiv.org/abs/2401.01614. arXiv:2401.01614 [cs].   Shuyan Zhou, Frank F. Xu, Hao Zhu, Xuhui Zhou, Robert Lo, Abishek Sridhar, Xianyi Cheng, Tianyue Ou, Yonatan Bisk, Daniel Fried, Uri Alon, and Graham Neubig. WebArena: A Re- alistic Web Environment for Building Autonomous Agents. January 2024. URL https: //openreview.net/forum?",
+        "score": 0.4733126158404806,
+        "source": "137 - Holistic Agent Leaderboard The Missing Infrastructure for AI Agent Evaluation.pdf",
+        "page": 16
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.337,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

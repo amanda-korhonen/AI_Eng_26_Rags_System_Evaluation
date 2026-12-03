@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How do prompt optimizers help frozen LLMs?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 0.934,
+  "error": null,
+  "timestamp": "2026-12-01T13:55:04.478136+00:00",
+  "response": {
+    "id": "chatcmpl-84eac050-f99a-4eb7-94f4-59939e630f62",
+    "object": "chat.completion",
+    "created": 1796133306,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "Prompt optimizers help frozen LLMs by automatically refining user-written prompts to improve the performance of these models on user-defined downstream tasks. They achieve this through various automation techniques, such as adding role-playing elements, applying effective prompting techniques like Chain-of-Thought, structuring prompts, and enhancing text fluency. These optimizations help to make prompts more structured, fluent, and aligned with the LLM's preferences, thereby improving the overall performance and accuracy of the model on specific tasks."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1613,
+      "completion_tokens": 101,
+      "total_tokens": 1714
+    },
+    "contexts": [
+      {
+        "text": "Human prompts may have more diverse requirements across various tasks and less standardized language—a gap we seek to fill in this article.   Building on this foundation of instruction following, prompt optimizers have been proposed to improve the performance of frozen LLMs on user-defined downstream tasks by automatically refining user-written prompts. Automation ranges from simple adjustments like adding role-playing 4https://chatgpt.com/create. 5https://openai.com/index/gpt-4/. 6https://gemini.google.com/. 7https://www.llama.com/.   ACM Transactions on Computer-Human Interaction, Vol. 32, No. 4, Article 41. Publication date: August 2025.         https://chatgpt.com/create        https://chatgpt.com/create        https://openai.com/index/gpt-4/        https://openai.com/index/gpt-4/        https://gemini.google.com/        https://gemini.google.com/        https://www.llama.com/        https://www.llama.com/41:6 Q. Ma et al.",
+        "score": 0.6224303468154159,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 5
+      },
+      {
+        "text": "These LLM appli- cations function similarly to traditional software and are accessible through LLM App Stores like GPT Store2 and FlowGPT,3 where they can be reused with a single click. In just a few months, over 30,000 “LLM app developers” have created millions of GPT apps, with the most popular ones being used more than 5 million times [81]. This trend signals a future of end-user programming through natural language, where anyone can create reusable programs just by writing prompts [20].   The future of writing prompt programs looks promising, but status quo PE remains a challenge. Various studies show that optimizing LLM outputs requires well-rounded prompts, involving fluent writing, clear instructions, personas, formats, and effective adaption of prompting techniques like Chain-of-Thought [7, 40, 42, 59]. These complexities often confuse novices, causing them to make ad hoc revisions to prompts without a clear understanding of what needs improvement [79]. Recognizing the challenge, the NLP community is developing prompt optimizers to automate some prompt refinement steps, e.g., incorporating role-plays, applying effective techniques, structuring prompts, and enhancing text fluency (e.g., Figure 2, discussions in Section 2.2).   The rise of optimizers makes us think: What aspects of PE should humans still master?",
+        "score": 0.585626501462337,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 2
+      },
+      {
+        "text": "Experiments demonstrate CoC’s superior- ity over Chain of Thought and other baselines, achieving an 84% accuracy on BIG-Bench Hard, a 12% gain. CoC proves effective with both large and small models, expanding LMs’   ability to correctly answer reasoning questions by incorporat- ing a \"think in code\" approach.   2.10 Optimization and Efficiency Optimization by Prompting (OPRO) In various domains, optimization is a fundamental process often involving iterative techniques. Yang et al. [2023] intro- duce Optimization by PROmpting (OPRO), a novel approach that leverages LLMs as optimizers. Unlike traditional meth- ods, OPRO utilizes natural language prompts to iteratively generate solutions based on the problem description, enabling quick adaptation to different tasks and customization of the optimization process. The potential of LLMs for optimization is demonstrated through case studies on classic problems like linear regression and the traveling salesman problem. Addi- tionally, it explores the optimization of prompts to maximize accuracy in natural language processing tasks, highlighting the sensitivity of LLMs. The experiments show that optimiz- ing prompts for accuracy on a small training set effectively translates to high performance on the test set.",
+        "score": 0.5673989164805433,
+        "source": "016 - A Systematic Survey of Prompt Engineering in Large Language Models Techniques and Applications.pdf",
+        "page": 9
+      },
+      {
+        "text": "Our findings complement existing instruction fol- lowing research [23, 84], which tend to rely on syn- thetic prompts with perfectly written requirements of a fixed set of common constraint types (Section 2.2).   Our results highlight the need for further investigation into how imperfect user requirements interact with inherent LLM biases.    Optimizer Improves Prompts but Introduces Biases Too. To assess how the optimizer affected prompt quality, we experimented on a single optimizer to explore the feasibility, without generalizing to all optimizers (Section 7.1).   We first noticed that the Prompt Maker optimizer effectively enhanced user prompts by adding elements such as role-playing and chain-of-thought, making prompts more structured and fluent, as shown in Figure 2. Besides formatting, the optimizer also made direct modifications to requirements; on average, it added 0.5 missing requirements and corrected 0.3 inaccurate requirements, reducing omission errors from 4.4 to 3.9 and commission errors from 0.6 to 0.3 per participant across all prompts. These changes significantly improved overall scores, as shown by a paired t-test for all users’ prompts before and after optimization (p < 0.001).   Fig. 6. The pre-test and post-test overall scores between PE and ROPE conditions and the original and optimized prompt versions.",
+        "score": 0.5626361550563292,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 18
+      },
+      {
+        "text": "In crafting executable prompt programs, users should focus on iterating and refining requirement-related components, leaving other aspects automated. We find recent advancements in prompt optimizers (Section 2.2) particularly promising. With a consistent set of user requirements, we hope future optimizers could function like program synthesizers, searching through possible “implementations”—in terms of phrasing, examples, and structure—to generate prompts that best align with each LLM’s preferences.   The Applicability of ROPE: LLM-Hard Tasks and Prompt Programmers. In theory, any task can have countless requirements; for instance, implicit needs like “reply in the same language” are almost always assumed in LLM applications. However, not all requirements need to be explicitly stated. For standard tasks well-represented in LLM training data, e.g., “correct the grammar in this email,” LLMs can meet expectations relying on their parametric knowledge without explicit clarification (e.g., on what grammatical rules exist).   We argue that explicitly articulating requirements becomes more crucial for what we refer to as LLM-hard tasks. These tasks require significant customization where users must intentionally deviate LLMs from their default behaviors [23, 54, 61], making autofulfillment impossible (e.g., how many rounds of questions should be asked in Figure 2).",
+        "score": 0.5472728794598806,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 7
+      }
+    ],
+    "sources": [
+      "018 - What Should We Engineer in Prompts.pdf",
+      "018 - What Should We Engineer in Prompts.pdf",
+      "016 - A Systematic Survey of Prompt Engineering in Large Language Models Techniques and Applications.pdf",
+      "018 - What Should We Engineer in Prompts.pdf",
+      "018 - What Should We Engineer in Prompts.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.934,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

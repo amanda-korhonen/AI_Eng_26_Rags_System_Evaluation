@@ -1,0 +1,83 @@
+{
+  "route": "/v1/chat/completions",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "When evaluating the effectiveness of human-AI synergy, what are the limitations of using a single measure of overall accuracy and how might we improve evaluation metrics?"
+      }
+    ]
+  },
+  "status": 200,
+  "latency_s": 1.102,
+  "error": null,
+  "timestamp": "2026-12-01T13:53:47.617367+00:00",
+  "response": {
+    "id": "chatcmpl-38d66b67-0af7-460c-9667-dada90e32f48",
+    "object": "chat.completion",
+    "created": 1796133229,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The limitations of using a single measure of overall accuracy when evaluating the effectiveness of human-AI synergy include the fact that it corresponds to different things depending on the situation and omits other important criteria for human-AI systems. As one approaches the upper bound of performance, such as 100% accuracy, the improvements necessary to increase performance usually become more difficult for both humans and AI systems. To improve evaluation metrics, we may wish to consider a metric that applies a nonlinear scaling to the overall classification accuracy and thus takes such considerations into account. This could help in better understanding the nuances of human-AI synergy and the specific contributions of each component in the system."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1455,
+      "completion_tokens": 134,
+      "total_tokens": 1589
+    },
+    "contexts": [
+      {
+        "text": "In light of these consid- erations, a growing body of work emphasizes evaluating and searching for synergy in human–AI systems4,8,17–20.   To evaluate synergy in human–AI systems, we analysed 370 unique effect sizes from 106 different experiments published between January 2020 and June 2023 that included the performance of the human-only, AI-only and human–AI systems.",
+        "score": 0.6054308290199754,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 2
+      },
+      {
+        "text": "Develop innovative processes. Additionally, as discussed in ref. 33, human–AI synergy requires that humans be better at some parts of a task, AI be better at other parts of the task and the system as a whole be good at appropriately allocating subtasks to whichever partner is best for that subtask. Sometimes that is done by letting the more capable partner decide how to allocate subtasks, and sometimes it is done by assigning different subtasks a priori to the most capable partner (see Supplementary Information section 2.6 for specific examples from experiments in our dataset). In general, to effectively use AI in practice, it may be just as important to design innovative processes for how to combine humans and AI as it is to design innovative technologies53.   Develop more robust evaluation metrics for human–AI systems. Many of the experiments in our analysis evaluate performance accord- ing to a single measure of overall accuracy, but this measure corre- sponds to different things depending on the situation, and it omits other important criteria for human–AI systems. For example, as one approaches the upper bound of performance, such as 100% accuracy, the improvements necessary to increase performance usually become more difficult for both humans and AI systems. In these cases, we may wish to consider a metric that applies a nonlinear scaling to the overall classification accuracy and thus takes such considerations into account54 (Supplementary Information section 1.2).",
+        "score": 0.5973948691858457,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 6
+      },
+      {
+        "text": "Only 3 of the 100+ experiments in our analysis explore such processes with a predetermined delegation of separate subtasks to humans and AI. With the four effect sizes from these 3 experiments, we found that, on average, human–AI synergy ( g = 0.22, t104 = 0.69; two-tailed P = 0.494; 95% CI, −0.42 to 0.87) occurred, but the result was not statistically significant (see Supplementary Information section 2.6 for a more detailed discussion of these experiments).   Moderating effect of relative human/AI performance Interestingly, when the AI alone outperformed the human alone, sub- stantial performance losses occurred in the human–AI systems. When the human outperformed the AI alone, however, performance gains occurred in the human–AI systems. This finding shows that human–AI performance cannot be explained with a simple average of the human alone and AI alone. In such a case, human–AI synergy could never exist33.   Most (>95%) of the human–AI systems in our dataset involved humans making the final decisions after receiving input from AI algo- rithms.",
+        "score": 0.5710623034669132,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 5
+      },
+      {
+        "text": "There are also certainly potential moderators that we did not analyse. For example, researchers mostly used their own experimental platforms and stimuli, which naturally introduce sources of variation between their studies. As the human–AI col- laboration literature develops, we hope future work can identify more factors that influence human–AI synergy and assess the interactions among them.   A roadmap for future work: finding human–AI synergy Even though our main result suggests that—on average—combining humans and AI leads to performance losses, we do not think this means that combining humans and AI is a bad idea. On the contrary, we think it just means that future work needs to focus more specifically on find- ing effective processes that integrate humans and AI. Our other results suggest promising ways to proceed.         http://www.nature.com/nathumbehavNature Human Behaviour | Volume 8 | December 2024 | 2293–2303 2298   Article https://doi.org/10.1038/s41562-024-02024-1   Develop generative AI for creation tasks. In our broad sample of recent experiments, the vast majority (about 85%) of the effect sizes were for decision-making tasks in which participants chose among a predefined set of options. But in these cases we found that the average effect size for human–AI synergy was significantly negative.",
+        "score": 0.5639196377300774,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 5
+      },
+      {
+        "text": "These factors have received much attention in recent years4,24,26,35. Given our result that, on average across our 300+ effect sizes, they do not impact the effectiveness of human–AI col- laboration, we think researchers may wish to de-emphasize this line of inquiry and instead shift focus to the significant and less researched moderators we identified: the baseline performance of the human and AI alone, the type of task they perform, and the division of labour between them.   Limitations We want to highlight some general limitations of our meta-analytic approach to aid with the interpretation of our results. First, our quan- titative results apply to the subset of studies we collected through our systematic literature review. To evaluate human–AI synergy, we required that papers report the performance of (1) the human alone, (2) the AI alone and (3) the human–AI system. We can, however, imag- ine tasks that a human and/or AI cannot perform alone but can when working with the other. Our analysis does not include such studies.   Second, we calculated effect sizes that correspond to differ- ent quantitative measures such as task accuracy, error and quality. By computing Hedges’ g, a unitless standardized effect size, we can describe important relations among these experiments in ways that make them comparable across different study designs with differ- ent outcome variables36.",
+        "score": 0.5633992082491033,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 5
+      }
+    ],
+    "sources": [
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 1.102,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}

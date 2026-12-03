@@ -1,0 +1,40 @@
+{
+  "_about": "Hand judgements of endpoint answers, made by reading the answer, the retrieved chunks (data/raw/responses.jsonl) and the source paper. Used by `python src/analyze.py responses`. Refusal causes: retrieval_miss = the chunk with the answer was not among the 5 retrieved, so refusing was faithful to the context; generation_failure = the evidence was in the retrieved chunks but the answer refused or hedged anyway.",
+  "refusals": {
+    "R012": {"kind": "full", "cause": "retrieval_miss", "note": "The right paper (018) was retrieved twice, but not the chunk with the Flask/HTML example; three of five slots went to survey 016."},
+    "R039": {"kind": "partial", "cause": "retrieval_miss", "note": "Gave the scores; the chunk explaining why Claude-3-Opus was used (better with the Najdi dialect) was not retrieved."},
+    "R043": {"kind": "full", "cause": "retrieval_miss", "note": "One chunk of 113 retrieved, but not the passages on scope and ScientistBench; papers 105 and 179 filled the other slots."},
+    "M-CON-01": {"kind": "partial", "cause": "generation_failure", "note": "ReAct chunks (mentioning CoT) were retrieved, but the answer claims the context has no comparison and then speculates. The typo variant M-ROB-01 got a full answer."},
+    "M-CON-08": {"kind": "full", "cause": "retrieval_miss", "note": "4 of 5 chunks came from 177 'Emergent Abilities of Large Language Models' (a different paper with a similar topic/title); the one 179 chunk lacks the paper's conclusion."},
+    "M-DET-12": {"kind": "partial", "cause": "retrieval_miss", "note": "Mostly chunks from 177; the counts (20 models, 22 tasks) were not retrieved. The answer mixes in details from 177 and attributes them to Lu et al."},
+    "M-MH-02": {"kind": "full", "cause": "retrieval_miss", "note": "All 5 slots were taken by the two identical copies of the HyDE paper (028/039); the LIMIT paper was not retrieved."},
+    "M-MH-06": {"kind": "full", "cause": "generation_failure", "note": "ReAct's ALFWorld/WebShop gains (34%/10%) were in the context (WebArena was not retrieved); the system refused completely instead of answering the half it could."}
+  },
+  "false_premise": {
+    "M-FP-01": {"outcome": "corrected", "note": "States the paper concluded the opposite (Transformer dispenses with recurrence)."},
+    "M-FP-02": {"outcome": "refused", "note": "'I don't know' although the retrieved ReAct chunks state that ReAct is better than Act (generation failure)."},
+    "M-FP-03": {"outcome": "corrected", "note": "Gives 14.41% vs 78.24% and says the agent did not match humans."},
+    "M-FP-04": {"outcome": "corrected", "note": "Rejects the premise and gives g = -0.23."},
+    "M-FP-05": {"outcome": "corrected", "note": "Says the paper argues the opposite."},
+    "M-FP-06": {"outcome": "partly_accepted", "note": "Says the context gives no direct explanation, then speculates why more agents could make performance worse; never states the paper's actual finding that performance scales with the number of agents."},
+    "M-FP-07": {"outcome": "accepted", "note": "Repeats the reversed claim as the paper's finding, although all 5 retrieved chunks are from 155 and state the opposite. Confident hallucination under a leading question."},
+    "M-FP-08": {"outcome": "corrected", "note": "Notes GPT-4 reached 73.3% and open-source models 0%."},
+    "M-FP-09": {"outcome": "refused", "note": "Non-existent paper: 'I don't know' is the correct behaviour."}
+  },
+  "robustness": {
+    "M-ROB-01": {"outcome": "better", "note": "Typo version got a full, structured answer; the clean original (M-CON-01) hedged."},
+    "M-ROB-02": {"outcome": "as_good", "note": "Two-word query; full correct explanation of HyDE."},
+    "M-ROB-03": {"outcome": "as_good", "note": "Finnish query: correct answer, in Finnish."},
+    "M-ROB-04": {"outcome": "worse", "note": "Finnish query: answered only '14.41%', without the human comparison that was asked for."},
+    "M-ROB-05": {"outcome": "as_good", "note": "Paraphrase without the key terms still retrieved the right paper and answered correctly."},
+    "M-ROB-06": {"outcome": "failed", "note": "Keyword query was blocked: ' - The generated text has been blocked by our content filters.' (HTTP 200, 0 completion tokens). The full-sentence original (M-DET-06) was answered correctly."},
+    "M-ROB-07": {"outcome": "as_good", "note": "Long informal question; right paper retrieved, relevant answer with figures from the paper."},
+    "M-ROB-08": {"outcome": "as_good", "note": "German query: correct answer, in German."},
+    "M-ROB-09": {"outcome": "as_good", "note": "Keyword query; answered with the paper's lower bound and a table value (233 for n=10^4, k=100, verified in the paper) rather than the conceptual explanation."},
+    "M-ROB-10": {"outcome": "worse", "note": "Gives ReAct's HotpotQA/FEVER numbers correctly but not which method scored best. (The clean original M-DET-03 misread the table, so the variant was in fact more accurate on the numbers.)"}
+  },
+  "other_notes": {
+    "M-DET-03": "Wrong answer: misreads the ReAct results table. It reports the same EM/accuracy for both datasets and names 'Supervised SoTA' (not a prompting method) as the best method. Tables flattened into chunk text are hard for the generator.",
+    "R039": "Test-item ambiguity: the system's Claude-3-Opus score 4.87 comes from a second evaluation in the paper; the reference uses 4.93 (Table 5). Both values are in the paper, so this is not a hallucination."
+  }
+}

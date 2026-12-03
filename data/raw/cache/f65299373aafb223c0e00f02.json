@@ -1,0 +1,53 @@
+{
+  "route": "/v1/context",
+  "request": {
+    "query": "How did the GPT-4 agent manage to match human performance on WebArena?"
+  },
+  "status": 200,
+  "latency_s": 0.335,
+  "error": null,
+  "timestamp": "2026-12-01T13:54:29.091025+00:00",
+  "response": {
+    "query": "How did the GPT-4 agent manage to match human performance on WebArena?",
+    "contexts": [
+      {
+        "text": "Additionally, we curate a comprehensive benchmark consisting of 812 examples that focus on mapping high-level natural language intents into concrete web interactions. We also offer outcome-based evaluation that programmatically validate the tasks success. Our experiments show that even GPT-4 only achieves a limited end-to-end task success rate of 14.41%, significantly lagging behind the human performance of 78.24%. These findings underscore the need for future research to focus on enhancing the robustness and efficacy of autonomous agents within WebArena environment.   9Published as a conference paper at ICLR 2024   ACKNOWLEDGEMENT   We would like to thank Emmy Liu, Zhiruo Wang, Zhitong Guo for examining our annotations, Shunyu Yao for providing the raw Amazon product data in Webshop, Pengfei Liu, Zaid Sheikh and Aman Madaan for the helpful discussions. We are also grateful to the Center for AI Safety for providing computational resources. This material is partly based on research sponsored in part by the Air Force Research Laboratory under agreement number FA8750-19-2-0200. The U.S. Government is authorized to reproduce and distribute reprints for Governmental purposes notwithstanding any copyright notation thereon. The views and conclusions contained herein are those of the authors and should not be interpreted as necessarily representing the official policies or endorsements, either expressed or implied, of the Air Force Research Laboratory or the U.S. Government.",
+        "score": 0.6066917122212977,
+        "source": "156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf",
+        "page": 9
+      },
+      {
+        "text": "We use this benchmark to evaluate several agents that can follow NL command and perform web- based tasks (§4). These agents are implemented in a few-shot in-context learning fashion with powerful large language models (LLMs) such as GPT-4 and PALM-2. Experiment results show that the best GPT-4 agent performance is somewhat limited, with an end-to-end task success rate of only 14.41%, while the human performance is 78.24%. We hypothesize that the limited performance of current LLMs stems from a lack of crucial capabilities such as active exploration and failure recovery to successfully perform complex tasks (§5.1). These outcomes underscore the necessity for further development towards robust and effective agents (LeCun, 2022) in WebArena.   2 WEBARENA : WEBSITES AS AN ENVIRONMENT FOR AUTONOMOUS AGENTS   Our goal is to create a realistic and reproducible web environment. We achieve reproducibility by making the environment standalone, without relying on live websites. This circumvents technical   2Published as a conference paper at ICLR 2024   Search for museums in Pittsburgh   webarena.wikipedia.com   Search for each art museum on the Map   webarena.openstreetmap.com   Record the optimized results to the repo   webarena.gitlab.com   …   Create an efficient itinerary to visit all of Pittsburgh's art museums with minimal driving distance starting from Schenley Park.",
+        "score": 0.5905641753043089,
+        "source": "156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf",
+        "page": 2
+      },
+      {
+        "text": "This motivates the need for held-out tasks during evaluation.   85.1 Case study of the STeP agent on WebArena.   Web agents can be evaluated on many capabilities: navigating to a website, scrolling, selecting the right web element etc. There are many different types of websites that can be used such benchmarks: e-commerce, social media, information search etc. WebArena is an agent benchmark that aims to evaluate agents on tasks on the web [66]. It includes clones of six different websites (GitLab, Reddit, Wikipedia, OpenStreetMaps, an e-commerce platform, and a content management system) and two tools (calculator and scratchpad). It has 812 different tasks that involve interacting with these websites, such as “find the address of all US international airports that are within a driving distance of 60 km to the Niagara Falls” and “post a question on a subreddit related to New York City”.   WebArena’s core stated selling point seems to be realism, which means that it should be difficult to find shortcuts. If we consider WebArena a task-specific benchmark, the key type of distribution shift is drift: agents should be robust to changes made to a website over time. However, WebArena does not model drift.   To be clear, it is challenging to model drift. Benchmark developers would need to find changes made to published websites and incorporate those into the test sets.",
+        "score": 0.5706176021887054,
+        "source": "005 - AI Agents That Matter.pdf",
+        "page": 8
+      },
+      {
+        "text": "challenges such as bots being subject to CAPTCHAs, unpredictable content modifications, and configuration changes, which obstruct a fair comparison across different systems over time. We achieve realism by using open-source libraries that underlie many in-use sites from several popular categories and importing data to our environment from their real-world counterparts.   2.1 CONTROLLING AGENTS THROUGH HIGH-LEVEL NATURAL LANGUAGE   The WebArena environment is denoted as E= ⟨S,A,O, T ⟩ with state space S , action space A (§2.4) and observation space O (§2.3). The transition function T : S × A−→ S is deterministic, and it is defined by the underlying implementation of each website in the environment. Given a task described as a natural language intent i, an agent issues an action at∈ A based on intent i, the current observation ot∈ O, the action history at−1   1 and the observation history ot−1 1 . Consequently,   the action results in a new state st+1∈ S and its corresponding observation ot+1∈ O. We propose a reward function r(aT1 , s   T 1 ) to measure the success of a task execution, where aT1 represents the   sequence of actions from start to the end time step T , and sT1 denotes all intermediate states.",
+        "score": 0.5414536719200261,
+        "source": "156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf",
+        "page": 3
+      },
+      {
+        "text": "For evaluation, many environments focus on comparing the textual surface form of the predicted   ∗Lead contributors. †Equal contribution.   1   ar X   iv :2   30 7.   13 85   4v 4   [ cs   .A I]   1 6   A pr   2 02   4         https://webarena.dev/Published as a conference paper at ICLR 2024   Tell me how much I spent on food purchase in March 2023   15   WebArena Environment   ”   ”   “   “ Create a ‘NolanFans' repo, listing Nolan's Oscar-winning films in a README file   Action   Feedback   AI Agent   Tool Sites Knowledge resources   Web applications from popular domains   check_repo check_readme check_answer   Functional Success   Functional Failure   Figure 1: WebArena is a standalone, self-hostable web environment for building autonomous agents. WebArena creates websites from four popular categories with functionality and data mimicking their real-world equivalents. To emulate human problem-solving, WebArena also embeds tools and knowledge resources as independent websites. WebArena introduces a benchmark on interpreting high-level realistic natural language command to concrete web-based interactions. We provide validators to programmatically validate the functional correctness of each task.",
+        "score": 0.5367645038047657,
+        "source": "156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf",
+        "page": 1
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "latency_s": 0.335,
+      "error": null
+    }
+  ],
+  "from_cache": false
+}
